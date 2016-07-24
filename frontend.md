@@ -1,4 +1,12 @@
 ##Creating a Frontend
+Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] and you can almost completely copy that. You only have to adapt a few things:
+ * At line 25/26 you have to adapt for the backend version you are writing the frontend for.
+ * Al line 30 and further in the Configure class you adapt the values to match your frontend. Most is self explaining.
+  * self.opt_dict['output_tz'] Follows the naming and directory structure used in Linux, probably at `/usr/share/zoneinfo`
+  * self.source_url is the location where your grabber_datafile can be downloaded. If the sourcefiles themselves are somewhere else, that can be set in that file.
+  * self.datafile is the name of your grabber_datafile with .json appended to it.
+  * self.update_url is where a user can find updates. It will be mentioned in the log if there are any.
+  * self.compat_text is the text that will be appended to the xmltvIDs if the user sets the compat flag.
 
 ###The Dutch/Flemish frontend
 ```
@@ -49,7 +57,7 @@ class Configure(tvgrabpyAPI.Configure):
         self.opt_dict['output_tz'] = 'Europe/Amsterdam'
         # Where to get the json datafile and updates (if different from the API location)
         self.source_url = 'https://raw.githubusercontent.com/tvgrabbers/sourcematching/master'
-        self.update_url = 'https://github.com/tvgrabbers/tvgrabnlpy/releases/latest'
+        self.update_url = 'https://github.com/tvgrabbers/tvgrabpyAPI/releases/latest'
         self.compat_text = '.tvgids.nl'
 
 # end Configure()
