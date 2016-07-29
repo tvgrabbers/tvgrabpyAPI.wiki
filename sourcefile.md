@@ -13,9 +13,10 @@ A source file is a JSON dict consisting of several values used by tv_grab_py_API
 At least "**base**" and either "**channels**" or "**base-channels**" must be present.
 
 ###The root keywords
+Any keyword not set as mandatory can be ommited. The value given as default is then assumed.
 
 ####* file-name
-* mandatory: Yes  
+* mandatory: **Yes**
 * type: string  
 * default: None  
 * As of version: 1.0.0
@@ -31,7 +32,7 @@ The name of the sourcefile without the .json extension. It should consist of "so
 Just a text describing the file. It is not read.
 
 ####* name
-* mandatory: Yes  
+* mandatory: **Yes**
 * type: string  
 * default: ""  
 * As of version: 1.0.0
@@ -54,7 +55,7 @@ A string to identify the source in log messages. Should normally be the base url
 Marking this as the virtual source containing the virtual channels as set in [[combined_channels|grabber_datafile#combined_channels]]. There should only be one virtual source per grabber. It is a stripped source file in essence only containing a "channels" section defining the supplied chanids.
 
 ####* version
-* mandatory: Yes  
+* mandatory: **Yes**
 * type: integer  
 * default: 0  
 * As of version: 1.0.0
@@ -62,7 +63,7 @@ Marking this as the virtual source containing the virtual channels as set in [[c
 The same version number as in [[sources|grabber_datafile#sources]]
 
 ####* api-version
-* mandatory: Yes  
+* mandatory: **Yes**
 * type: list of integer  
 * default: [1,0,0]  
 * As of version: 1.0.0
@@ -156,13 +157,26 @@ Only applicable to "cattrans type" 2 sources. Whenever an unknown subgenre is en
 Inside the data_defs some keywords deviating from the [DataTreeGrab data_def language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) are recognized.
 
 ####* url-type
-* mandatory: Yes  
+* mandatory: **Yes**
 * data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
 * type: integer  
 * default: 0  
 * As of version: 1.0.0
 
-
+url-type is an integer value, telling more about how the needed data should be retrieved. For all but the base-pages it should be set to `0`. It consists of two values that are logically added telling how days are retrieved and how channels are retrieved
+ * 1: Every channel has its own page
+ * 2: All channels are together in one page. This can be either by default or by supplying a list of the wanted channels.
+ * 3: The channels are grouped on two or more pages. In this case the **channels** [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) must return for every channel the group-page they are on through the "fetch_grp" keyword.
+ 
+ * 0: Every day has its own page
+ * 4: All days can be fetched on one single page
+ * 8: A set number of days is fetched, for instance a week from monday till sunday or starting today or 4 days starting today
+ * 12: Every fetch returns a set number of records
+ 
+ At present not all combinations are fully implemented or tested.   
+ Values of (1, 2, 3, 6, 9, 13) have been tested.   
+ A value of 5 should work.  
+ Values of (7, 10, 11, 14, 15) won't work jet.  
 
 ####* max days
 * mandatory: No  
@@ -171,6 +185,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: 14  
 * As of version: 1.0.0
 
+The maximum number of days into the future that this source can supply. We never go further then 14 days as even when they do (like the rtl.nl site) it will not be reliable or complete. Also It can be that the source does not supply the same number of days for every channel. It is your choise on whether you set it to a value where every channel is covered or to the maximum value that it only covers for some channels.
 
 ####* today
 * mandatory: No  
@@ -179,6 +194,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: None  
 * As of version: 1.0.0
 
+Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostely not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the dayswitch.
 
 ####* date-check
 * mandatory: No  
@@ -187,6 +203,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: None  
 * As of version: 1.0.0
 
+Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later.
 
 ####* default-item-count
 * mandatory: No  
@@ -195,6 +212,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: 0  
 * As of version: 1.0.0
 
+This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should hold this integer number.
 
 ####* total-item-count
 * mandatory: No  
@@ -203,6 +221,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: None  
 * As of version: 1.0.0
 
+This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should return from the page the total number of records your request count.
 
 ####* page-item-count
 * mandatory: No  
@@ -211,6 +230,7 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: None  
 * As of version: 1.0.0
 
+This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
 
 ####* provides
 * mandatory: No  
@@ -219,4 +239,4 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: []  
 * As of version: 1.0.0
 
-
+This is for detail pages. It should hold a list of the keywords it can return, so we can check on whether it could potentially add for the current programme to the already known values. If not we won't fetch it.
