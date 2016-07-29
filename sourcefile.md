@@ -1,6 +1,7 @@
 ##Creating a source file
 Goto the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)  
 Goto the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
+Goto  [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension)  
 Goto the [DataTreeGrab Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
 
 A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
@@ -163,20 +164,23 @@ Inside the data_defs some keywords deviating from the [DataTreeGrab data_def lan
 * default: 0  
 * As of version: 1.0.0
 
-url-type is an integer value, telling more about how the needed data should be retrieved. For all but the base-pages it should be set to `0`. It consists of two values that are logically added telling how days are retrieved and how channels are retrieved
+url-type is an integer value, telling more about how the needed data should be retrieved. For all but the base-pages it should be set to `0`. It consists of two values that are logically added telling how days are retrieved and how channels are retrieved.  
+For the channels
  * 1: Every channel has its own page
  * 2: All channels are together in one page. This can be either by default or by supplying a list of the wanted channels.
- * 3: The channels are grouped on two or more pages. In this case the **channels** [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) must return for every channel the group-page they are on through the "fetch_grp" keyword.
- 
+ * 3: The channels are grouped on two or more pages. In this case the **channels** [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) must return for every channel the group-page they are on through the "fetch_grp" keyword.  
+
+And for the days:
  * 0: Every day has its own page
  * 4: All days can be fetched on one single page
- * 8: A set number of days is fetched, for instance a week from monday till sunday or starting today or 4 days starting today
- * 12: Every fetch returns a set number of records
+ * 8: A set number of days is fetched, for instance a week from Monday till Sunday or starting today or 4 days starting today
+ * 12: Every fetch returns a set number of records  
  
- At present not all combinations are fully implemented or tested.   
- Values of (1, 2, 3, 6, 9, 13) have been tested.   
- A value of 5 should work.  
- Values of (7, 10, 11, 14, 15) won't work jet.  
+At present not all combinations are fully implemented or tested.   
+Values of (1, 2, 3, 6, 9, 13) have been tested.   
+A value of 5 should work.  
+Values of (7, 10, 11, 14, 15) won't work jet.  
+See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) for more about the other available keywords.
 
 ####* max days
 * mandatory: No  
@@ -185,7 +189,7 @@ url-type is an integer value, telling more about how the needed data should be r
 * default: 14  
 * As of version: 1.0.0
 
-The maximum number of days into the future that this source can supply. We never go further then 14 days as even when they do (like the rtl.nl site) it will not be reliable or complete. Also It can be that the source does not supply the same number of days for every channel. It is your choise on whether you set it to a value where every channel is covered or to the maximum value that it only covers for some channels.
+The maximum number of days into the future that this source can supply. We never go further then 14 days as even when they do (like the rtl.nl site) it will not be reliable or complete. Also It can be that the source does not supply the same number of days for every channel. It is your choice on whether you set it to a value where every channel is covered or to the maximum value that it only covers for some channels.
 
 ####* today
 * mandatory: No  
@@ -194,7 +198,7 @@ The maximum number of days into the future that this source can supply. We never
 * default: None  
 * As of version: 1.0.0
 
-Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostely not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the dayswitch.
+Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch.
 
 ####* date-check
 * mandatory: No  
