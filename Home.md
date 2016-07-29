@@ -10,4 +10,5 @@
  * Creating a [[frontend|frontend]]  
  * Creating the [[graber datafile|grabber_datafile]]  
  * Creating a [[language file|languagefile]]
+ * [[Debugging|debugging]]
 
