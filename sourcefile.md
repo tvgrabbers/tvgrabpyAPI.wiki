@@ -15,183 +15,208 @@ At least "**base**" and either "**channels**" or "**base-channels**" must be pre
 ###The root keywords
 
 ####* file-name
--mandatory: Yes  
--type: string  
--default: None  
--As of version 1.0.0  
+* mandatory: Yes  
+* type: string  
+* default: None  
+* As of version: 1.0.0
+
 The name of the sourcefile without the .json extension. It should consist of "source-" followed by the base url, e.g. "source-horizon.tv"
 
 ####* description
--mandatory: No  
--type: list of strings  
--default: None  
--As of version 1.0.0  
+* mandatory: No  
+* type: list of strings  
+* default: None  
+* As of version: 1.0.0
+
 Just a text describing the file. It is not read.
 
 ####* name
--mandatory: Yes  
--type: string  
--default: ""  
--As of version 1.0.0  
+* mandatory: Yes  
+* type: string  
+* default: ""  
+* As of version: 1.0.0
+
 A string to identify the source in log messages. Should normally be the base url.
 
 ####* language
--mandatory: No  
--type: two char string  
--default: "en"  
--As of version 1.0.0  
+* mandatory: No  
+* type: two char string  
+* default: "en"  
+* As of version: 1.0.0
+
 
 ####* is_virtual
--mandatory: No  
--type: boolean  
--default: False  
--As of version 1.0.0  
+* mandatory: No  
+* type: boolean  
+* default: False  
+* As of version: 1.0.0
+
 Marking this as the virtual source containing the virtual channels as set in [[combined_channels|grabber_datafile#combined_channels]]. There should only be one virtual source per grabber. It is a stripped source file in essence only containing a "channels" section defining the supplied chanids.
 
 ####* version
--mandatory: Yes  
--type: integer  
--default: 0  
--As of version 1.0.0  
+* mandatory: Yes  
+* type: integer  
+* default: 0  
+* As of version: 1.0.0
+
 The same version number as in [[sources|grabber_datafile#sources]]
 
 ####* api-version
--mandatory: Yes  
--type: list of integer  
--default: [1,0,0]  
--As of version 1.0.0  
+* mandatory: Yes  
+* type: list of integer  
+* default: [1,0,0]  
+* As of version: 1.0.0
+
 The API version this source file is written for and expecting.
 
 ####* detail_processor
--mandatory: No  
--type: boolean  
--default: False  
--As of version 1.0.0  
+* mandatory: No  
+* type: boolean  
+* default: False  
+* As of version: 1.0.0
+
 Whether this source has detail-pages
 
 ####* site-timezone
--mandatory: No  
--type: string  
--default: "UTC"  
--As of version 1.0.0  
+* mandatory: No  
+* type: string  
+* default: "UTC"  
+* As of version: 1.0.0
+
 The timezone used by this site for its start and stop times.
 
 ####* without-full-timings
--mandatory: No  
--type: boolean  
--default: False  
--As of version 1.0.0  
+* mandatory: No  
+* type: boolean  
+* default: False  
+* As of version: 1.0.0
+
 HTML pages often only supply a start-time without a date. The date for the page is found at some central place. This means some extra checking is needed on passing the midnight hour raising the date by one day.
 
 ####* night_date_switch
--mandatory: No  
--type: integer  
--default: 0  
--As of version 1.0.0  
+* mandatory: No  
+* type: integer  
+* default: 0  
+* As of version: 1.0.0
+
 Some sites supply the data from the previous day till somewhere in the morning. Set this value to the hour the site generally starts supplying the data for the current day. Use the [[site-timezone|sourcefile#site-timezone]].
 
 ####* no_genric_matching
--mandatory: No  
--type: list of channelids  
--default: []  
--As of version 1.0.0  
+* mandatory: No  
+* type: list of channelids  
+* default: []  
+* As of version: 1.0.0
+
 In the old Dutch/Flemish grabber we also used a generic way on genre to catch some missed matches. This also gave a lot of false matches. This is a list of channelids to not apply generic matching on. As we have not implemented this generic matching mechanism in this API it is at present not used.
 
 ####* empty_channels
--mandatory: No  
--type: list of channelids  
--default: []  
--As of version 1.0.0  
+* mandatory: No  
+* type: list of channelids  
+* default: []  
+* As of version: 1.0.0
+
 Often a list of channels supplied by a site contains old IDs that do not contain any programme info or even raise an error. Those channelids can be added to this list.
 
 ####* alt-channels
--mandatory: No  
--type: dict  
--default: {}  
--As of version 1.0.0  
+* mandatory: No  
+* type: dict  
+* default: {}  
+* As of version: 1.0.0
+
 Sometimes a source uses two (or even more) channelids for one listing if that is shared by more broadcasters depending on which one is broadcasting. Add all secondary channelids as keyword with a two part list as value consisting of the main channelid and the main name. 
 
 ####* rating
--mandatory: No  
--type: dict  
--default: {}  
--As of version 1.0.0  
+* mandatory: No  
+* type: dict  
+* default: {}  
+* As of version: 1.0.0
+
 This is a dict to translate rating values found on this site to the ones defined in [[rating|grabber_datafile#rating]]. The keys are strings or chars found the values are the single char keys in [[rating|grabber_datafile#rating]].
 
 ####* cattrans
--mandatory: No  
--type: dict|dict of dicts  
--default: {}
--As of version 1.0.0  
+* mandatory: No  
+* type: dict|dict of dicts  
+* default: {}
+* As of version: 1.0.0
+
 Before the user enabled catrans function can be applied the genres as supplied by the several sources must be to some extend unified. Its format depends on the "cattrans type" set in [[sources|grabber_datafile#sources]]:
  * None: It is ignored
  * 1: It should be a dict of dicts. The keywords from every item are the genres that can be found on this source. The containing dict has at least the "default" keyword containing a two part list of a genre and subgenre to use. If the subgenre is an empty string the on the source found subgenre is substituted. Next to the default item other items can be supplied. If any of those keywords matches the subgenre found the containing two part list of a genre and subgenre is in stead of the default item used.
  * 2: It should be a dict, where the keywords are the subgenres found on the site and the values the genres that should get added.
 
 ####* cattrans_keywords
--mandatory: No  
--type: dict  
--default: {}  
--As of version 1.0.0  
+* mandatory: No  
+* type: dict  
+* default: {}  
+* As of version: 1.0.0
+
 Only applicable to "cattrans type" 2 sources. Whenever an unknown subgenre is encountered it is checked for keywords and when one is encountered the associated genre is added. The keys in this dict are those keywords where the values are the genres.
 
 ###keywords inside data_defs
 Inside the data_defs some keywords deviating from the [DataTreeGrab data_def language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) are recognized.
 
 ####* url-type
--mandatory: Yes  
--data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
--type: integer  
--default: 0  
--As of version 1.0.0  
+* mandatory: Yes  
+* data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
+* type: integer  
+* default: 0  
+* As of version: 1.0.0
+
 
 
 ####* max days
--mandatory: No  
--data_def keyword(s): "base"  
--type: integer  
--default: 14  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"  
+* type: integer  
+* default: 14  
+* As of version: 1.0.0
+
 
 ####* today
--mandatory: No  
--data_def keyword(s): "base"  
--type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
--default: None  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"  
+* type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
+* default: None  
+* As of version: 1.0.0
+
 
 ####* date-check
--mandatory: No  
--data_def keyword(s): "base"  
--type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
--default: None  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"  
+* type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
+* default: None  
+* As of version: 1.0.0
+
 
 ####* default-item-count
--mandatory: No  
--data_def keyword(s): "base"  
--type: integer  
--default: 0  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"  
+* type: integer  
+* default: 0  
+* As of version: 1.0.0
+
 
 ####* total-item-count
--mandatory: No  
--data_def keyword(s): "base"/"data"  
--type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
--default: None  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"/"data"  
+* type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
+* default: None  
+* As of version: 1.0.0
+
 
 ####* page-item-count
--mandatory: No  
--data_def keyword(s): "base"/"data"  
--type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
--default: None  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "base"/"data"  
+* type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
+* default: None  
+* As of version: 1.0.0
+
 
 ####* provides
--mandatory: No  
--data_def keyword(s): "detail", "detail2"  
--type: list of keywords  
--default: []  
--As of version 1.0.0  
+* mandatory: No  
+* data_def keyword(s): "detail", "detail2"  
+* type: list of keywords  
+* default: []  
+* As of version: 1.0.0
+
 
