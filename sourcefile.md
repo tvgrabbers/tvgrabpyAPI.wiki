@@ -264,7 +264,7 @@ It compares the start of the url on whether it matches any of the values in [[lo
 	* 0: a list of dicts with the key being a role in [[roletrans|grabber_datafile#-roletrans]] and the value a list or comma separated string of names.  
   * output: a credits dict as used by tv_grab_py_API  
   
-An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [[link_def|Glossary#link_def] in ["base"]["values"]
+An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [[link_def|Glossary#link_def]] in ["base"]["values"]
 ```
 	[{"key":"program"},
 		{"key":"credits"},
@@ -309,7 +309,7 @@ An example where the description is scanned for credits:
 ```
 	"credits":{"funcid":103, "data":[{"varid":5}], "default":{}},
 ```
-And looking for a specific keyword (meaning in english "with among others":
+And looking for a specific keyword (meaning in english "with among others"):
 ```
 	"credits":{"funcid":103, "data":[{"varid":6}, "met oa"], "default":{}},
 ```
@@ -342,7 +342,8 @@ An example from oorboekje.nl: {"varid":0} is the name of the programme and {"var
 ```
  * 106: split a genre code in a generic part of known length and a specific part  
   * input:
-    * 0:  A string value
+    * 0: A string value
+	* 1: An integer giving the length of the genric part
   * output: A two part list containing genre and subgenre
   
 
