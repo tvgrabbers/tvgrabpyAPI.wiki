@@ -264,7 +264,7 @@ It compares the start of the url on whether it matches any of the values in [[lo
 	* 0: a list of dicts with the key being a role in [[roletrans|grabber_datafile#-roletrans]] and the value a list or comma separated string of names.  
   * output: a credits dict as used by tv_grab_py_API  
   
-An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [[link_def|Glossary#link_def]] in ["base"]["values"]
+An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [link_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#link_def) in ["base"]["values"]
 ```
 	[{"key":"program"},
 		{"key":"credits"},
