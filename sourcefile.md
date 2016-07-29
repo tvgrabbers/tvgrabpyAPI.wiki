@@ -251,19 +251,115 @@ This is for detail pages. It should hold a list of the keywords it can return, s
 ###More about the data_defs
 Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [the data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
  * 101: This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
- It accepts one string value in data being a complete url to the icon. It compares the start of the url on whether it matches any of the values in [[logo_provider|grabber_datafile#-logo_provider]]. If a match is found it returns a two part tuple with first the second part of the URL and second the ID of the [[logo_provider|grabber_datafile#-logo_provider]]. If no match is found `('',-1)` is returned.
+  * input:
+    * 0: a full url pointing to an channel-icon or logo  
+  * output:  a two part tuple
+It compares the start of the url on whether it matches any of the values in [[logo_provider|grabber_datafile#-logo_provider]]. If a match is found it returns a two part tuple with first the second part of the URL and second the ID of the [[logo_provider|grabber_datafile#-logo_provider]]. If no match is found `('',-1)` is returned.
  * 102: Extract roles from a set of lists or named dicts  
- 
- * 103: Extract roles from a string  
- 
- * 104: Process a rating item  
- 
- * 105: Check the text in data[1] for the presence of keywords to determine genre  
- 
- * 106: split a genre code in a generic part of known length and a specific part  
- 
- * 201: Originaly 107 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a fid 11 dict  
- 
- * 202: Originaly 108 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a fid 10 list set  
- 
+  * input:
+    * 0: a list of names or a comma separated string with names
+    * 1: a list with the coresponding roles or a single role as in [[roletrans|grabber_datafile#-roletrans]]
+	* 2: an optional list with the coresponding character an actor impersonates  
+  * or: 
+	* 0: a list of dicts with the key being a role in [[roletrans|grabber_datafile#-roletrans]] and the value a list or comma separated string of names.  
+  * output: a credits dict as used by tv_grab_py_API  
+  
+An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [[link_def|Glossary#link_def] in ["base"]["values"]
+```
+	[{"key":"program"},
+		{"key":"credits"},
+		{"path":"all"},
+		{"key":"role","type":"list"}],
+	[{"key":"program"},
+		{"key":"credits"},
+		{"path":"all"},
+		{"key":"name","type":"list"}],
+	[{"key":"program"},
+		{"key":"credits"},
+		{"path":"all"},
+		{"key":"character","type":"list"}],
+```
+```
+	"credits":{"funcid":102, "data":[{"varid":15},{"varid":14},{"varid":16}], "default":{}},
+```
+A simpler version where you know what role is returned by {"varid":7}, {"varid":8} and {"varid":9}:
+```
+	"director":{"funcid":102, "data":[{"varid":7},"director"], "default":{}},
+	"presenter":{"funcid":102, "data":[{"varid":8}, "presenter"], "default":{}},
+	"actor":{"funcid":102, "data":[{"varid":9},"actor"], "default":{}},
+```
+And here from the primo.eu detail pages {"varid":1} is a dict as a result from using the [DataTreeGrab name](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#namedict) keyword
+```
+	[{"tag":"div", "attrs":{"class":null}},
+		{"tag":"label"},
+		{"path":"parent", "name":{"select":"text", "rstrip":":", "lower":""}},
+		{"tag":"span", "select":"text"}],
+```
+```
+	"credits":{"funcid":102, "data":[{"varid":1}]},
+```
+ * 103: Extract roles from a string by looking for keywords
+  * input:
+    * 0: a string, for instance the description or a list of strings
+	* 1: optionally a list or a single string to look for specifically. (those do not need to be followed by a ":")
+  * output: a credits dict as used by tv_grab_py_API  
 
+The string is first scanned for words followed by a ":"  and the strings given in data[1] and an itermediate dict with the following strings is returned. Next the keywords in this dict are compared with the role-names in [[roletrans|grabber_datafile#-roletrans]].  
+An example where the description is scanned for credits:
+```
+	"credits":{"funcid":103, "data":[{"varid":5}], "default":{}},
+```
+And looking for a specific keyword (meaning in english "with among others":
+```
+	"credits":{"funcid":103, "data":[{"varid":6}, "met oa"], "default":{}},
+```
+
+ * 104: Process a rating item  
+  * input:
+    * 0: a string or list containing rating item(s)
+	* 1: optional the "as_list" keyword
+	* 2: an integer value defaulting to `1`
+  * output: A rating list  
+  If a string is offered and the "as_list" keyword is given the string is character by character searched for the keywords as given in the [["rating"|sourcefile#-rating]] dict. Data[2] denotes the maximum length of sub-string that is looked for.  
+  If just a string is given that string is compared to the key values in [["rating"|sourcefile#-rating]]  
+  If a list of strings is given every string is compared.
+
+```
+	"rating":{"funcid":104, "data":[{"varid":10},"as_list", 2]}}},
+```
+  
+ * 105: Check the text in data[1] for the presence of keywords to determine genre  
+  * input:
+    * 0: A dict of keywords and genres
+	* 1: the string to scan for the keywords.
+  * output: a Genre
+  
+An example from oorboekje.nl: {"varid":0} is the name of the programme and {"varid":5} the description. {"varid":7} is a boolean indicating the presence of a logo for non-stop music. "funcid":7 returns data[1] if data[0] is True else data[2]
+```
+	"genre":{"funcid":7, "data":[{"varid":7},"muziek",{"funcid": 105, "data":[
+			{"muziek": "muziek", "nieuws": "nieuws/actualiteiten", "sport": "sport", "actualiteiten": "nieuws/actualiteiten"}, 
+			{"varid":5}, {"varid":0}], "default": "overige"}]},
+```
+ * 106: split a genre code in a generic part of known length and a specific part  
+  * input:
+    * 0:  A string value
+  * output: A two part list containing genre and subgenre
+  
+
+```
+	"genres":{"funcid":106, "data":[{"varid":8}, 5]},
+```
+
+ * 201: Originaly 107 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a dict through the [DataTreeGrab name](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#namedict) keyword
+  * input:
+    * 0: A dict
+	* 1: A list of known keywords
+  * output: None  
+  Return a message to infofiles if a keyword in the data[0] dict is not in the data[1] list
+
+```
+	"--log-unknown--":{"funcid":201, "data":[{"varid": 1}, 
+		["programmanaam","datum en tijd","zender","genre","synopsis","titel aflevering",
+			"nr. aflevering","seizoen","jaar","land","samenvatting","minimumleeftijd","rating"]]}
+```
+ 
