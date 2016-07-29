@@ -3,8 +3,10 @@ Goto the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)
 Goto the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
 Goto  [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension)  
 Goto the [DataTreeGrab Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
+Goto the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/examples)  
 
-A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
+The core of tv_grab_py_API is the [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki) module. It manages all data retrieval, returning this data in a consistent way. A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile. When creating a new **sourcefile** you should first add the needed [[root keywords|sourcefile#the-root-keywords]] continuing with first a "**channels**" data_def and next a "**base**" data_def. In this repository is a python script that can be used to test a sourcefile. It is still a bit crappy but we're working on a better alternative.  
+These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
  * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages (url_type 3, 7, 11 and 14) it also must contain a "fetch_grp".
  * "**base-channels**": Like "channels", but it must contain a [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) that is applicable to the base-pages. Normally it is only used when "channels" is absent, but if you have set the "write_info_files" debug option, in stead of fetching a separate page this data_def is used to check on line-up changes. 
  * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The allowed return keywords can be found in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
@@ -12,6 +14,7 @@ A source file is a JSON dict consisting of several values used by tv_grab_py_API
  * "**detail2**": containing an alternative [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. At present not activated.
 
 At least "**base**" and either "**channels**" or "**base-channels**" must be present.
+See [[More about the data_defs|sourcefile#more-about-the-data_defs]] and [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] further down.
 
 ###The root keywords
 Any keyword not set as mandatory can be ommited. The value given as default is then assumed.
@@ -154,7 +157,7 @@ Before the user enabled catrans function can be applied the genres as supplied b
 
 Only applicable to "cattrans type" 2 sources. Whenever an unknown subgenre is encountered it is checked for keywords and when one is encountered the associated genre is added. The keys in this dict are those keywords where the values are the genres.
 
-###keywords inside data_defs
+###Keywords inside data_defs
 Inside the data_defs some keywords deviating from the [DataTreeGrab data_def language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) are recognized. **All [value_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) described below start their search at the [start_node](https://github.com/tvgrabbers/DataTree/wiki/Glossary#start_node) defined by the ["init-path"](https://github.com/tvgrabbers/DataTree/wiki/Glossary#init_def).**
 
 ####* url-type
@@ -244,3 +247,23 @@ This is for sites returning a set number of records (see [[url-type|sourcefile#-
 * As of version: 1.0.0
 
 This is for detail pages. It should hold a list of the keywords it can return, so we can check on whether it could potentially add for the current programme to the already known values. If not we won't fetch it.
+
+###More about the data_defs
+Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [the data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
+ * 101: This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
+ It accepts one string value in data being a complete url to the icon. It compares the start of the url on whether it matches any of the values in [[logo_provider|grabber_datafile#-logo_provider]]. If a match is found it returns a two part tuple with first the second part of the URL and second the ID of the [[logo_provider|grabber_datafile#-logo_provider]]. If no match is found `('',-1)` is returned.
+ * 102: Extract roles from a set of lists or named dicts  
+ 
+ * 103: Extract roles from a string  
+ 
+ * 104: Process a rating item  
+ 
+ * 105: Check the text in data[1] for the presence of keywords to determine genre  
+ 
+ * 106: split a genre code in a generic part of known length and a specific part  
+ 
+ * 201: Originaly 107 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a fid 11 dict  
+ 
+ * 202: Originaly 108 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a fid 10 list set  
+ 
+
