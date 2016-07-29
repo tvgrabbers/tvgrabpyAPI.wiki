@@ -88,7 +88,7 @@ Whether this source has detail-pages
 * default: "UTC"  
 * As of version: 1.0.0
 
-The timezone used by this site for its start and stop times.
+The timezone used by this site for its start and stop times. It is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as the [timezone](https://github.com/tvgrabbers/DataTree/wiki/Glossary#timezone)
 
 ####* without-full-timings
 * mandatory: No  
