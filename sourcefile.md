@@ -98,7 +98,7 @@ The timezone used by this site for its start and stop times. It is copied into t
 
 HTML pages often only supply a start-time without a date. The date for the page is found at some central place. This means some extra checking is needed on passing the midnight hour raising the date by one day.
 
-####* night_date_switch
+####* night-date-switch
 * mandatory: No  
 * type: integer  
 * default: 0  
