@@ -35,7 +35,7 @@ This is similar to [[version_message|grabber_datafile#version_message]], but tri
 
 ####* fetch-timezone
 -type: string  
--default: "UTC"
+-default: "UTC"  
 -As of version: 1.0.0  
 This is the timezone for where your grabber is meant to be used. Next to this timezone, every source file has a timezone defined for all the datetimes grabbed from that source, there is a user changeable [[output_tz|frontend] defaulted in your frontend and a [[combined-channels-tz|grabber_datafile#combined-channels-tz]]. All timezones default to UTC, which is also used for all internal datetime calculations.
 
@@ -73,13 +73,13 @@ A list of the source ids as defined in the [[sources|grabber_datafile#sources]] 
 
 ####* source_channels
 -type: dict of dicts  
--default: {}
+-default: {}  
 -As of version: 1.0.0  
 This is a dict with for every source (with the source id as stringed integer key) a dict of chanid/local channelid pairs. This is where you link the channels from the separate sources together and is used by `--configure`. Any local channelid not present in these dicts gets a default chanid of `<sourceid>-<channelid>`. These chanids are also the xmltvIDs unless the user has set an xmltv_alias in his configuration. Also if the user has set the compat option it is appended with the [[compat_text|grabber_datafile#compat_text]] value. This to follow the xmltv recommendations.
 
 ####* channel_rename
 -type: dict  
--default: {}
+-default: {}  
 -As of version: 1.0.0  
 By default a channel is named by the name retrieved from the first source. This is a dict of chanid/channel name pairs to overrule this naming.
 
@@ -130,7 +130,7 @@ This is a set of stringed integer groupIDs and two letter languages IDs. They ar
 
 ####* group_order
 -type: list of integer  
--default: []
+-default: []  
 -As of version: 1.0.0  
 The order in which to write the [[channel_groups|grabber_datafile#channel_groups]] to the configuration file. Group `0` should be first and `99` last.
 
@@ -154,7 +154,7 @@ This is a dict with all the [[channel_groupIDs|grabber_datafile#channel_groups]]
 
 ####* logo_provider
 -type: dict  
--default: {}
+-default: {}  
 -As of version: 1.0.0  
 In [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] this dict is also present. It is a set of stringed integer IDs and base-urls. You can use the urls in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] or here add your own with IDs of 101 and higher.
 
@@ -166,7 +166,7 @@ Every item in this dict consists of an chanid as keyword containing a two part l
 
 ####* combined-channels-tz
 -type: string  
--default: "UTC"
+-default: "UTC"  
 -As of version: 1.0.0  
 The timezone used for the timings in the below [[combined_channels|grabber_datafile#combined_channels]] dict.
 
@@ -207,13 +207,13 @@ It consists of a set of genres as keys containing a list of chanids.
 
 ####* unknown_program_title
 -type: string  
--default: ""
+-default: ""  
 -As of version: 1.0.0  
 If for whatever reason no programme title was found, this text is supplied as title and the programme is marked as a gap to be filled in by other sources. It should say something like "No programme details available" or "No transmission"
 
 ####* groupslot_names
 -type: list of strings  
--default: []
+-default: []  
 -As of version: 1.0.0  
 For several reasons sources do not provide detailed information on specific time-slots. This can for example be because a different channel fills in that slot or they do not have the information (jet) and they use names like: "night-programmes", "kids-season", "no info available" or the name of that other channel. All those names can be added to this list and any subsequent source with more info may replace that slot with details.
 
