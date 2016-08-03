@@ -409,7 +409,7 @@ It should be one of the groups defined in [[channel_groups|grabber_datafile#-cha
 * Type: Two part tuple or list
 * Default: None
 
-Use data_def link function[[201|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in `tv_grab_API.json` are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.
+Use data_def link function [[101|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in `tv_grab_API.json` are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.
 
 #####HD
 * Type: Boolean
@@ -435,7 +435,7 @@ The title of a programme
 #####start-time
 * Type: datetime
 
-The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Add in this function the stop-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day.
+The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value.
 
 
 #####stop-time
