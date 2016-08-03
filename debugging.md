@@ -45,8 +45,15 @@ tvgrabpyAPI.Configure.__init__(self)
 ```
 Downloading the datafiles will not be attempted. Only locally in` ~/.xmltv/sources` and in `/var/lib/tvgrabpyAPI` will be looked.
 
+### Testing the data-files
+Since release [beta-1.0.1-p20160802](https://github.com/tvgrabbers/tvgrabpyAPI/releases/tag/beta-1.0.1-p20160802) there is a script: `tv_grab_test_json.py` in the package that can verify either a [[grabber_datafile|grabber_datafile]] or a [[sourcefile|sourcefile]]. It takes the name, including the path to the file, as an option and uses a data-file `tv_grab_keys.json` it retrieves on startup together with `tv_grab_API.json`. It uses functionality from both this API and from DataTreeGrab. It Does the following:
+* It tries to load the json file identifying it as a [[grabber_datafile|grabber_datafile]], a [[sourcefile|sourcefile]] or an unknown json-file. On failure the output from the json module is shown, which most of the time gives you a line and column number.
+* It verifies the presence of possible root-keys (dividing them into "required", "sugested" and "optional") and checks as far as possibly on the used syntax and reports to the screen. As it uses the logging module in the API, output to a file is forthcoming. It also reports on unknown keys.  
+
+**It as jet does not check the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), except for reporting on which were found.** Also in the future selection of a [[sourcefile|sourcefile]] through a [[grabber_datafile|grabber_datafile]] will be added. This way testing of their interaction will become possible.
+
 ### Coming in the near future
-* A small script to test a source file on JSON errors
+* Extension of the functionality of the `tv_grab_test_json.py` script.
 * A better version of tv_grab_test_sourcefile.py. At present it is difficult to explain as it is mostly ad-hoc. It will in the future be runnable through command-line options. It uses a set of debug parameters as explained in DataTreeGrab that in part are still experimental.
 * A graphical GTK program to add and update the language files.
 
