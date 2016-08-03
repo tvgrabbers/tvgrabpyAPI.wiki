@@ -419,7 +419,7 @@ If a channel has this set to True, the **mark_hd** option for this channel is se
 
 ####base
 
-**--Mandatory--**
+**--Mandatory--**  
 When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url_type]] 1, 5, 9 and 13)
 
 #####channelid
