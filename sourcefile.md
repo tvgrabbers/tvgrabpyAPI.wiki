@@ -82,6 +82,14 @@ The API version this source file is written for and expecting.
 
 Whether this source has detail-pages
 
+####* empty-values
+* mandatory: No  
+* type: list  
+* default: `[None, ""]`  
+* As of version: 1.0.0
+
+This is a [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) value and is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as [empty-values](https://github.com/tvgrabbers/DataTree/wiki/Glossary#empty-values)
+
 ####* site-timezone
 * mandatory: No  
 * type: string  
