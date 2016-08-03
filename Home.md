@@ -1,7 +1,9 @@
 ##Welcome to the tvgrabpyAPI wiki!
 
 ### The User pages
- * Under construction
+ * [[New|New]] compared to tv_grab_nl_py 2.2.x
+ * Installation Under construction. (See also the frontpage)
+ * Configuration Under construction
  * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
 
 ### The developer pages
