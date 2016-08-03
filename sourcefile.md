@@ -88,7 +88,7 @@ Whether this source has detail-pages
 * default: `[None, ""]`  
 * As of version: 1.0.0
 
-This is a [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) value and is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as [empty-values](https://github.com/tvgrabbers/DataTree/wiki/Glossary#empty-values)
+This is a [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) value and is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as [empty-values](https://github.com/tvgrabbers/DataTree/wiki/Glossary#empty-values). It is used to identify empty values. Some sites for instance use a "-" to indicate no data.
 
 ####* site-timezone
 * mandatory: No  
