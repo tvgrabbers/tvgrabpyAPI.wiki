@@ -8,7 +8,7 @@ Goto the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/exa
 The core of tv_grab_py_API is the [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki) module. It manages all data retrieval, returning this data in a consistent way. A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Under [[Allowed data_def return-values|sourcefile#allowed-data_def-return-values]] you can find a per data_def list of required/allowed keywords. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile. When creating a new **sourcefile** you should first add the needed [[root keywords|sourcefile#the-root-keywords]] continuing with first a "**channels**" data_def and next a "**base**" data_def. In this repository is a python script that can be used to test a sourcefile. It is still a bit crappy but we're working on a better alternative. See also the [[debugging|debugging]] page.
   
 These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
- * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url_type]] 3, 7, 11 and 14) it also must contain a "fetch_grp".
+ * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url_type]] 3, 7, 11 and 15) it also must contain a "fetch_grp".
  * "**base-channels**": Like "channels", but it must contain a [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) that is applicable to the base-pages. Normally it is only used when "channels" is absent, but if you have set the [[write_info_files|debugging#infofiles]] debug option, instead of fetching a separate page this data_def is used to check on line-up changes. 
  * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The current list of allowed return keywords can be found in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
  * "**detail**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. To enable detail-page fetching this source must be present in [["detail_sources"|grabber_datafile#detail_sources]] and the [["detail_processor"|sourcefile#detail_processor]] keyword must be set True in this file. It must in the root contain a [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "start-time", "stop-time", "channelid" and "name" from this list.
@@ -228,7 +228,7 @@ Similar as the previous but it should give the date this page covers. We haven't
 * default: 0  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should hold this integer number.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should hold this integer number.
 
 ####* total-item-count
 * mandatory: No  
@@ -237,7 +237,7 @@ This is for sites returning a set number of records (see [[url-type|sourcefile#-
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should return from the page the total number of records your request count.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should return from the page the total number of records your request count. 
 
 ####* page-item-count
 * mandatory: No  
@@ -246,7 +246,7 @@ This is for sites returning a set number of records (see [[url-type|sourcefile#-
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records (see [[url-type|sourcefile#-url-type]]). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
 
 ####* provides
 * mandatory: No  
@@ -258,7 +258,7 @@ This is for sites returning a set number of records (see [[url-type|sourcefile#-
 This is for detail pages. It should hold a list of the keywords it can return, so we can check on whether it could potentially add for the current programme to the already known values. If not we won't fetch it.
 
 ###More about the data_defs
-Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [the data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
+Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
  * 101: This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
   * input:
     * 0: a full url pointing to an channel-icon or logo  
@@ -374,6 +374,7 @@ An example from oorboekje.nl: {"varid":0} is the name of the programme and {"var
 ```
  
 ###Allowed data_def return-values
+These are the keywords used for the [link_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#link_def) as defined in the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension).
 
 ####channels, base-channels
 
@@ -391,7 +392,7 @@ The name of the channel used in the configuration and in the xmltv output. The n
 #####fetch_grp
 * Type: string
 
-If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only needed with [[url-type|sourcefile#-url_type]] 3, 7, 11 and 14
+If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only needed with [[url-type|sourcefile#-url_type]] 3, 7, 11 and 15
 
 **--Optional--**
 #####group
@@ -405,19 +406,226 @@ It should be one of the groups defined in [[channel_groups|grabber_datafile#-cha
   * Whether any ttvdb lookup should be attempted through [[ttvdb disable groups|grabber_datafile#-ttvdb disable groups]]. Radio stations and often also regional channels do not benefit from ttvdb look-up. So the groups containing those should be excluded.
 
 #####icon
-* Type: Two part tuple
+* Type: Two part tuple or list
 * Default: None
 
-
+Use data_def link function[[201|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in `tv_grab_API.json` are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.
 
 #####HD
-* Type: 
-* Default: 
+* Type: Boolean
+* Default: False
+
+If a channel has this set to True, the **mark_hd** option for this channel is set to True on running `--configure` and programmes that are marked as HD on retrieval get the HD flag set in the xmltv output. The user can if he whishes next disable this option.
 
 ####base
 
+**--Mandatory--**
+When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url_type]] 1, 5, 9 and 13)
+
+#####channelid
+* Type: string
+
+They ID within the source for this channel
+
+#####name
+* Type: String
+
+The title of a programme
+
+#####start-time
+* Type: datetime
+
+The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Add in this function the stop-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day.
+
+
+#####stop-time
+* Type: datetime
+
+The end time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Add in this function the start-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day to the stop-time. Page-wide this is for HTML pages handled by setting the [[ without-full-timings|sourcefile#- without-full-timings]] keyword to True. All JSON pages I so far have encountered supply full datetime values, they only not always supply an end-time, in which case the last programme is thrown away. For the others after sorting the programmes, the start of the next one is used as stop-time.
+
+#####prog_ID
+* Type: String
+
+Only mandatory for sources with detail pages and used to uniquely identify the programme. It usally is the ID used in the URL. If an ID covers more programmes like all news shows for that day then use "gen_ID" instead. In the future we'll add support for fetching detail pages through this "gen_ID", fetching it only once.
+
+#####detail_url
+* Type: String
+
+Only mandatory for sources with detail pages. It is the value used to construct the detail URL and often also the "prog_ID". However it sometimes next to the ID also for instance contains the title or so, which you can leave out for the "prog_ID".
+
+**--Alternates--**
+
+#####alt-start-time
+* Type: datetime
+
+An alternative to start-time in case the first one does not return a value. Sometimes you have two locations on the page you can retrieve the start-time. Put the more reliable in "start-time". You can also point it to the "stop-time" of the previous programme, unless it is a JSON page and the programmes are contained in a dict.
+
+#####alt-stop-time
+* Type: datetime
+
+An alternative to stop-time in case the first one does not return a value. Sometimes you have two locations on the page you can retrieve the stop-time. Put the more reliable in "stop-time". You can also point it to the "start-time" of the next programme, unless it is a JSON page and the programmes are contained in a dict.
+
+#####length
+* Type: timedelta
+
+The duration of the programme. If either "start-time" or "stop-time" is missing, it is used to calculate it from the other. This can be more reliable then using the start/stop from the neighbouring programme as there can be a gap in between.
+
+**--Optional--**
+
+#####airdate
+* Type: date
+* Default: None
+
+
+#####audio
+* Type: String
+* Default: 
+
+
+#####blackwhite
+* Type: Boolean
+* Default: 
+
+
+#####broadcaster
+* Type: String
+* Default: 
+
+
+#####credits
+* Type: 
+* Default: 
+
+
+#####country
+* Type: list of two letter country codes
+* Default: 
+
+
+#####description
+* Type: String
+* Default: 
+
+
+#####episode
+* Type: Integer
+* Default: 
+
+
+#####episode title
+* Type: String
+* Default: 
+
+
+#####episodecount
+* Type: Integer
+* Default: 
+
+
+#####gen_ID
+* Type: String
+* Default: 
+
+
+#####genre
+* Type: String
+* Default: 
+
+
+#####group
+* Type: String
+* Default: 
+
+
+#####HD
+* Type: Boolean
+* Default: 
+
+
+#####infourl
+* Type: String
+* Default: 
+
+
+#####last-chance
+* Type: Boolean
+* Default: 
+
+
+#####new
+* Type: Boolean
+* Default: 
+
+
+#####originaltitle
+* Type: String
+* Default: 
+
+
+#####premiere
+* Type: Boolean
+* Default: 
+
+
+#####premiere year
+* Type: String of four numbers
+* Default: 
+
+
+#####rating
+* Type: List
+* Default: 
+
+
+#####rerun
+* Type: Boolean
+* Default: 
+
+
+#####season
+* Type: Integer
+* Default: 
+
+
+#####star-rating
+* Type: String
+* Default: 
+
+
+#####subgenre
+* Type: String
+* Default: 
+
+
+#####teletext
+* Type: Boolean
+* Default: 
+
+
+#####widescreen
+* Type: Boolean
+* Default: 
+
+The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are for internal use, they are added to the list in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] as this also offers field names and types for the database.
+
 ####detail, detail2
+
+**--Mandatory--**
+
 #####
 * Type: 
 * Default: 
+
+
+#####
+* Type: 
+* Default: 
+
+
+**--Optional--**
+
+#####
+* Type: 
+* Default: 
+
 
