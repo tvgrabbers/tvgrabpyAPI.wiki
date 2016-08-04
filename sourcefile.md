@@ -1,4 +1,4 @@
-##Creating a source file
+##source file Syntax
 Goto the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)  
 Goto the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
 Goto  [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension)  
@@ -6,12 +6,12 @@ Goto the [DataTreeGrab Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glo
 Goto the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/examples)  
 Goto the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd)
 
-The core of tv_grab_py_API is the [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki) module. It manages all data retrieval, returning this data in a consistent way. A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Under [[Allowed data_def return-values|sourcefile#allowed-data_def-return-values]] you can find a per data_def list of required/allowed keywords. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile. When creating a new **sourcefile** you should first add the needed [[root keywords|sourcefile#the-root-keywords]] continuing with first a "**channels**" data_def and next a "**base**" data_def. In this repository is a python script that can be used to test a sourcefile. It is still a bit crappy but we're working on a better alternative. See also the [[debugging|debugging]] page.
+The core of tv_grab_py_API is the [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki) module. It manages all data retrieval, returning this data in a consistent way. A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Under [[Allowed data_def return-values|sourcefile#allowed-data_def-return-values]] you can find a per data_def list of required/allowed return values. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile.
   
 These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
  * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url_type]] 3, 7, 11 and 15) it also must contain a "fetch_grp".
  * "**base-channels**": Like "channels", but it must contain a [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) that is applicable to the base-pages. Normally it is only used when "channels" is absent, but if you have set the [[write_info_files|debugging#infofiles]] debug option, instead of fetching a separate page this data_def is used to check on line-up changes. 
- * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The current list of allowed return keywords can be found in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
+ * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The current list of allowed return keywords can be found in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
  * "**detail**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. To enable detail-page fetching this source must be present in [["detail_sources"|grabber_datafile#detail_sources]] and the [["detail_processor"|sourcefile#detail_processor]] keyword must be set True in this file. It must in the root contain a [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.
  * "**detail2**": containing an alternative [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. At present not activated.
 
@@ -393,7 +393,7 @@ The name of the channel used in the configuration and in the xmltv output. The n
 #####fetch_grp
 * Type: string
 
-If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only needed with [[url-type|sourcefile#-url_type]] 3, 7, 11 and 15
+If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only relevant with [[url-type|sourcefile#-url_type]] 3, 7, 11 and 15
 
 **--Optional--**
 #####group
@@ -410,7 +410,8 @@ It should be one of the groups defined in [[channel_groups|grabber_datafile#-cha
 * Type: Two part tuple or list
 * Default: None
 
-Use data_def link function [[101|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in `tv_grab_API.json` are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.
+Use data_def link function [[101|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.  
+You can set an alternative order in your [[logo_names|grabber_datafile#-logo_source_preference]] 
 
 #####HD
 * Type: Boolean
@@ -673,7 +674,7 @@ We at present do not support other markers for subtitles.
 On True a value of "16:9" is added, else it is ignored
 
 
-The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are for internal use, they are added to the list in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] as this also offers field names and types for the database.
+The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are for internal use, they are added to the list in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) as this also offers field names and types for the database.
 
 ####detail, detail2
 
