@@ -59,6 +59,7 @@ saving it as `source-example.com.json`. Adapt [["example.com"|creating_a_sourcef
 
 ###The "**channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Before continuing you need the following information:
+* Is there a page that supplies this info or must we here add a dict supplying the supported channels.
 * The syntax used for the URLs. This involves several things:
   * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"
@@ -67,7 +68,8 @@ Before continuing you need the following information:
 Before continuing you need the following information:
 * The syntax used for the URLs. This involves several things:
   * does it fetch evey channel separate, in grouppages, all together or can you supply a list of channels to fetch
-  * does it fetch every day separate, a set number of days starting from the requested day, a full week surounding the requested day, all the days you want in one or a set number of programmes.
+  * does it fetch every day separate, a set number of days starting from the requested day, a full week surounding the requested day, all the days you want in one or a set number of programmes.  
+Sometimes you have several options. Splitting it in more pages can make the total time needed for a run longer, but not always. On the other side splitting it up in more pages reduces the chance and the effect of failures. Also fetching more then one day in one is mostly only used the first time. Consecutive runs only fetch the current day and any unknown days, most times being one or none.
   * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"
   * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formating functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basicly set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword.
