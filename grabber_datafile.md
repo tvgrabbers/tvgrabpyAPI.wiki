@@ -37,7 +37,7 @@ This is similar to [[version_message|grabber_datafile#version_message]], but tri
 -type: string  
 -default: "UTC"  
 -As of version: 1.0.0  
-This is the timezone for where your grabber is meant to be used. Next to this timezone, every source file has a timezone defined for all the datetimes grabbed from that source, there is a user changeable [[output_tz|frontend] defaulted in your frontend and a [[combined-channels-tz|grabber_datafile#combined-channels-tz]]. All timezones default to UTC, which is also used for all internal datetime calculations.
+This is the timezone for where your grabber is meant to be used. Next to this timezone, every source file has a timezone defined for all the datetimes grabbed from that source, there is a user changeable [[output_tz|frontend] defaulted in your frontend and a [[combined-channels-tz|grabber_datafile#-combined-channels-tz]]. All timezones default to UTC, which is also used for all internal datetime calculations.
 
 ####* language
 -type: string  
