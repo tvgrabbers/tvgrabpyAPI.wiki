@@ -11,7 +11,7 @@ These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Gloss
  * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url_type]] 3, 7, 11 and 15) it also must contain a "fetch_grp".
  * "**base-channels**": Like "channels", but it must contain a [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) that is applicable to the base-pages. Normally it is only used when "channels" is absent, but if you have set the [[write_info_files|debugging#infofiles]] debug option, instead of fetching a separate page this data_def is used to check on line-up changes. 
  * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The current list of allowed return keywords can be found in [[tv_grab_API.json|grabber_datafile#tv_grab_apijson]] under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
- * "**detail**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. To enable detail-page fetching this source must be present in [["detail_sources"|grabber_datafile#detail_sources]] and the [["detail_processor"|sourcefile#detail_processor]] keyword must be set True in this file. It must in the root contain a [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "start-time", "stop-time", "channelid" and "name" from this list.
+ * "**detail**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. To enable detail-page fetching this source must be present in [["detail_sources"|grabber_datafile#detail_sources]] and the [["detail_processor"|sourcefile#detail_processor]] keyword must be set True in this file. It must in the root contain a [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.
  * "**detail2**": containing an alternative [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. At present not activated.
 
 At least "**base**" and either "**channels**" or "**base-channels**" must be present, except for the [[virtual source|sourcefile#-is_virtual]] which should only have a "**channels**" data_def with a simple list of the supplied channels.  
@@ -612,20 +612,6 @@ The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are
 
 **--Mandatory--**
 
-#####
-* Type: 
-* Default: 
-
-
-#####
-* Type: 
-* Default: 
-
-
-**--Optional--**
-
-#####
-* Type: 
-* Default: 
-
+They can contain all the above keywords as defined for base [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), with none being mandatory. However it is good practice to include at least "start-time", "stop-time", "channelid" and "name".  
+Add to the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) the keyword [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.
 
