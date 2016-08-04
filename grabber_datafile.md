@@ -1,4 +1,4 @@
-##Creating the Grabber datafile Syntax
+##Grabber datafile Syntax
 
 This is a JSON data-file that together with [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) is retrieved from internet on every run (except when run with `--use-only-cache` or `-u`, when the local file is used) and that contains all the frontend specific data. If you name your frontend `tv_grab_xx.py`, you name this file `tv_grab_xx.json`. You can also use the dutch/flemish file [tv_grab_nl.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_nl.json) as reference. If a satisfactory default is given, you can leave out the keyword. The following keywords are recognized:
 
