@@ -610,8 +610,6 @@ The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are
 
 ####detail, detail2
 
-**--Mandatory--**
-
 They can contain all the above keywords as defined for base [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), with none being mandatory. However it is good practice to include at least "start-time", "stop-time", "channelid" and "name".  
 Add to the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) the keyword [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.
 
