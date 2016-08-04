@@ -15,7 +15,7 @@
   
 * Syntax pages:
   * Goto the [[sourcefile|sourcefile]] syntax page  
-  * Goto the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)  
+  * Goto the [DataTreeGrab data_def page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
   * Goto the [[graber datafile|grabber_datafile]] syntax page  
 
 * [[Debugging|debugging]]
