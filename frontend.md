@@ -41,17 +41,15 @@ if tvgrabpyAPI.version()[1:4] < (1,0,0):
 class Configure(tvgrabpyAPI.Configure):
     def __init__(self):
         # We need these in __init__ to determin log names etc. If not set here prior to running __init__ we use defaults
-        self.name ='tv_grab_nl3_py'
-        self.datafile = 'tv_grab_nl'
-        tvgrabpyAPI.Configure.__init__(self)
+        tvgrabpyAPI.Configure.__init__(self, name = 'tv_grab_nl3_py', datafile = 'tv_grab_nl')
         # Version info and description from the frontend as returned by the version function
         self.country = 'The Netherlands'
         self.description = 'Dutch/Flemish grabber combining multiple sources.'
         self.major = 3
         self.minor = 0
-        self.patch = 0
-        self.patchdate = u'20160619'
-        self.alfa = True
+        self.patch = 1
+        self.patchdate = u'20160802'
+        self.alfa = False
         self.beta = True
         # The default timezone to use in the xmltv output file. Can be overruled in the users configuration.
         self.opt_dict['output_tz'] = 'Europe/Amsterdam'
