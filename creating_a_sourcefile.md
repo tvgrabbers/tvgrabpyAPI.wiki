@@ -98,7 +98,9 @@ or
 "url-data":{},
 ```
 Here [[url-type|sourcefile#-url-type]] and [url-data](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-data) and in the first example [accept-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#accept-header) can be left out as they provide the default values. If you need to supply more header data then just the [accept-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#accept-header), you can use [url-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-header) instead. It accepts a dict of name/value pairs. So:  
-```"url-header":{"accept":"application/vnd.channel.vrt.be.channels_1.1+json"}```  
+```
+"url-header":{"accept":"application/vnd.channel.vrt.be.channels_1.1+json"}
+```  
 would do the same in above axample. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).  
 If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glossary#encoding) we'll try to extract it from the returned page-header or html-header, but if you know you better set it.
 
