@@ -10,12 +10,13 @@
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
     * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Integrating the source into the graber datafile|creating_a_sourcefile#integrating-the-source-into-the-graber-datafile]]
+  * [[Channel Names|creating_a_sourcefile#channel-names]]
+  * [[Empty Channels|creating_a_sourcefile#empty-channels]]
 * [[Extras|creating_a_sourcefile#extras]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
   * [[Detail pages|creating_a_sourcefile#detail-pages]]
   * [[Cattrans|creating_a_sourcefile#cattrans]]
   * [[Rating|creating_a_sourcefile#rating]]
-  * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[Creating a virtual source|creating_a_sourcefile#creating-a-virtual-source]]
   * [[|creating_a_sourcefile#]]
 
@@ -165,6 +166,16 @@ Next you add the channels to [["source_channels"|grabber_datafile#-source_channe
 The main-key is the sourceid you defined under [["sources"|grabber_datafile#-sources]]. The values in the contained dict are the "channelids" from this source with the keys being the chanid and normally also the xmltvid. If not defined here the chanid will default to the sourceid and the channelid concatenated with a hiven in between. By linking the channelid to a chanid from another source you link them.  
 By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] you activate the source. You should also add the sourceid to [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]]. If missing in those last two the sourceid will be added automatically to the end. If missing in [["sources"|grabber_datafile#-sources]] or [["active_sources"|grabber_datafile#-active_sources]] it is removed from all others, deactivating the source.  
 
+###Channel Names
+
+###Empty Channels
+
+###Prime Source
+
+###Channel Grouping
+
+###Channel Logos
+
 ##Extras 
 
 ###The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
@@ -174,8 +185,6 @@ By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] 
 ###Cattrans
 
 ###Rating
-
-###Empty Channels
 
 ###Creating a virtual source
 A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [[combined_channels|grabber_datafile#-combined_channels]] and [[combined_channels-tz|grabber_datafile#-combined_channels-tz]] keywords.  
