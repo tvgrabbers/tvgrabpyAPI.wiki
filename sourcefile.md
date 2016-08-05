@@ -244,20 +244,25 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url_
 
 ##More about the data_defs
 Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
- * 101: This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
-  * input:
-    * 0: a full url pointing to an channel-icon or logo  
-  * output:  a two part tuple
+
+####* 101: 
+* **input:**
+  * 0: a full url pointing to an channel-icon or logo  
+* **output:**  a two part tuple  
+
+This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
 It compares the start of the url on whether it matches any of the values in [[logo_provider|grabber_datafile#-logo_provider]]. If a match is found it returns a two part tuple with first the second part of the URL and second the ID of the [[logo_provider|grabber_datafile#-logo_provider]]. If no match is found `('',-1)` is returned.
- * 102: Extract roles from a set of lists or named dicts  
-  * input:
-    * 0: a list of names or a comma separated string with names
-    * 1: a list with the coresponding roles or a single role as in [[roletrans|grabber_datafile#-roletrans]]
-	* 2: an optional list with the coresponding character an actor impersonates  
-  * or: 
-	* 0: a list of dicts with the key being a role in [[roletrans|grabber_datafile#-roletrans]] and the value a list or comma separated string of names.  
-  * output: a credits dict as used by tv_grab_py_API  
+
+####* 102: 
+* **input:**
+  * 0: a list of names or a comma separated string with names
+  * 1: a list with the coresponding roles or a single role as in [[roletrans|grabber_datafile#-roletrans]]
+  * 2: an optional list with the coresponding character an actor impersonates  
+* or: 
+  * 0: a list of dicts with the key being a role in [[roletrans|grabber_datafile#-roletrans]] and the value a list or comma separated string of names.  
+* **output:** a credits dict as used by tv_grab_py_API  
   
+Extract roles from a set of lists or named dicts  
 An example from humo.be.  First item 14, 15 and 16 of ["base"]["data"]["values"] and next the [link_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#link_def) in ["base"]["values"]
 ```
 	[{"key":"program"},
@@ -292,12 +297,13 @@ And here from the primo.eu detail pages {"varid":1} is a dict as a result from u
 ```
 	"credits":{"funcid":102, "data":[{"varid":1}]},
 ```
- * 103: Extract roles from a string by looking for keywords
-  * input:
-    * 0: a string, for instance the description or a list of strings
-	* 1: optionally a list or a single string to look for specifically. (those do not need to be followed by a ":")
-  * output: a credits dict as used by tv_grab_py_API  
+####* 103: 
+* **input:**
+  * 0: a string, for instance the description or a list of strings
+  * 1: optionally a list or a single string to look for specifically. (those do not need to be followed by a ":")
+* **output:** a credits dict as used by tv_grab_py_API  
 
+Extract roles from a string by looking for keywords.  
 The string is first scanned for words followed by a ":"  and the strings given in data[1] and an itermediate dict with the following strings is returned. Next the keywords in this dict are compared with the role-names in [[roletrans|grabber_datafile#-roletrans]].  
 An example where the description is scanned for credits:
 ```
@@ -308,49 +314,55 @@ And looking for a specific keyword (meaning in english "with among others"):
 	"credits":{"funcid":103, "data":[{"varid":6}, "met oa"], "default":{}},
 ```
 
- * 104: Process a rating item  
-  * input:
-    * 0: a string or list containing rating item(s)
-	* 1: optional the "as_list" keyword
-	* 2: an integer value defaulting to `1`
-  * output: A rating list  
-  If a string is offered and the "as_list" keyword is given the string is character by character searched for the keywords as given in the [["rating"|sourcefile#-rating]] dict. Data[2] denotes the maximum length of sub-string that is looked for.  
-  If just a string is given that string is compared to the key values in [["rating"|sourcefile#-rating]]  
-  If a list of strings is given every string is compared.
+####* 104: 
+Process a rating item  
+* **input:**
+  * 0: a string or list containing rating item(s)
+  * 1: optional the "as_list" keyword
+  * 2: an integer value defaulting to `1`
+* **output:** A rating list  
+
+Process a rating item  
+  * If a string is offered and the "as_list" keyword is given the string is character by character searched for the keywords as given in the [["rating"|sourcefile#-rating]] dict. Data[2] denotes the maximum length of sub-string that is looked for.  
+  * If just a string is given that string is compared to the key values in [["rating"|sourcefile#-rating]]  
+  * If a list of strings is given every string is compared.
 
 ```
 	"rating":{"funcid":104, "data":[{"varid":10},"as_list", 2]}}},
 ```
   
- * 105: Check the text in data[1] for the presence of keywords to determine genre  
-  * input:
-    * 0: A dict of keywords and genres
-	* 1: the string to scan for the keywords.
-  * output: a Genre
+####* 105: 
+* **input:**
+  * 0: A dict of keywords and genres
+  * 1: the string to scan for the keywords.
+* **output:** a Genre  
   
+Check the text in data[1] for the presence of keywords to determine genre  
 An example from oorboekje.nl: {"varid":0} is the name of the programme and {"varid":5} the description. {"varid":7} is a boolean indicating the presence of a logo for non-stop music. "funcid":7 returns data[1] if data[0] is True else data[2]
 ```
 	"genre":{"funcid":7, "data":[{"varid":7},"muziek",{"funcid": 105, "data":[
 			{"muziek": "muziek", "nieuws": "nieuws/actualiteiten", "sport": "sport", "actualiteiten": "nieuws/actualiteiten"}, 
 			{"varid":5}, {"varid":0}], "default": "overige"}]},
 ```
- * 106: split a genre code in a generic part of known length and a specific part  
-  * input:
-    * 0: A string value
-	* 1: An integer giving the length of the genric part
-  * output: A two part list containing genre and subgenre
-  
+####* 106: 
+* **input:**
+  * 0: A string value
+  * 1: An integer giving the length of the genric part
+* **output:** A two part list containing genre and subgenre  
 
+split a genre code in a generic part of known length and a specific part  
 ```
 	"genres":{"funcid":106, "data":[{"varid":8}, 5]},
 ```
 
- * 201: Originaly 107 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a dict through the [DataTreeGrab name](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#namedict) keyword
-  * input:
-    * 0: A dict
-	* 1: A list of known keywords
-  * output: None  
-  Return a message to infofiles if a keyword in the data[0] dict is not in the data[1] list
+####* 201: 
+* **input:**
+  * 0: A dict
+  * 1: A list of known keywords
+* **output:** None  
+
+Return a message to infofiles if a keyword in the data[0] dict is not in the data[1] list  
+Originaly 107 which is also accepted, but by moving it to a 200 number it won't give a warning as it does not return a value. It returns unlisted values to infofiles in a dict through the [DataTreeGrab name](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#namedict) keyword
 
 ```
 	"--log-unknown--":{"funcid":201, "data":[{"varid": 1}, 
@@ -394,7 +406,7 @@ It should be one of the groups defined in [[channel_groups|grabber_datafile#-cha
 * Type: Two part tuple or list
 * Default: None
 
-Use data_def link function [[101|sourcefile#more-about-the-data_defs]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.  
+Use data_def link function [[101|sourcefile#-101]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.  
 You can set an alternative order in your [[logo_names|grabber_datafile#-logo_source_preference]] 
 
 #####* HD
@@ -501,7 +513,7 @@ Sometimes a channels shares multiple broadcasters. This string value, if present
 * Default: 
 * xmltv.dtd tag: credits/`<credit title>` with optional role as attribute
 
-It should be a dict with "director", "actor", "guest", "writer", "composer", "presenter", "reporter", "commentator", "adapter", "producer", "editor" as key and a list of names or name/role-name dicts as content. If you know the kind of credit use that as return-value and the list is enough. Use data_def link function [[102|sourcefile#more-about-the-data_defs]] or [[103|sourcefile#more-about-the-data_defs]] above to extract/format the list(s) if not already correctly returned.
+It should be a dict with "director", "actor", "guest", "writer", "composer", "presenter", "reporter", "commentator", "adapter", "producer", "editor" as key and a list of names or name/role-name dicts as content. If you know the kind of credit use that as return-value and the list is enough. Use data_def link function [[102|sourcefile#-102]] or [[103|sourcefile#-103]] above to extract/format the list(s) if not already correctly returned.
 
 #####* country
 * Type: list of two letter country codes
@@ -542,14 +554,14 @@ We assume this to be a count/season
 * Default: 
 * xmltv.dtd tag: category
 
-If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber-datafile#-cattrans]] else this value is used with [[language|sourcefile#-language]] as lang attribute. Use data_def link function [[105|sourcefile#more-about-the-data_defs]] to try to extract/guess a genre from the description or title.
+If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber-datafile#-cattrans]] else this value is used with [[language|sourcefile#-language]] as lang attribute. Use data_def link function [[105|sourcefile#-105]] to try to extract/guess a genre from the description or title.
 
 #####* genres
 * Type: String or list
 * Default: 
 * xmltv.dtd tag: 
 
-If you need to separate an item into genre/subgenre use this keyword and use data_def link function [[106|sourcefile#more-about-the-data_defs]] to do the separating.
+If you need to separate an item into genre/subgenre use this keyword and use data_def link function [[106|sourcefile#-106]] to do the separating.
 
 #####* group
 * Type: String
@@ -611,7 +623,7 @@ Only used if [[airdate|sourcefile#airdate]] is not present
 * Default: 
 * xmltv.dtd tag: rating with system set to the "name" value in [[rating|grabber-datafile#-rating]]
 
-Use data_def link function [[104|sourcefile#more-about-the-data_defs]] to translate source specific rating to grabber specific using the [[rating|sourcefile#-rating]] table.
+Use data_def link function [[104|sourcefile#-104]] to translate source specific rating to grabber specific using the [[rating|sourcefile#-rating]] table.
 
 #####* rerun
 * Type: Boolean
