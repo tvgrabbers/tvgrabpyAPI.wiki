@@ -2,7 +2,13 @@
 * [[The basics|creating_a_sourcefile#the-basics]]
   * [[The root keywords|creating_a_sourcefile#the-root-keywords]]
   * [[The "channels" data_def|creating_a_sourcefile#the-channels-data_def]]
+    * [[The URL|creating_a_sourcefile#the-url]]
+    * [[The init-path|creating_a_sourcefile#the-init-path]]
+    * [[The key-path|creating_a_sourcefile#the-key-path]]
+    * [[The extracted values|creating_a_sourcefile#the-extracted-values]]
+    * [[The value_defs|creating_a_sourcefile#the-value_defs]]
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
+    * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Integrating the source into the graber datafile|creating_a_sourcefile#integrating-the-source-into-the-graber-datafile]]
 * [[Extras|creating_a_sourcefile#extras]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
@@ -80,6 +86,7 @@ If the source does not supply channel data, we'll have to add them here in the f
 			"RTLT": {"name": "RTL Telekids", "group": 7, "icon": "logo_telekids.png", "icongrp": 3}}},
 ```
 ####The URL
+- location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 Else we start setting up the URL data like:
 ```
 "url":["http://www.tvgids.tv/zenders/"],
@@ -105,6 +112,18 @@ Here [[url-type|sourcefile#-url-type]] and [url-data](https://github.com/tvgrabb
 would do the same in above axample. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).  
 If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glossary#encoding) we'll try to extract it from the returned page-header or html-header, but if you know you better set it.
 
+####The init-path
+- location: `data/init-path` 
+
+####The key-path
+- location: `data/key-path` or `data/iter/key-path`
+
+####The extracted values
+- location: `data/values` or `data/iter/values`
+
+####The value_defs
+- location: `values` 
+
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
 Before continuing you need the following information:
@@ -118,6 +137,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 * For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it in through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
 
 ####The URL
+- location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 ##Integrating the source into the [[graber datafile|grabber_datafile]]
 
