@@ -148,4 +148,83 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 ###Detail pages
 
 ###Creating a virtual source
+A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [[combined_channels|grabber_datafile#-combined_channels]] and [[combined_channels-tz|grabber_datafile#-combined_channels-tz]] keywords.  
+Use something like:
 
+```
+{"file-name":"source-virtual.nl",
+	"description":[
+		"This is the datafile on how to get the program-data of this site",
+		"Do not change this file as it will get overwritten on any update",
+		"If you thing it needs adjusting open an issue on https://github.com/tvgrabbers/tvgrabpyAPI/"],
+    "name":"virtual.nl",
+	"is_virtual": true,
+    "language":"nl",
+    "version":1,
+    "api-version":[1,0,0],
+    "detail_processor":false,
+    "channels":{
+        "url":null,
+        "data":{
+			"cartoonsat": {"name": "Cartoon Network (satelliet)", "group": 7, "icon": "cartoon_network.png", "icongrp": 4},
+			"disneyxdsat": {"name": "Disney XD (TV Vlaanderen)", "group": 9, "icon": "disney_xd_v2.png", "icongrp": 4},
+			"kzoomkanaalz": {"name": "vtmKzoom/KanaalZ", "group": 9},
+			"npopolitiekbest": {"name": "NPO Politiek/Best", "group": 1},
+			"omroepbrabantsat": {"name": "Omroep Brabant (satelliet)", "group": 6, "icon": "omroep_brabant.png", "icongrp": 4},
+			"veronicadxd": {"name": "Veronica / Disney XD (virtual)", "group": 1, "icon": "veronica_disney_xd2.png", "icongrp": 4}}}}
+```
+but replace the "nl" part in "file-name" and "name" with the short used to name your frontend and replace the channels under "channels/data" with your own.  
+Next add them to your [[graber datafile|creating_a_grabber_datafile]] like:
+```
+	"sources":{
+    ...
+		"11":{
+			"json file":"source-virtual.nl",
+			"version":0,
+			"cattrans type":null,
+			"cattransid":null}},
+    ...
+	"source_channels":{
+    ...
+		"11":{"11-cartoonsat": "cartoonsat",
+			"11-disneyxdsat": "disneyxdsat",
+			"11-kzoomkanaalz": "kzoomkanaalz",
+			"11-npopolitiekbest": "npopolitiekbest",
+			"11-omroepbrabantsat": "omroepbrabantsat",
+			"11-veronicadxd": "veronicadxd"},
+    ...
+	"combined_channels":{
+		"--description--":["This is a dict of channel combinations. If the combination exists on one of the sources,",
+			"that source suplies the chanid, else a virtual chanid is created",
+			"every definition is a list of channels to be merged into this chanid",
+			"It at least contains a chanid, but can also be a dict with next to the chanid a start and end time",
+			"If in a definition any times are provided the following rules apply!",
+			"For these times the above 'combined-channels-tz' timezone must be used!",
+			"If start or end time is invalid, it is removed. Next missing start/end times will get replaced by 0:00/24:00",
+			"If the children do overlap, end times will get truncated! So if they align you can leave out end times,",
+			"but partially leaving out start times will probably result in a cuckoo pushing the other(s) out!",
+			"If you want a child to fill-up certain slots, you can add a slots keyword followed by a list of names"],
+		"11-cartoonsat": [
+			{"chanid": "0-21", "start": "6:00", "end": "21:00"}],
+		"11-disneyxdsat": [
+			{"chanid": "0-311", "start": "4:00", "end": "18:00"}],
+		"11-omroepbrabantsat": [
+			{"chanid": "0-114", "start": "6:00", "end": "0:00"}],
+		"11-kzoomkanaalz": [
+			{"chanid": "1-vtmkzoom", "start": "6:00", "end": "20:00"},
+			{"chanid": "1-kanaalz", "start": "20:00", "end": "0:00"}],
+		"11-npopolitiekbest": [
+			{"chanid": "1-politiek-24", "start": "6:00", "end": "18:00"}, 
+			{"chanid": "0-316", "start": "18:00", "end": "6:00"}],
+		"11-veronicadxd": [
+			{"chanid": "0-34", "start": "18:00", "end": "4:00"},
+			{"chanid": "0-311", "start": "4:00", "end": "18:00"}],
+		"1-veronica": [
+			{"chanid": "0-34", "start": "18:00", "end": "4:00"}, 
+			{"chanid": "0-311", "start": "4:00", "end": "18:00", "slots": ["disney xd"]}],
+		"1-ketnet-canvas-2": ["8-ketnet", "8-eenplus"],
+		"1-nickelodeon": ["0-467"],
+		"5-24443943080": ["0-301", "1-cbeebies"]},
+```
+Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a virtual channel and adds the separate listings to it. The second one starts with an existing combined listing on source 1 and then merges the two seperate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the seperate listings supply better data it might get overruled by the data from "1-veronica".  
+Don't forget to add the sourceid to [["active_sources"|grabber_datafile#-active_sources]], [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]].
