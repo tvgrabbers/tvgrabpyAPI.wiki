@@ -13,6 +13,9 @@
 * [[Extras|creating_a_sourcefile#extras]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
   * [[Detail pages|creating_a_sourcefile#detail-pages]]
+  * [[Cattrans|creating_a_sourcefile#cattrans]]
+  * [[Rating|creating_a_sourcefile#rating]]
+  * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[Creating a virtual source|creating_a_sourcefile#creating-a-virtual-source]]
   * [[|creating_a_sourcefile#]]
 
@@ -167,6 +170,12 @@ By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] 
 ###The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 
 ###Detail pages
+
+###Cattrans
+
+###Rating
+
+###Empty Channels
 
 ###Creating a virtual source
 A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [[combined_channels|grabber_datafile#-combined_channels]] and [[combined_channels-tz|grabber_datafile#-combined_channels-tz]] keywords.  
