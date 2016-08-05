@@ -65,6 +65,40 @@ Before continuing you need the following information:
   * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")?
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
   
+If the source does not supply channel data, we'll have to add them here in the format normally returned by this [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) like:
+```
+	"channels":{
+		"url":null,
+		"data":{
+			"RTL4": {"name": "RTL 4", "group": 1, "icon": "logo_rtl4_med_dark.png", "icongrp": 3},
+			"RTL5": {"name": "RTL 5", "group": 1, "icon": "logo_rtl5.png", "icongrp": 3},
+			"RTL7": {"name": "RTL 7", "group": 1, "icon": "logo_rtl7_trans.png", "icongrp": 3},
+			"RTL8": {"name": "RTL 8", "group": 1, "icon": "logo_rtl8.png", "icongrp": 3},
+			"RTLZ": {"name": "RTL Z", "group": 1, "icon": "logo_rtlz.png", "icongrp": 3},
+			"RTLL": {"name": "RTL Lounge", "group": 7, "icon": "logo_rtllounge.png", "icongrp": 3},
+			"RTCR": {"name": "RTL Crime", "group": 7, "icon": "logo_rtlcrime.png", "icongrp": 3},
+			"RTLT": {"name": "RTL Telekids", "group": 7, "icon": "logo_telekids.png", "icongrp": 3}}},
+```
+Else we start setting up the URL data like:
+```
+"url":["http://www.tvgids.tv/zenders/"],
+"data-format":"text/html",
+"encoding":"utf-8",
+"accept-header":null,
+"url-type":0,
+"url-data":{},
+```
+or
+```
+"url":["http://services.vrt.be/channel/s"],
+"data-format":"application/json",
+"encoding":"utf-8",
+"accept-header":"application/vnd.channel.vrt.be.channels_1.1+json",
+"url-type": 0,
+"url-data":{},
+```
+Here [[url-type|sourcefile#-url-type]] and [url-data](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-data) and in the first example [accept-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#accept-header) can be left out as the provide the default values. If you need to supply more header data then just the [accept-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#accept-header), you can use [url-header](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-header) instead. It accepts a dict of name/value pairs. So:`"url-header":{"accept":"application/vnd.channel.vrt.be.channels_1.1+json"}` would do the same in above axample. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).
+
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
 Before continuing you need the following information:
