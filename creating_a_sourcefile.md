@@ -31,7 +31,7 @@ A source file is a JSON dict consisting of several values used by tv_grab_py_API
 When creating a new **sourcefile** for a new grabber you should first create a [[grabber datafile|creating_a_grabber_datafile]] or at least the basics, as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that  handy.  
 
 #####example.com
-In all examples we use "example.com" as the base url, replace it with your own.  
+In all examples we use "example.com" as the base url, with a filename "source-example.com.json" Replace it with your own.  
 
 ##The basics
 You can use `tv_grab_test_json.py source-example.com.json` to test the syntax. At present (version 1.0.1) it does not test the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
@@ -140,6 +140,27 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 ##Integrating the source into the [[graber datafile|grabber_datafile]]
+You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0`:
+```
+	"sources":{
+    ...
+		"3":{
+			"json file":"source-example.com",
+			"version":0,
+    ...
+```
+If the url to download the file is different then the one set in [["source-url"|grabber_datafile#-source-url]], you can add a "json_url" to the record.  
+Next you add the channels to [["source_channels"|grabber_datafile#-source_channels]] making it possible to link them to the channels from other sources:
+```
+	"source_channels":{
+    ...
+		"3":{"3-1": "1",
+			"3-2": "2",
+			"1-nickelodeon": "89",
+    ...
+```
+The main-key is the sourceid you defined under [["sources"|grabber_datafile#-sources]]. The values in the contained dict are the "channelids" from this source with the keys being the chanid and normally also the xmltvid. If not defined here the chanid will default to the sourceid and the channelid concatenated with a hiven in between. By linking the channelid to a chanid from another source you link them.  
+By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] you activate the source. You should also add the sourceid to [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]]. If missing in those last two the sourceid will be added automatically to the end. If missing in [["sources"|grabber_datafile#-sources]] or [["active_sources"|grabber_datafile#-active_sources]] it is removed from all others, deactivating the source.  
 
 ##Extras 
 
