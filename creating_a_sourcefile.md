@@ -160,8 +160,8 @@ Use something like:
     "name":"virtual.nl",
 	"is_virtual": true,
     "language":"nl",
-    "version":1,
-    "api-version":[1,0,0],
+    "version":0,
+    "api-version":[1,0,1],
     "detail_processor":false,
     "channels":{
         "url":null,
@@ -173,8 +173,8 @@ Use something like:
 			"omroepbrabantsat": {"name": "Omroep Brabant (satelliet)", "group": 6, "icon": "omroep_brabant.png", "icongrp": 4},
 			"veronicadxd": {"name": "Veronica / Disney XD (virtual)", "group": 1, "icon": "veronica_disney_xd2.png", "icongrp": 4}}}}
 ```
-but replace the "nl" part in "file-name" and "name" with the short used to name your frontend and replace the channels under "channels/data" with your own.  
-Next add them to your [[graber datafile|creating_a_grabber_datafile]] like:
+but replace the "nl" part in "file-name" and "name" with the short used to name your frontend (so for frontend tv_grab_de.py with grabber-datafile tv_grab_de.json it becomes source--virtual.de and virtual.de) and replace the channels under "channels/data" with your own.  
+Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the example using 11 as sourceid for the virtual source) like:
 ```
 	"sources":{
     ...
