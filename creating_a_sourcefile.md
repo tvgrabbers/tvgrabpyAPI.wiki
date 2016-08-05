@@ -17,18 +17,18 @@
   * [[|creating_a_sourcefile#]]
 
 **Links:**  
-Goto the [[sourcefile syntax|sourcefile]]  
-Goto the [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) file  
-Goto the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)  
-Goto the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
-Goto  the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension)  
+Go to the [[sourcefile syntax|sourcefile]]  
+Go to the [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) file  
+Go to the [DataTreeGrab pages](https://github.com/tvgrabbers/DataTree/wiki)  
+Go to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
+Go to  the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension)  
 Goto  the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension)  
-Goto the [DataTreeGrab Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
-Goto the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/examples)  
-Goto the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd)  
+Go to the [DataTreeGrab Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
+Go to the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/examples)  
+Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd)  
 
 A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile.  
-When creating a new **sourcefile** for a new grabber you should first create a [[graber datafile|creating_a_grabber_datafile]] or at least the basics, as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that  handy.  
+When creating a new **sourcefile** for a new grabber you should first create a [[grabber datafile|creating_a_grabber_datafile]] or at least the basics, as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that  handy.  
 
 #####example.com
 In all examples we use "example.com" as the base url, replace it with your own.  
@@ -109,7 +109,7 @@ Here [[url-type|sourcefile#-url-type]] and [url-data](https://github.com/tvgrabb
 ```
 "url-header":{"accept":"application/vnd.channel.vrt.be.channels_1.1+json"}
 ```  
-would do the same in above axample. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).  
+would do the same in above example. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).  
 If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glossary#encoding) we'll try to extract it from the returned page-header or html-header, but if you know you better set it.
 
 ####The init-path
@@ -128,12 +128,12 @@ If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glo
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
 Before continuing you need the following information:
 * The syntax used for the URLs. This involves several things:
-  * does it fetch evey channel separate, in grouppages, all together or can you supply a list of channels to fetch?
-  * does it fetch every day separate, a set number of days starting from the requested day, a full week surounding the requested day, all the days you want in one or a set number of programmes?  
+  * does it fetch evey channel separate, in group-pages, all together or can you supply a list of channels to fetch?
+  * does it fetch every day separate, a set number of days starting from the requested day, a full week surrounding the requested day, all the days you want in one or a set number of programmes?  
 Sometimes you have several options. Splitting it in more pages can make the total time needed for a run longer, but not always. On the other side splitting it up in more pages reduces the chance and the effect of failures. Also fetching more then one day in one is mostly only used the first time. Consecutive runs only fetch the current day and any unknown days, most times being one or none.
   * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")?
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
-  * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formating functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basicly set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
+  * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formatting functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basically set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
 * For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it in through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
 
 ####The URL
@@ -173,7 +173,7 @@ Use something like:
 			"omroepbrabantsat": {"name": "Omroep Brabant (satelliet)", "group": 6, "icon": "omroep_brabant.png", "icongrp": 4},
 			"veronicadxd": {"name": "Veronica / Disney XD (virtual)", "group": 1, "icon": "veronica_disney_xd2.png", "icongrp": 4}}}}
 ```
-but replace the "nl" part in "file-name" and "name" with the short used to name your frontend (so for frontend tv_grab_de.py with grabber-datafile tv_grab_de.json it becomes source--virtual.de and virtual.de) and replace the channels under "channels/data" with your own.  
+but replace the "nl" part in "file-name" and "name" with the short used to name your frontend (so for frontend tv_grab_de.py with grabber-datafile tv_grab_de.json it becomes source-virtual.de and virtual.de) and replace the channels under "channels/data" with your own.  
 Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the example using 11 as sourceid for the virtual source) like:
 ```
 	"sources":{
@@ -226,5 +226,5 @@ Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the ex
 		"1-nickelodeon": ["0-467"],
 		"5-24443943080": ["0-301", "1-cbeebies"]},
 ```
-Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a virtual channel and adds the separate listings to it. The second one starts with an existing combined listing on source 1 and then merges the two seperate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the seperate listings supply better data it might get overruled by the data from "1-veronica".  
+Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a virtual channel and adds the separate listings to it. The second one starts with an existing combined listing on source 1 and then merges the two separate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the separate listings supply better data it might get overruled by the data from "1-veronica".  
 Don't forget to add the sourceid to [["active_sources"|grabber_datafile#-active_sources]], [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]].
