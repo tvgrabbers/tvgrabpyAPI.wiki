@@ -79,6 +79,7 @@ If the source does not supply channel data, we'll have to add them here in the f
 			"RTCR": {"name": "RTL Crime", "group": 7, "icon": "logo_rtlcrime.png", "icongrp": 3},
 			"RTLT": {"name": "RTL Telekids", "group": 7, "icon": "logo_telekids.png", "icongrp": 3}}},
 ```
+####The URL
 Else we start setting up the URL data like:
 ```
 "url":["http://www.tvgids.tv/zenders/"],
@@ -115,6 +116,8 @@ Sometimes you have several options. Splitting it in more pages can make the tota
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
   * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formating functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basicly set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
 * For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it in through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
+
+####The URL
 
 ##Integrating the source into the [[graber datafile|grabber_datafile]]
 
