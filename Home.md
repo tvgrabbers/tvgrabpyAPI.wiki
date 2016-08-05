@@ -5,7 +5,7 @@
 * Installation Under construction. (See also the frontpage)
 * Configuration Under construction
 * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
-* Goto the English [Google Forum](https://groups.google.com/forum/#!forum/tvgrabapi)
+* Goto the English [Google Forum](https://groups.google.com/forum/#!forum/tvgrabpyapi)
 
 ### The developer pages
 * Instructions on creating new items:
@@ -19,6 +19,6 @@
   * Goto the [DataTreeGrab data_def page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
   * Goto the [[graber datafile|grabber_datafile]] syntax page  
 
-* Goto the English [Developer Google List](https://groups.google.com/forum/#!forum/tvgrabapi-developer)
+* Goto the English [Developer Google List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer)
 * [[Debugging|debugging]]
 
