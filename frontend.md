@@ -8,7 +8,7 @@ Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] 
   * self.update_url is where a user can find updates. It will be mentioned in the log if there are any.
   * self.compat_text is the text that will be appended to the xmltvIDs if the user sets the compat flag. It is also settable in your grabber datafile through the [[compat_text|grabber_datafile#compat_text]] keyword  
   
-Next you continue to create a [grabber_datafile|create_a grabber_datafile].
+Next you continue to create a [[grabber_datafile|create_a grabber_datafile]].
 
 ###The Dutch/Flemish frontend
 ```

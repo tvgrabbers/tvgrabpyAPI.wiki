@@ -1,5 +1,7 @@
 #Creating the Grabber datafile
 * [[The basics|creating_a_grabber_datafile#the-basics]]
+  * [[roletrans|creating_a_grabber_datafile#roletrans]]
+  * [[cattrans|creating_a_grabber_datafile#cattrans]]
 
 
 ##The basics
@@ -15,8 +17,14 @@ Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a bas
 		"gap text":"Programmainfo en Reclame"},
 	"cattrans_unknown":"Overige",
 	"unknown_program_title":"Geen Programmagegevens Beschikbaar",
+    "sources":{},
+    "source_channels":{},
+    "active_sources":[],
 ```
-You set a timezone and language or leave them to the defaults: "UTC" and "en" and you give your language version for the others. This leaves two others: [["roletrans"|grabber_datafile#-roletrans]] and [["cattrans"|grabber_datafile#-cattrans]]. [["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with adding values, when you encounter them or you can already add some common translations in your language to the lists:
+You set a timezone and language or leave them to the defaults: "UTC" and "en" and you give your language version for the others. This leaves two others: [["roletrans"|grabber_datafile#-roletrans]] and [["cattrans"|grabber_datafile#-cattrans]]. These are default translation tables the user can adapt in tv_grab_xx_py.set. 
+
+###roletrans
+[["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with adding values, when you encounter them or you can already add some common translations in your language to the lists:
 ```
 	"roletrans":{
 		"director": ["director"],
