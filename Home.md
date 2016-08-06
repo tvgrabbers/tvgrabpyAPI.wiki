@@ -9,7 +9,7 @@
 
 ### The developer pages
 * Goto the English [Developer Google List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer)
-* Instructions on creating new items:
+* HowTo create new items:
   * Creating a [[sourcefile|creating_a_sourcefile]]  
   * Creating the [[graber datafile|creating_a_grabber_datafile]]  
   * Creating a [[frontend|frontend]]  

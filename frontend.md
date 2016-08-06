@@ -6,7 +6,9 @@ Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] 
   * self.source_url is the location where your grabber_datafile can be downloaded. If the sourcefiles themselves are somewhere else, that can be set in that file.
   * self.datafile is the name of your grabber_datafile with .json appended to it.
   * self.update_url is where a user can find updates. It will be mentioned in the log if there are any.
-  * self.compat_text is the text that will be appended to the xmltvIDs if the user sets the compat flag. It is also settable in your grabber datafile through the [[compat_text|grabber_datafile#compat_text]] keyword
+  * self.compat_text is the text that will be appended to the xmltvIDs if the user sets the compat flag. It is also settable in your grabber datafile through the [[compat_text|grabber_datafile#compat_text]] keyword  
+  
+Next you continue to create a [grabber_datafile|create_a grabber_datafile].
 
 ###The Dutch/Flemish frontend
 ```

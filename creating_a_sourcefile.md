@@ -32,7 +32,7 @@ Go to the [DataTreeGrab Examples](https://github.com/tvgrabbers/DataTree/wiki/ex
 Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd)  
 
 A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile.  
-When creating a new **sourcefile** for a new grabber you should first create a [[grabber datafile|creating_a_grabber_datafile]] or at least the basics, as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that  handy.  
+When creating a new **sourcefile** for a new grabber you should first create a basic [[grabber datafile|creating_a_grabber_datafile]] , as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that handy.  
 
 #####example.com
 In all examples we use "example.com" as the base url, with a filename "source-example.com.json" Replace it with your own.  
