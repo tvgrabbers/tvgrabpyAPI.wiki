@@ -15,7 +15,7 @@ Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.
 The core of tv_grab_py_API is the [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki) module. It manages all data retrieval, returning this data in a consistent way. A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Under [[Allowed data_def return-values|sourcefile#allowed-data_def-return-values]] you can find a per data_def list of required/allowed return values. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile.
   
 These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) are:
- * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url_type]] 3, 7, 11 and 15) it also must contain a "fetch_grp".
+ * "**channels**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a list of the channels supplied by this source. Alternative it can contain a dict listing the available channels. It must return at least a "channelid" and a "name" for every channel and optional a [[(channel) "group"|grabber_datafile#channel_groups]], an "icon" (as a 2 part tuple) and whether it is an "HD" channel. If the channels are grouped on several pages ([[url-type|sourcefile#-url-type]] 3, 7, 11 and 15) it also must contain a "fetch_grp".
  * "**base-channels**": Like "channels", but it must contain a [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) that is applicable to the base-pages. Normally it is only used when "channels" is absent, but if you have set the [[write_info_files|debugging#infofiles]] debug option, instead of fetching a separate page this data_def is used to check on line-up changes. 
  * "**base**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect the base programme information. The current list of allowed return keywords can be found in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) under the "data_keys" keyword ordered by the expected data-type. Minimal a "start-time", a "stop-time", a "channelid" and a "name" must be returned.
  * "**detail**": containing a [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how to collect a detail-page. To enable detail-page fetching this source must be present in [["detail_sources"|grabber_datafile#detail_sources]] and the [["detail_processor"|sourcefile#detail_processor]] keyword must be set True in this file. It must in the root contain a [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.
@@ -208,7 +208,7 @@ The maximum number of days into the future that this source can supply. We never
 * default: None  
 * As of version: 1.0.0
 
-Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch. Only applicable to [[url-type|sourcefile#-url_type]] 1, 2, and 3.
+Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch. Only applicable to [[url-type|sourcefile#-url-type]] 1, 2, and 3.
 
 #####* date-check
 * data_def keyword(s): "base"/"data"  
@@ -216,7 +216,7 @@ Especially HTML sources often only give a start time for the programmes. They do
 * default: None  
 * As of version: 1.0.0
 
-Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later. Only applicable to [[url-type|sourcefile#-url_type]] 1, 2, and 3.
+Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later. Only applicable to [[url-type|sourcefile#-url-type]] 1, 2, and 3.
 
 #####* default-item-count
 * data_def keyword(s): "base"  
@@ -224,7 +224,7 @@ Similar as the previous but it should give the date this page covers. We haven't
 * default: 0  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should hold this integer number.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should hold this integer number.
 
 #####* total-item-count
 * data_def keyword(s): "base"/"data"  
@@ -232,7 +232,7 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url_
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should return from the page the total number of records your request count. 
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should return from the page the total number of records your request count. 
 
 #####* page-item-count
 * data_def keyword(s): "base"/"data"  
@@ -240,7 +240,7 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url_
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url_type]] 12, 13, and 14). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
 
 ##More about the data_defs
 Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
@@ -389,7 +389,7 @@ The name of the channel used in the configuration and in the xmltv output. The n
 #####* fetch_grp
 * Type: string
 
-If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only relevant with [[url-type|sourcefile#-url_type]] 3, 7, 11 and 15
+If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only relevant with [[url-type|sourcefile#-url-type]] 3, 7, 11 and 15
 
 ####--Optional--
 #####* group
@@ -419,7 +419,7 @@ If a channel has this set to True, the **mark_hd** option for this channel is se
 The [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd) tags: language, org-language, length and review are not implemented.
 
 ####--Required--  
-When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url_type]] 1, 5, 9 and 13)
+When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url-type]] 1, 5, 9 and 13)
 
 #####* channelid
 * Type: string
@@ -436,13 +436,13 @@ The title of a programme
 * Type: datetime
 * xmltv.dtd tag: 
 
-The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url_type]] 1, 2 or 3.
+The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url-type]] 1, 2 or 3.
 
 #####* stop-time
 * Type: datetime
 * xmltv.dtd tag: 
 
-The end time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url_type]] 1, 2 or 3. Add in this function the start-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day to the stop-time. Page-wide this is for HTML pages handled by setting the [[ without-full-timings|sourcefile#- without-full-timings]] keyword to True. All JSON pages I so far have encountered supply full datetime values, they only not always supply an end-time, in which case the last programme is thrown away. For the others after sorting the programmes, the start of the next one is used as stop-time.
+The end time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url-type]] 1, 2 or 3. Add in this function the start-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day to the stop-time. Page-wide this is for HTML pages handled by setting the [[ without-full-timings|sourcefile#- without-full-timings]] keyword to True. All JSON pages I so far have encountered supply full datetime values, they only not always supply an end-time, in which case the last programme is thrown away. For the others after sorting the programmes, the start of the next one is used as stop-time.
 
 #####* prog_ID
 * Type: String
