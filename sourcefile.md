@@ -203,20 +203,20 @@ This is for detail pages. It should hold a list of the keywords it can return, s
 The maximum number of days into the future that this source can supply. We never go further then 14 days as even when they do (like the rtl.nl site) it will not be reliable or complete. Also It can be that the source does not supply the same number of days for every channel. It is your choice on whether you set it to a value where every channel is covered or to the maximum value that it only covers for some channels.
 
 #####* today
-* data_def keyword(s): "base"  
+* data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
 * As of version: 1.0.0
 
-Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch.
+Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch. Only applicable to [[url-type|sourcefile#-url_type]] 1, 2, and 3.
 
 #####* date-check
-* data_def keyword(s): "base"  
+* data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
 * As of version: 1.0.0
 
-Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later.
+Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later. Only applicable to [[url-type|sourcefile#-url_type]] 1, 2, and 3.
 
 #####* default-item-count
 * data_def keyword(s): "base"  
