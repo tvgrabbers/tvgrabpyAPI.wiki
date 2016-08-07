@@ -534,7 +534,7 @@ The values of [[subgenre|sourcefile#subgenre]] and [[broadcaster|sourcefile#broa
 * Default: 0
 * xmltv.dtd tag: episode-num with xmltv_ns as system attribute
 
-A value of 0 means no value. If episode is not present (bigger then 0) [[season|sourcefile#season]] and [[episodecount|sourcefile#episodecount]] are ignored. Set [[episode exclude genres|grabber-datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
+A value of 0 means no value. If episode is not present (bigger then 0) [[season|sourcefile#season]] and [[episodecount|sourcefile#episodecount]] are ignored. Set [[episode exclude genres|grabber_datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
 
 #####* episode title
 * Type: String
@@ -554,7 +554,7 @@ We assume this to be a count/season
 * Default: 
 * xmltv.dtd tag: category
 
-If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber-datafile#-cattrans]] else this value is used with [[language|sourcefile#-language]] as lang attribute. Use data_def link function [[105|sourcefile#-105]] to try to extract/guess a genre from the description or title.
+If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber_datafile#-cattrans]] else this value is used with [[language|sourcefile#-language]] as lang attribute. Use data_def link function [[105|sourcefile#-105]] to try to extract/guess a genre from the description or title.
 
 #####* genres
 * Type: String or list
@@ -621,7 +621,7 @@ Only used if [[airdate|sourcefile#airdate]] is not present
 #####* rating
 * Type: List
 * Default: 
-* xmltv.dtd tag: rating with system set to the "name" value in [[rating|grabber-datafile#-rating]]
+* xmltv.dtd tag: rating with system set to the "name" value in [[rating|grabber_datafile#-rating]]
 
 Use data_def link function [[104|sourcefile#-104]] to translate source specific rating to grabber specific using the [[rating|sourcefile#-rating]] table.
 
@@ -637,7 +637,7 @@ Only used on value True
 * Default: 0
 * xmltv.dtd tag: episode-num with xmltv_ns as system attribute
 
-A value of 0 means no value. If episode is not present (bigger then 0) it is ignored. Set [[episode exclude genres|grabber-datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
+A value of 0 means no value. If episode is not present (bigger then 0) it is ignored. Set [[episode exclude genres|grabber_datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
 
 #####* star-rating
 * Type: String
@@ -651,7 +651,7 @@ This should be a value from 0 to 10 as used by themoviedb. We add it with "/10" 
 * Default: 
 * xmltv.dtd tag: keyword with [[language|sourcefile#-language]] as lang attribute
 
-If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber-datafile#-cattrans]]. Further it is added to the start of the description. Sometimes the use a field alternating as some subgenre or as some kind of description. You then should limit its maximum length like: `"subgenre":{"funcid":11, "data":[{"varid": 5}, "genre"], "max length":25},`
+If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber_datafile#-cattrans]]. Further it is added to the start of the description. Sometimes the use a field alternating as some subgenre or as some kind of description. You then should limit its maximum length like: `"subgenre":{"funcid":11, "data":[{"varid": 5}, "genre"], "max length":25},`
 
 #####* teletext
 * Type: Boolean
