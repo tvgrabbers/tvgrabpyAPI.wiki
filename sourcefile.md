@@ -186,7 +186,7 @@ Values of (7, 10, 11, 14, 15) won't work jet.
 See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) for more about the other available keywords.
 
 #####* provides
-* data_def keyword(s): "detail", "detail2"  
+* data_def keyword(s): "  
 * type: list of keywords  
 * default: []  
 * As of version: 1.0.0
@@ -194,6 +194,19 @@ See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree
 This is for detail pages. It should hold a list of the keywords it can return, so we can check on whether it could potentially add for the current programme to the already known values. If not we won't fetch it. Do not include "prog_ID", "start-time", "stop-time", "channelid" and "name".
 
 ####--Optional--  
+#####* text_replace
+* data_def keyword(s): "base", "detail", "detail2  
+* type: list of list  
+* default: 14  
+* As of version: 1.0.2
+
+This is a list of lists with two string values, where every incidence of the first found in the page should get replaced by the second **before processing it with DataTreeGrab**. This mostly for correcting known errors in the page. For instance one of the Dutch websites uses an indiscriminate search and replace to add links into their descriptions. When search-words are a subset of another, text inside the first added link also can get replaced, creating an invalid set. I use this to reverse it:
+```
+"text_replace":[
+	["<a href=\"/op-tv/[-a-z]*?\" title=\"[\\s\\w]*?\" class=\"inconspicuous\">([\\s\\w]*?)</a>", "\\g<1>"]],
+```
+It replaces any found link with just the text found in between the opening and closing tag.
+
 #####* max days
 * data_def keyword(s): "base"  
 * type: integer  
