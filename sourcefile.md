@@ -199,7 +199,7 @@ This is for sites returning a set number of days ([[url-type|sourcefile#-url-typ
 * default: 1  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 9, 10 and 11). It specifies the integer weekday any page starts from 0 to 6 where 0 is Sunday.
+This is for sites returning a set number of dayss ([[url-type|sourcefile#-url-type]] 9, 10 and 11). It specifies the integer weekday any page starts from 0 to 6 where 0 is Sunday.
 
 #####* provides
 * data_def keyword(s): "  
