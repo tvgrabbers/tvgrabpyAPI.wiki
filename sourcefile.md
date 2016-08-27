@@ -185,6 +185,22 @@ A value of 5 should work.
 Values of (7, 10, 11, 14, 15) won't work jet.  
 See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) for more about the other available keywords.
 
+#####* url-date-range
+* data_def keyword(s): "base"/"data"  
+* type: integer or 'week'  
+* default: None  
+* As of version: 1.0.0
+
+This is for sites returning a set number of days ([[url-type|sourcefile#-url-type]] 9, 10 and 11). You can either set the number of days starting from the requested day or use the keyword "week". In the latter case you can specify the first day of the week with: [[url-date-week-start|sourcefile#-url-date-week-start]].
+
+#####* url-date-week-start
+* data_def keyword(s): "base"/"data"  
+* type: integer  
+* default: 1  
+* As of version: 1.0.0
+
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 9, 10 and 11). It specifies the integer weekday any page starts from 0 to 6 where 0 is Sunday.
+
 #####* provides
 * data_def keyword(s): "  
 * type: list of keywords  
@@ -237,7 +253,7 @@ Similar as the previous but it should give the date this page covers. We haven't
 * default: 0  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should hold this integer number.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should hold this integer number.
 
 #####* total-item-count
 * data_def keyword(s): "base"/"data"  
@@ -245,7 +261,7 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url-
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should return from the page the total number of records your request count. 
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should return from the page the total number of records your request count. 
 
 #####* page-item-count
 * data_def keyword(s): "base"/"data"  
@@ -253,7 +269,7 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url-
 * default: None  
 * As of version: 1.0.0
 
-This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 12, 13, and 14). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
+This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
 
 ##More about the data_defs
 Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
@@ -427,6 +443,12 @@ You can set an alternative order in your [[logo_names|grabber_datafile#-logo_sou
 * Default: False
 
 If a channel has this set to True, the **mark_hd** option for this channel is set to True on running `--configure` and programmes that are marked as HD on retrieval get the HD flag set in the xmltv output. The user can if he whishes next disable this option.
+
+#####* inactive_channel
+* Type: Boolean
+* Default: False
+
+Some sites, instead of removing a channel from the channel list, mark channels as inactive. You can use this keyword. If it is True the channel will be ignored. If False or absent, the channel wil be added to the channel list.
 
 ###base
 The [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd) tags: language, org-language, length and review are not implemented.
