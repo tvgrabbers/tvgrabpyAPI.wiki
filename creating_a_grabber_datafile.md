@@ -5,6 +5,9 @@
 
 
 ##The basics
+### Testing
+You can use `./tv_grab_test_json.py tv_grab_xx.json` to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py tv_grab_xx.com.json -1 > testreport.txt`.
+
 Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a basic grabber_datafile. Containing the keywords under [[Required|grabber_datafile#--required--]]. Part of them ([["sources"|grabber_datafile#-sources]], [["source_channels"|grabber_datafile#-source_channels]], [["active_sources"|grabber_datafile#-active_sources]]) you for now fill with an empty list or dict. They get filled after creating the first source. Some are simple, here you see them with the Dutch version:
 ```
 	"data_version":0,
@@ -21,7 +24,8 @@ Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a bas
     "source_channels":{},
     "active_sources":[],
 ```
-You set a timezone and language or leave them to the defaults: "UTC" and "en" and you give your language version for the others. This leaves two others: [["roletrans"|grabber_datafile#-roletrans]] and [["cattrans"|grabber_datafile#-cattrans]]. These are default translation tables the user can adapt in tv_grab_xx_py.set. 
+You set a timezone and language or leave them to the defaults: "UTC" and "en" and you give your language version for the others. This leaves two others: [["roletrans"|grabber_datafile#-roletrans]] and [["cattrans"|grabber_datafile#-cattrans]]. These are default translation tables the user can adapt in tv_grab_xx_py.set.   
+You save the file as `tv_grab_xx.json`, where `xx` should be replaced by your country code like: `nl`, `gb`, `de`.
 
 ###roletrans
 [["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with adding values, when you encounter them or you can already add some common translations in your language to the lists:
