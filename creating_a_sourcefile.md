@@ -139,7 +139,7 @@ Do not overdefine the nodes and try not to use attributes containing layout, as 
 - location: `data/key-path` or `data/iter/key-path`  
 
 Every channel named on the pages has several values, like a name, a URL and a logo. Point this path to one of these values and define in the last node_def how that value should be retrieved. These will be "varid" `0`. Start the path where the init-path stopped.  
-The following key-path points to the name of the channel that next is transformed to the channelid which next is stored as link 1 to be used to retrieve in the next section the matching logo.
+The following key-path points to the name of the channel that next is transformed to the channelid which next is stored as [link 1](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#about-values) to be used to retrieve in the next section the matching logo.
 ```
 	"key-path":[
 		{"tag":"div", "attrs":{"id":"tvprograms"}},
@@ -153,7 +153,7 @@ The following key-path points to the name of the channel that next is transforme
 ```
 Here you see an example of a negative attribute selection `{"tag":"option", "attrs":{"value":{"not":["all"]}}}`. Select a tag named "option" with an attribute "value", but exclude it if that attribute has a value of "all".  
 Another negative selection is: `{"tag":"option", "notattrs":{"value":["all"]}}`. This has a slightly different meaning: Select a tag named "option", but exclude it if it has an attribute "value" with a value of "all". Else it does not matter if the attribute is present or not. You can contain more then one value in the list, but do not use an empty list as that means that nothing will qualify!  
-Also notice that the last node_def only contains data retrieval and manipulation statments. We could have inluded it in the previous one like: `{"tag":"option", "attrs":{"value":{"not":["all"]}},"attr":"value", "ascii-replace":["ss","s", "[-!?(), ]"], "link":1}`, but this way it is more readable. If a node selection statement like "path", "tag", "tags" and "index" (or "path" , "key", "keys" and "index" in case of a JSON page) is missing, any data-retrieval is done on the current node. If there are any following node_defs those are next processed.
+Also notice that the last node_def only contains data retrieval and manipulation statments. We could have inluded it in the previous one like: `{"tag":"option", "attrs":{"value":{"not":["all"]}},"attr":"value", "ascii-replace":["ss","s", "[-!?(), ]"], "link":1}`, but this way it is more readable. If a [node selection statement](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#node-selection-statements) like "path", "tag", "tags" and "index" (or "path" , "key", "keys" and "index" in case of a JSON page) is missing, any data-retrieval is done on the current node. If there are any following node_defs those are next processed.
 
 ####The extracted values
 - location: `data/values` or `data/iter/values`  
@@ -200,7 +200,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
   * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")?
   * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
   * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formatting functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basically set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
-* For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it in through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
+* For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
 
 ####The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
