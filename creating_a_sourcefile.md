@@ -177,6 +177,56 @@ Also notice that the last node_def only contains data retrieval and manipulation
 ```
 Here first as "varid" `1` retrieve the channel name we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid (we stored previously as link 1) in the "class" attribute.
 
+####Optional keywords in data
+
+If you have several sets of keys with each a different path, for instance the main channels with a big logo and a description and the others with just a link, you can contain several "key-path", "values" dicts in a "iter" list like:
+```
+"data":{
+	"init-path":[{"tag":"html"}],
+	"iter":[
+		{"key-path":[...],
+		"values":[...]},
+		{"key-path":[...],
+		"values":[...]}]},
+"values":{...}
+```
+
+In case of a JSON page you can first sort any of the lists like:
+```
+	"sort":[{"path":["schedule"], "childkeys":["station","unixtime"]}],
+```
+for:
+```
+{
+    "schedule": [
+        {"abstract_key":"132237",
+            "season_key":"351987",
+            "episode_key":"352024",
+            "station":"RTL4",
+            "rerun":false,
+            "unixtime":1454800860},
+		...
+}
+```
+Path is the path to the list to sort, childkeys are keys in the dicts in the list to sort on:
+
+####Optional keywords in the root
+
+In case of HTML you can use the "text_replace" keyword to correct any errors or to get rid of layout keywords that are sometimes used and other times not and that do disturb your search tree.
+```
+		"text_replace":[
+			["class=\"([-a-z]*?) theme-text\"", "class=\"\\g<1>\""]],
+```
+removes the "theme-text" word from any "class" attribute.
+
+Sometimes HTML pages use illegal characters inside text fields. Quotes, and `<>` should be `&quot; &lt; &gt;`. With the "unquote_html" keyword you can define regexes to select and correct the culprits. Be carefull to not include any tags!
+```
+		"unquote_html":[
+			"<h6 class=\"title[-\\s\\w]*?\">\\n(.*?)\\n(?:span class=\"broadcaster\">.*?</span>)?.*?/h6>",
+			"data-title=\"(.*?)\"\\s*data-episode-title=\"(.*?)\"\\s*data-description="],
+```
+The first one selects the text inside a "h6" tag with a "class" attribute and an optional "span" tag. The second one selects two consecutive attribute values.
+
 ####The value_defs
 - location: `values`  
 
