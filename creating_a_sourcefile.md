@@ -214,16 +214,16 @@ Path is the path to the list to sort, childkeys are keys in the dicts in the lis
 
 In case of HTML you can use the "text_replace" keyword to correct any errors or to get rid of layout keywords that are sometimes used and other times not and that do disturb your search tree.
 ```
-		"text_replace":[
-			["class=\"([-a-z]*?) theme-text\"", "class=\"\\g<1>\""]],
+"text_replace":[
+	["class=\"([-a-z]*?) theme-text\"", "class=\"\\g<1>\""]],
 ```
 removes the "theme-text" word from any "class" attribute.
 
 Sometimes HTML pages use illegal characters inside text fields. Quotes, and `<>` should be `&quot; &lt; &gt;`. With the "unquote_html" keyword you can define regexes to select and correct the culprits. Be carefull to not include any tags!
 ```
-		"unquote_html":[
-			"<h6 class=\"title[-\\s\\w]*?\">\\n(.*?)\\n(?:span class=\"broadcaster\">.*?</span>)?.*?/h6>",
-			"data-title=\"(.*?)\"\\s*data-episode-title=\"(.*?)\"\\s*data-description="],
+"unquote_html":[
+	"<h6 class=\"title[-\\s\\w]*?\">\\n(.*?)\\n(?:span class=\"broadcaster\">.*?</span>)?.*?/h6>",
+	"data-title=\"(.*?)\"\\s*data-episode-title=\"(.*?)\"\\s*data-description="],
 ```
 The first one selects the text inside a "h6" tag with a "class" attribute and an optional "span" tag. The second one selects two consecutive attribute values.
 
@@ -238,6 +238,10 @@ Next we have to tell the program what the values are and we can do some further 
 	"icon":{"funcid":101, "data":[{"varid": 2}]},
 	"group":null,
 	"HD":null},
+```
+Function '101' looks into the list of logo providers in `tv_grab_API.json` and in your grabberfile `tv_grab_xx.json' for anyone matching the start of the URL and returns the provider ID and the rest of the URL. If your page only gives a part of the URL you should first link it witht the rest like:
+```
+"icon":{"funcid":101, "data":[{"funcid":2, "data":["http://www.oorboekje.nl", {"varid": 3}]}]},
 ```
 
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
