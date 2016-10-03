@@ -6,6 +6,8 @@
     * [[The init-path|creating_a_sourcefile#the-init-path]]
     * [[The key-path|creating_a_sourcefile#the-key-path]]
     * [[The extracted values|creating_a_sourcefile#the-extracted-values]]
+    * [[Optional keywords in data|creating_a_sourcefile#optional-keywords-in-data]]
+    * [[Optional keywords in the root|creating_a_sourcefile#optional-keywords-in-the-root]]
     * [[The value_defs|creating_a_sourcefile#the-value_defs]]
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
     * [[The URL|creating_a_sourcefile#the-url-1]]
