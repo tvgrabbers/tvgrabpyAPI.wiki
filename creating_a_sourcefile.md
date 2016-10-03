@@ -139,7 +139,7 @@ Do not overdefine the nodes and try not to use attributes containing layout, as 
 - location: `data/key-path` or `data/iter/key-path`  
 
 Every channel named on the pages has several values, like a name, a URL and a logo. Point this path to one of these values and define in the last node_def how that value should be retrieved. These will be "varid" `0`. Start the path where the init-path stopped.  
-The following key-path points to the name of the channel that next is transformed to the channelid which next is stored to be used to retrieve in the next section the matching logo.
+The following key-path points to the name of the channel that next is transformed to the channelid which next is stored as link 1 to be used to retrieve in the next section the matching logo.
 ```
 	"key-path":[
 		{"tag":"div", "attrs":{"id":"tvprograms"}},
@@ -175,7 +175,7 @@ Also notice that the last node_def only contains data retrieval and manipulation
 			{"tag":"img", "attrs":{"class": {"link":1}},"attr":"src"}]
 			]},
 ```
-Here first we retrieve the channel name as "varid" `1` we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid in the "class" attribute.
+Here first as "varid" `1` retrieve the channel name we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid (we stored previously as link 1) in the "class" attribute.
 
 ####The value_defs
 - location: `values`  
