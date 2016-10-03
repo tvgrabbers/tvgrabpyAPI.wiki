@@ -58,7 +58,7 @@ When first setting up a source file we start with:
 	"language":"nl",
 	"site-timezone":"Europe/Amsterdam",
 	"version":0,
-	"api-version":[1,0,1],
+	"api-version":[1,0,3],
     "channels":{},
     "base": {},
 	"no_genric_matching":[],
@@ -117,16 +117,74 @@ would do the same in above example. Do not add a "User-Agent" to the header data
 If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glossary#encoding) we'll try to extract it from the returned page-header or html-header, but if you know you better set it.
 
 ####The init-path
-- location: `data/init-path` 
+- location: `data/init-path`  
+This one is optional and for JSON pages most times of no use. It is the first part of the data retrieval path common to all, like:
+```
+"data":{
+	"init-path":[
+		{"tag":"html"},
+		{"tag":"body"},
+		{"tag":"div", "attrs":{"id":"page"}},
+		{"tag":"div", "attrs":{"id":"main"}},
+		{"tag":"div", "attrs":{"id":"content"}},
+		{"tag":"div", "attrs":{"id":"tvprograms-main"}}
+		],
+```
+See the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) on the syntax.  
+Do not overdefine the nodes and try not to use attributes containing layout, as those often are the first to change. If a node has for instance two "div" child tags, but only one of them contains the following child, you do not need to further define it. If the "init-path" results in more then one node, only the first is used! If you want to select on the presence of an attribute but do not care about its value, use null: `"attrs":{"id":null}`
 
 ####The key-path
-- location: `data/key-path` or `data/iter/key-path`
+- location: `data/key-path` or `data/iter/key-path`  
+Every channel named on the pages has several values, like a name, a URL and a logo. Point this path to one of these values and define in the last node_def how that value should be retrieved. These will be "varid" `0`. Start the path where the init-path stopped.  
+The following key-path points to the name of the channel that next is transformed to the channelid which next is stored to be used to retrieve in the next section the matching logo.
+```
+	"key-path":[
+		{"tag":"div", "attrs":{"id":"tvprograms"}},
+		{"tag":"div", "attrs":{"id":"program-header-top"}},
+		{"tag":"div", "attrs":{"id":"program-headers"}},
+		{"tag":"div", "attrs":{"id":"channels-select"}},
+		{"tag":"select"},
+		{"tag":"option", "attrs":{"value":{"not":["all"]}}},
+		{"attr":"value", "ascii-replace":["ss","s", "[-!?(), ]"], "link":1}
+		],
+```
+Here you see an example of a negative attribute selection `{"tag":"option", "attrs":{"value":{"not":["all"]}}}`. Select a tag named "option" with an attribute "value", but exclude it if that attribute has a value of "all".  
+Another negative selection is: `{"tag":"option", "notattrs":{"value":["all"]}}`. This has a slightly different meaning: Select a tag named "option", but exclude it if it has an attribute "value" with a value of "all". Else it does not matter if the attribute is present or not. You can contain more then one value in the list, but do not use an empty list as that means that nothing will qualify!  
+Also notice that the last node_def only contains data retrieval and manipulation statments. We could have inluded it in the previous one like: `{"tag":"option", "attrs":{"value":{"not":["all"]}},"attr":"value", "ascii-replace":["ss","s", "[-!?(), ]"], "link":1}`, but this way it is more readable. If a node selection statement like "path", "tag", "tags" and "index" (or "path" , "key", "keys" and "index" in case of a JSON page) is missing, any data-retrieval is done on the current node. If there are any following node_defs those are next processed.
 
 ####The extracted values
-- location: `data/values` or `data/iter/values`
+- location: `data/values` or `data/iter/values`  
+
+```
+	"values":[
+		[{"select":"text"}],
+		[{"path":"parent"},
+			{"path":"parent"},
+			{"path":"parent"},
+			{"path":"parent"},
+			{"path":"parent"},
+			{"tag":"div", "attrs":{"id":"program-channels-list-main"}},
+			{"tag":"div", "attrs":{"id":"program-channels-list"}},
+			{"tag":"ul"},
+			{"tag":"li"},
+			{"tag":"div"},
+			{"tag":"a"},
+			{"tag":"img", "attrs":{"class": {"link":1}},"attr":"src"}]
+			]},
+```
+Here first we retrieve the channel name as "varid" `1` we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid in the "class" attribute.
 
 ####The value_defs
-- location: `values` 
+- location: `values`  
+Next we have to tell the program what the values are and we can do some further data-manipulation.  
+```
+"values":{
+	"channelid":{"varid": 0},
+	"name":{"funcid":0, "data":[{"varid": 1}]},
+	"icon":{"funcid":101, "data":[{"varid": 2}]},
+	"group":null,
+	"HD":null},
+```
 
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  

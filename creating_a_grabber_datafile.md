@@ -16,6 +16,9 @@ Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a bas
 		"and others":"e\\.a\\.",
 		"and":"en",
 		"gap text":"Programmainfo en Reclame"},
+	"channel_groups":{
+		"0":"Active Channels",
+		"99":"Other"},
 	"cattrans_unknown":"Overige",
 	"unknown_program_title":"Geen Programmagegevens Beschikbaar",
     "sources":{},
@@ -29,7 +32,7 @@ You save the file as `tv_grab_xx.json`, where `xx` should be replaced by your co
 You can use `./tv_grab_test_json.py tv_grab_xx.json` to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. It also will check for instance if a used sourceid is defined under the `sources`keyword. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py tv_grab_xx.com.json -1 > testreport.txt`.
 
 ###roletrans
-[["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with adding values, when you encounter them or you can already add some common translations in your language to the lists:
+[["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with, adding values when you encounter them or you can already add some common translations in your language to the lists:
 ```
 	"roletrans":{
 		"director": ["director"],
@@ -154,3 +157,4 @@ In general the cattrans tables in the source should translate source specific ge
 			["overige", ""],
 			["", ""]]},
 ```
+With the basic settings in place you can continue with creating your first [[sourcefile|creating_a_sourcefile]].
