@@ -91,6 +91,7 @@ If the source does not supply channel data, we'll have to add them here in the f
 ```
 ####The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
+
 Else we start setting up the URL data like:
 ```
 "url":["http://www.tvgids.tv/zenders/"],
@@ -118,6 +119,7 @@ If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glo
 
 ####The init-path
 - location: `data/init-path`  
+
 This one is optional and for JSON pages most times of no use. It is the first part of the data retrieval path common to all, like:
 ```
 "data":{
@@ -135,6 +137,7 @@ Do not overdefine the nodes and try not to use attributes containing layout, as 
 
 ####The key-path
 - location: `data/key-path` or `data/iter/key-path`  
+
 Every channel named on the pages has several values, like a name, a URL and a logo. Point this path to one of these values and define in the last node_def how that value should be retrieved. These will be "varid" `0`. Start the path where the init-path stopped.  
 The following key-path points to the name of the channel that next is transformed to the channelid which next is stored to be used to retrieve in the next section the matching logo.
 ```
@@ -176,6 +179,7 @@ Here first we retrieve the channel name as "varid" `1` we in the key-path transf
 
 ####The value_defs
 - location: `values`  
+
 Next we have to tell the program what the values are and we can do some further data-manipulation.  
 ```
 "values":{
