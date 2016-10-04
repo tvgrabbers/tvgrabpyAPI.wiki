@@ -13,8 +13,11 @@
     * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Integrating the source into the graber datafile|creating_a_sourcefile#integrating-the-source-into-the-graber-datafile]]
   * [[Channel Names|creating_a_sourcefile#channel-names]]
-  * [[Empty Channels|creating_a_sourcefile#empty-channels]]
+  * [[Prime Source|creating_a_sourcefile#prime-source]]
+  * [[Channel Grouping|creating_a_sourcefile#channel-grouping]]
+  * [[Channel Logos|creating_a_sourcefile#channel-logos]]
 * [[Extras|creating_a_sourcefile#extras]]
+  * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
   * [[Detail pages|creating_a_sourcefile#detail-pages]]
   * [[Cattrans|creating_a_sourcefile#cattrans]]
@@ -286,8 +289,6 @@ By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] 
 
 ###Channel Names
 
-###Empty Channels
-
 ###Prime Source
 
 ###Channel Grouping
@@ -299,6 +300,8 @@ By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] 
 ###The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 
 ###Detail pages
+
+###Empty Channels
 
 ###Cattrans
 
