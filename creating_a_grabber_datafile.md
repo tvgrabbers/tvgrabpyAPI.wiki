@@ -3,7 +3,7 @@
   * [[Testing the Grabber datafile|creating_a_grabber_datafile#testing]]
   * [[roletrans|creating_a_grabber_datafile#roletrans]]
   * [[cattrans|creating_a_grabber_datafile#cattrans]]
-* [[Integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-the-source-into-the-graber-datafile]]
+* [[Integrating a source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]]
   * [[Channel Names|creating_a_grabber_datafile#channel-names]]
   * [[Prime Source|creating_a_grabber_datafile#prime-source]]
   * [[Channel Grouping|creating_a_grabber_datafile#channel-grouping]]
