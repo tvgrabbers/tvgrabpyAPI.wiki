@@ -326,9 +326,9 @@ Use something like:
 			"cartoonsat": {"name": "Cartoon Network (satelliet)", "group": 7, "icon": "cartoon_network.png", "icongrp": 4},
 			"disneyxdsat": {"name": "Disney XD (TV Vlaanderen)", "group": 9, "icon": "disney_xd_v2.png", "icongrp": 4},
 			"kzoomkanaalz": {"name": "vtmKzoom/KanaalZ", "group": 9},
-			"npopolitiekbest": {"name": "NPO Politiek/Best", "group": 1},
 			"omroepbrabantsat": {"name": "Omroep Brabant (satelliet)", "group": 6, "icon": "omroep_brabant.png", "icongrp": 4},
-			"veronicadxd": {"name": "Veronica / Disney XD (virtual)", "group": 1, "icon": "veronica_disney_xd2.png", "icongrp": 4}}}}
+			"veronicadxd": {"name": "Veronica / Disney XD (virtual)", "group": 1, "icon": "veronica_disney_xd2.png", "icongrp": 4},
+			"zappbest": {"name": "NPO Zapp Xtra / Best (virtual)", "group": 1, "icon": "npo_zapp_xtra.png", "icongrp": 4}}}}
 ```
 but replace the "nl" part in "file-name" and "name" with the short used to name your frontend (so for frontend tv_grab_de.py with grabber-datafile tv_grab_de.json it becomes source-virtual.de and virtual.de) and replace the channels under "channels/data" with your own.  
 Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the example using 11 as sourceid for the virtual source) like:
@@ -346,9 +346,9 @@ Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the ex
 		"11":{"11-cartoonsat": "cartoonsat",
 			"11-disneyxdsat": "disneyxdsat",
 			"11-kzoomkanaalz": "kzoomkanaalz",
-			"11-npopolitiekbest": "npopolitiekbest",
 			"11-omroepbrabantsat": "omroepbrabantsat",
-			"11-veronicadxd": "veronicadxd"},
+			"11-veronicadxd": "veronicadxd",
+			"11-zappbest": "zappbest"},
     ...
 	"combined_channels":{
 		"--description--":["This is a dict of channel combinations. If the combination exists on one of the sources,",
@@ -370,18 +370,43 @@ Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the ex
 		"11-kzoomkanaalz": [
 			{"chanid": "1-vtmkzoom", "start": "6:00", "end": "20:00"},
 			{"chanid": "1-kanaalz", "start": "20:00", "end": "0:00"}],
-		"11-npopolitiekbest": [
-			{"chanid": "1-politiek-24", "start": "6:00", "end": "18:00"}, 
-			{"chanid": "0-316", "start": "18:00", "end": "6:00"}],
 		"11-veronicadxd": [
-			{"chanid": "0-34", "start": "18:00", "end": "4:00"},
+			{"chanid": "virtual-veronica", "start": "18:00", "end": "4:00"},
 			{"chanid": "0-311", "start": "4:00", "end": "18:00"}],
+		"11-zappbest": [
+			{"chanid": "virtual-zappelin", "start": "4:00", "end": "20:00"},
+			{"chanid": "virtual-best", "start": "20:00", "end": "4:00"}],
 		"1-veronica": [
 			{"chanid": "0-34", "start": "18:00", "end": "4:00"}, 
 			{"chanid": "0-311", "start": "4:00", "end": "18:00", "slots": ["disney xd"]}],
 		"1-ketnet-canvas-2": ["8-ketnet", "8-eenplus"],
 		"1-nickelodeon": ["0-467"],
+		"1-zappelin": [
+			{"chanid": "4-288", "start": "4:00", "end": "20:00"},
+			{"chanid": "4-283", "start": "20:00", "end": "4:00"}],
 		"5-24443943080": ["0-301", "1-cbeebies"]},
+	"virtual-sub-channels":{
+		"virtual-veronica":{
+			"start":"18:00",
+			"end":"4:00",
+			"3":"34",
+			"1":"veronica",
+			"5":"24443943190",
+			"7":"veronica_jetix"},
+		"virtual-zappelin":{
+			"start":"4:00",
+			"end":"20:00",
+			"3":"64",
+			"1":"zappelin",
+			"4":"288",
+			"5":"564193831242"},
+		"virtual-best":{
+			"start":"20:00",
+			"end":"4:00",
+			"3":"64",
+			"1":"zappelin",
+			"4":"283",
+			"5":"564193831242"}},
 ```
-Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a virtual channel and adds the separate listings to it. The second one starts with an existing combined listing on source 1 and then merges the two separate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the separate listings supply better data it might get overruled by the data from "1-veronica".  
+Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a "virtual-sub-channel" a virtual channel for Veronica and adds the Disney XD channel to it. The second one starts with an existing combined listing on source 1 and then merges the two separate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the separate listings supply better data it might get overruled by the data from "1-veronica".  
 Don't forget to add the sourceid to [["active_sources"|grabber_datafile#-active_sources]], [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]].
