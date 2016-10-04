@@ -10,13 +10,13 @@
     * [[Optional keywords in data|creating_a_sourcefile#optional-keywords-in-data]]
     * [[Optional keywords in the root|creating_a_sourcefile#optional-keywords-in-the-root]]
     * [[The value_defs|creating_a_sourcefile#the-value_defs]]
-  * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
-    * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Integrating the source into the graber datafile|creating_a_sourcefile#integrating-the-source-into-the-graber-datafile]]
   * [[Channel Names|creating_a_sourcefile#channel-names]]
   * [[Prime Source|creating_a_sourcefile#prime-source]]
   * [[Channel Grouping|creating_a_sourcefile#channel-grouping]]
   * [[Channel Logos|creating_a_sourcefile#channel-logos]]
+* [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
+  * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Extras|creating_a_sourcefile#extras]]
   * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
@@ -257,21 +257,6 @@ Function '101' looks into the list of logo providers in `tv_grab_API.json` and i
 "icon":{"funcid":101, "data":[{"funcid":2, "data":["http://www.oorboekje.nl", {"varid": 3}]}]},
 ```
 
-###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
-Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
-Before continuing you need the following information:
-* The syntax used for the URLs. This involves several things:
-  * does it fetch evey channel separate, in group-pages, all together or can you supply a list of channels to fetch?
-  * does it fetch every day separate, a set number of days starting from the requested day, a full week surrounding the requested day, all the days you want in one or a set number of programmes?  
-Sometimes you have several options. Splitting it in more pages can make the total time needed for a run longer, but not always. On the other side splitting it up in more pages reduces the chance and the effect of failures. Also fetching more then one day in one is mostly only used the first time. Consecutive runs only fetch the current day and any unknown days, most times being one or none.
-  * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")?
-  * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
-  * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formatting functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basically set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
-* For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
-
-####The URL
-- location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
-
 ##Integrating the source into the [[graber datafile|grabber_datafile]]
 You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0` If you are not adding to an existing grabber or you have not jet created a [[grabber_datafile|creating_a_grabber_datafile]] you should do now:
 ```
@@ -318,6 +303,21 @@ Similar to the previous but here you use a chanid as key
 ###Channel Grouping
 
 ###Channel Logos
+
+##The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
+Before continuing you need the following information:
+* The syntax used for the URLs. This involves several things:
+  * does it fetch evey channel separate, in group-pages, all together or can you supply a list of channels to fetch?
+  * does it fetch every day separate, a set number of days starting from the requested day, a full week surrounding the requested day, all the days you want in one or a set number of programmes?  
+Sometimes you have several options. Splitting it in more pages can make the total time needed for a run longer, but not always. On the other side splitting it up in more pages reduces the chance and the effect of failures. Also fetching more then one day in one is mostly only used the first time. Consecutive runs only fetch the current day and any unknown days, most times being one or none.
+  * How do you supply the data needed to define the request. Is it part of the URL or is it post-data (in the browser supplied after a "?" separated by "&")?
+  * Does it need any header-data, for instance to set the return data to be JSON through an accept-header like "application/json"?
+  * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formatting functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basically set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
+* For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
+
+####The URL
+- location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 ##Extras 
 
