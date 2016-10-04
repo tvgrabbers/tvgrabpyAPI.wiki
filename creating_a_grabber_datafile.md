@@ -3,7 +3,22 @@
   * [[Testing the Grabber datafile|creating_a_grabber_datafile#testing]]
   * [[roletrans|creating_a_grabber_datafile#roletrans]]
   * [[cattrans|creating_a_grabber_datafile#cattrans]]
+* [[Integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-the-source-into-the-graber-datafile]]
+  * [[Channel Names|creating_a_grabber_datafile#channel-names]]
+  * [[Prime Source|creating_a_grabber_datafile#prime-source]]
+  * [[Channel Grouping|creating_a_grabber_datafile#channel-grouping]]
+  * [[Channel Logos|creating_a_grabber_datafile#channel-logos]]
 
+
+##Some names
+#####sourceid
+A unique integer identifying the sources. They are defined under the [["sources"|grabber_datafile#-sources]] keyword.
+#####channelid
+A for the source unique string identifying a channel on that source. Normally they are extracted from the source.
+#####chanid
+A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
+#####groupid
+In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis.
 
 ##The basics
 Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a basic grabber_datafile. Containing the keywords under [[Required|grabber_datafile#--required--]]. Part of them ([["sources"|grabber_datafile#-sources]], [["source_channels"|grabber_datafile#-source_channels]], [["active_sources"|grabber_datafile#-active_sources]]) you for now fill with an empty list or dict. They get filled after creating the first source. Some are simple, here you see them with the Dutch version:
@@ -158,3 +173,62 @@ In general the cattrans tables in the source should translate source specific ge
 			["", ""]]},
 ```
 With the basic settings in place you can continue with creating your first [[sourcefile|creating_a_sourcefile]].
+
+##Integrating a source into the [[graber datafile|grabber_datafile]]
+You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0` If you are not adding to an existing grabber or you have not jet created a [[grabber_datafile|creating_a_grabber_datafile]] you should do now:
+```
+	"sources":{
+    ...
+		"3":{
+			"json file":"source-example.com",
+			"version":0,
+    ...
+```
+If the url to download the file is different then the one set in [["source-url"|grabber_datafile#-source-url]], you can add a "json_url" to the record.  
+Next you add the channels to [["source_channels"|grabber_datafile#-source_channels]] making it possible to link them to the channels from other sources:
+```
+	"source_channels":{
+    ...
+		"3":{"3-1": "1",
+			"3-2": "2",
+			"1-nickelodeon": "89",
+    ...
+```
+The main-key is the sourceid you defined under [["sources"|grabber_datafile#-sources]]. The values in the contained dict are the "channelids" from this source with the keys being the chanid and normally also the xmltvid. If not defined here the chanid will default to the sourceid and the channelid concatenated with a hiven in between. By using a chanid from another source you link those channels from the two sources.  
+By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] you activate the source. You should also add the sourceid to [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]]. If missing in those last two the sourceid will be added automatically to the end. If missing in [["sources"|grabber_datafile#-sources]] or [["active_sources"|grabber_datafile#-active_sources]] it is removed from all others, deactivating the source.  
+
+###Channel Names
+The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name. `./tv_grab_test_json.py` will detect any undefined chanids.
+```
+	"channel_rename":{
+		"0-7":"BBC One England",
+		"0-8":"BBC Two",
+		"0-9":"Das Erste",
+		...
+```
+
+###Prime Source
+Every channel has a prime source. This is the source from which the data is first proccessed and that determines the start and stop times. There are four ways to determine the prime source:
+* [["prime_source_order"|grabber_datafile#-prime_source_order]]  
+This is a list of all the sources with the most dependable at the start.
+* [["prime_source_groups"|grabber_datafile#-prime_source_groups]]
+A dict with any of the channel groups as key and the prefered prime source as value
+* [["prime_source"|grabber_datafile#-prime_source]]
+Similar to the previous but here you use a chanid as key
+* By the user setting the prime source in his or her configuration file
+
+`./tv_grab_test_json.py` will detect any undefined sourceids, groupids or chanids.
+
+###Channel Grouping
+If a groupid can not be extracted from one of its sources, you can add a chanid to a group under the [["channel_grouping"|grabber_datafile#-channel_groups]] keyword by adding it to the list contain under the groupid keyword. Any chanid without a groupid will be added to groupid `99`.
+```
+"channel_grouping":{
+	"1":["0-34","1-zappelin"],
+	"2":["1-ketnet-canvas-2", "8-eenplus","8-zes"],
+	"3":["1-cbeebies", "5-24443943080", "5-24443943013", "5-24443943051"],
+	"4":[],
+	...
+```
+
+###Channel Logos
+

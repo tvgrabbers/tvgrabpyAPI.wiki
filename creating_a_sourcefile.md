@@ -10,13 +10,8 @@
     * [[Optional keywords in data|creating_a_sourcefile#optional-keywords-in-data]]
     * [[Optional keywords in the root|creating_a_sourcefile#optional-keywords-in-the-root]]
     * [[The value_defs|creating_a_sourcefile#the-value_defs]]
-* [[Integrating the source into the graber datafile|creating_a_sourcefile#integrating-the-source-into-the-graber-datafile]]
-  * [[Channel Names|creating_a_sourcefile#channel-names]]
-  * [[Prime Source|creating_a_sourcefile#prime-source]]
-  * [[Channel Grouping|creating_a_sourcefile#channel-grouping]]
-  * [[Channel Logos|creating_a_sourcefile#channel-logos]]
-* [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
-  * [[The URL|creating_a_sourcefile#the-url-1]]
+	* [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
+	  * [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Extras|creating_a_sourcefile#extras]]
   * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
@@ -48,7 +43,9 @@ A unique integer identifying the source. It is defined in your [[grabber datafil
 #####channelid
 A for the source unique string identifying a channel on that source. Normally they are extracted from the source.
 #####chanid
-A for the grabber unigue string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
+A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
+#####groupid
+In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis.
 
 ##The basics
 You can use `./tv_grab_test_json.py source-example.com.json` to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.
@@ -257,54 +254,9 @@ Function '101' looks into the list of logo providers in `tv_grab_API.json` and i
 "icon":{"funcid":101, "data":[{"funcid":2, "data":["http://www.oorboekje.nl", {"varid": 3}]}]},
 ```
 
-##Integrating the source into the [[graber datafile|grabber_datafile]]
-You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0` If you are not adding to an existing grabber or you have not jet created a [[grabber_datafile|creating_a_grabber_datafile]] you should do now:
-```
-	"sources":{
-    ...
-		"3":{
-			"json file":"source-example.com",
-			"version":0,
-    ...
-```
-If the url to download the file is different then the one set in [["source-url"|grabber_datafile#-source-url]], you can add a "json_url" to the record.  
-Next you add the channels to [["source_channels"|grabber_datafile#-source_channels]] making it possible to link them to the channels from other sources:
-```
-	"source_channels":{
-    ...
-		"3":{"3-1": "1",
-			"3-2": "2",
-			"1-nickelodeon": "89",
-    ...
-```
-The main-key is the sourceid you defined under [["sources"|grabber_datafile#-sources]]. The values in the contained dict are the "channelids" from this source with the keys being the chanid and normally also the xmltvid. If not defined here the chanid will default to the sourceid and the channelid concatenated with a hiven in between. By using a chanid from another source you link those channels from the two sources.  
-By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] you activate the source. You should also add the sourceid to [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]]. If missing in those last two the sourceid will be added automatically to the end. If missing in [["sources"|grabber_datafile#-sources]] or [["active_sources"|grabber_datafile#-active_sources]] it is removed from all others, deactivating the source.  
+Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-the-source-into-the-graber-datafile]]
 
-###Channel Names
-The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name.
-```
-	"channel_rename":{
-		"0-7":"BBC One England",
-		"0-8":"BBC Two",
-		"0-9":"Das Erste",
-		...
-```
-
-###Prime Source
-Every channel has a prime source. This is the source from which the data is first proccessed and that determines the start and stop times. There are four ways to determine the prime source:
-* [["prime_source_order"|grabber_datafile#-prime_source_order]]  
-This is a list of all the sources with the most dependable at the start.
-* [["prime_source_groups"|grabber_datafile#-prime_source_groups]]
-A dict with any of the channel groups as key and the prefered prime source as value
-* [["prime_source"|grabber_datafile#-prime_source]]
-Similar to the previous but here you use a chanid as key
-* By the user setting the prime source in his or her configuration file
-
-###Channel Grouping
-
-###Channel Logos
-
-##The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
 Before continuing you need the following information:
 * The syntax used for the URLs. This involves several things:
