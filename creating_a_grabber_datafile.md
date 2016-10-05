@@ -208,11 +208,11 @@ The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_or
 ```
 
 ###Prime Source
-Every channel has a prime source. This is the source from which the data is first proccessed and that determines the start and stop times. There are four ways to determine the prime source:
+Every channel has a prime source. This is the source from which the data is first proccessed and that determines the start and stop times. There are four ways to define a prime source:
 * [["prime_source_order"|grabber_datafile#-prime_source_order]]  
-This is a list of all the sources with the most dependable at the start.
+This is a list of all the sources with the most dependable at the start. If no prime source is defined for the group or the chanid itself, the first source in this list containing data for this channel will be the prime source.
 * [["prime_source_groups"|grabber_datafile#-prime_source_groups]]
-A dict with any of the channel groups as key and the prefered prime source as value
+A dict with any of the channel groups as key and the prefered prime source as value. If a chanid is member of the group and has no prime source defined in either of the following two ways, the prime source for the group will be used.
 * [["prime_source"|grabber_datafile#-prime_source]]
 Similar to the previous but here you use a chanid as key
 * By the user setting the prime source in his or her configuration file
@@ -232,3 +232,9 @@ If a groupid can not be extracted from one of its sources, you can add a chanid 
 
 ###Channel Logos
 
+If a logo can not be extracted form any of the sources or you have a better logo source you can define it under the [["logo_names"|grabber_datafile#-logo_names]] keyword. Add the chanid as key with a two part list containing the logoid and the logo name as value:
+```
+		"--description--":["", "If no extension is provided .png will be assumed"],
+		"0-1" : ["4", "npo1"],
+		"0-2" : ["4", "npo2"],
+```
