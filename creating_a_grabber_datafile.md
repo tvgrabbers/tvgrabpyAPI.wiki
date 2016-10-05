@@ -22,7 +22,7 @@ A for the grabber unique string identifying a channel for the grabber. Channelid
 In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis. On the basis of a group you can:
 * assign a [[prime source|grabber_datafile#-prime_source_groups]]
 * assign a [[language|grabber_datafile#-group-language]] used for ttvdb searches
-* disable [[ttvdb lookup|grabber_datafile#-ttvdb-disable-groups]]
+* disable [[ttvdb lookup|grabber_datafile#-ttvdb-disable-groups]]  
 #####logoid
 The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
