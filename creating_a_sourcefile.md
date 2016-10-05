@@ -8,7 +8,7 @@
     * [[The key-path|creating_a_sourcefile#the-key-path]]
     * [[The extracted values|creating_a_sourcefile#the-extracted-values]]
     * [[Optional keywords in data|creating_a_sourcefile#optional-keywords-in-data]]
-    * [[Optional keywords in the root|creating_a_sourcefile#optional-keywords-in-the-root]]
+    * [[Optional keywords in the root of "channels"|creating_a_sourcefile#optional-keywords-in-the-root-of-channels]]
     * [[The value_defs|creating_a_sourcefile#the-value_defs]]
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
 	* [[The URL|creating_a_sourcefile#the-url-1]]
@@ -44,8 +44,8 @@ A unique integer identifying the source. It is defined in your [[grabber datafil
 A for the source unique string identifying a channel on that source. Normally they are extracted from the source.
 #####chanid
 A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
-#####groupid
-In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis.
+#####logoid
+The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
 ##The basics
 You can use `./tv_grab_test_json.py source-example.com.json` to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.
@@ -220,7 +220,7 @@ for:
 ```
 Path is the path to the list to sort, childkeys are keys in the dicts in the list to sort on:
 
-####Optional keywords in the root
+####Optional keywords in the root of "channels"
 
 In case of HTML you can use the "text_replace" keyword to correct any errors or to get rid of layout keywords that are sometimes used and other times not and that do disturb your search tree.
 ```
@@ -284,7 +284,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 ###Rating
 
 ###Creating a virtual source
-A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [[combined_channels|grabber_datafile#-combined_channels]] and [[combined_channels-tz|grabber_datafile#-combined_channels-tz]] keywords.  
+A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [["combined_channels"|grabber_datafile#-combined_channels]], [["combined_channels-tz"|grabber_datafile#-combined_channels-tz]] and [["virtual-sub-channels"|grabber_datafile#-combined_channels-tz]] keywords.  
 Use something like:
 
 ```
@@ -329,6 +329,7 @@ Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the ex
 			"11-veronicadxd": "veronicadxd",
 			"11-zappbest": "zappbest"},
     ...
+	"combined-channels-tz":"Europe/Amsterdam",
 	"combined_channels":{
 		"--description--":["This is a dict of channel combinations. If the combination exists on one of the sources,",
 			"that source suplies the chanid, else a virtual chanid is created",
@@ -388,4 +389,4 @@ Next add them to your [[graber datafile|creating_a_grabber_datafile]] (in the ex
 			"5":"564193831242"}},
 ```
 Here you see two alternatives for combining "0-34" (Veronica) and  "0-311" (Disney XD). The first creates a "virtual-sub-channel" a virtual channel for Veronica and adds the Disney XD channel to it. The second one starts with an existing combined listing on source 1 and then merges the two separate listings into it. The disadvantage of the second one is that by default "1-veronica" is prime-source, so if the separate listings supply better data it might get overruled by the data from "1-veronica".  
-Don't forget to add the sourceid to [["active_sources"|grabber_datafile#-active_sources]], [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]].
+Don't forget to add the sourceid to [["active_sources"|grabber_datafile#-active_sources]], [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]].  

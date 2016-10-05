@@ -1,4 +1,5 @@
 #Creating the Grabber datafile
+* [[Some names|creating_a_grabber_datafile#some-namess]]
 * [[The basics|creating_a_grabber_datafile#the-basics]]
   * [[Testing the Grabber datafile|creating_a_grabber_datafile#testing]]
   * [[roletrans|creating_a_grabber_datafile#roletrans]]
@@ -18,7 +19,12 @@ A for the source unique string identifying a channel on that source. Normally th
 #####chanid
 A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
 #####groupid
-In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis.
+In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis. On the basis of a group you can:
+* assign a [[prime source|grabber_datafile#-prime_source_groups]]
+* assign a [[language|grabber_datafile#-group-language]] used for ttvdb searches
+* disable [[ttvdb lookup|grabber_datafile#-ttvdb-disable-groups]]
+#####logoid
+The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
 ##The basics
 Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a basic grabber_datafile. Containing the keywords under [[Required|grabber_datafile#--required--]]. Part of them ([["sources"|grabber_datafile#-sources]], [["source_channels"|grabber_datafile#-source_channels]], [["active_sources"|grabber_datafile#-active_sources]]) you for now fill with an empty list or dict. They get filled after creating the first source. Some are simple, here you see them with the Dutch version:
@@ -36,6 +42,7 @@ Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a bas
 		"99":"Other"},
 	"cattrans_unknown":"Overige",
 	"unknown_program_title":"Geen Programmagegevens Beschikbaar",
+	"source-url":"https://raw.githubusercontent.com/tvgrabbers/sourcematching/master/sources",
     "sources":{},
     "source_channels":{},
     "active_sources":[],
@@ -196,6 +203,13 @@ Next you add the channels to [["source_channels"|grabber_datafile#-source_channe
 ```
 The main-key is the sourceid you defined under [["sources"|grabber_datafile#-sources]]. The values in the contained dict are the "channelids" from this source with the keys being the chanid and normally also the xmltvid. If not defined here the chanid will default to the sourceid and the channelid concatenated with a hiven in between. By using a chanid from another source you link those channels from the two sources.  
 By adding the sourceid to [["active_sources"|grabber_datafile#-active_sources]] you activate the source. You should also add the sourceid to [["prime_source_order"|grabber_datafile#-prime_source_order]] and [["sourceid_order"|grabber_datafile#-sourceid_order]]. If missing in those last two the sourceid will be added automatically to the end. If missing in [["sources"|grabber_datafile#-sources]] or [["active_sources"|grabber_datafile#-active_sources]] it is removed from all others, deactivating the source.  
+If your source is a detail source, you'll have to add it to the [["detail_sources"|grabber_datafile#-detail_sources]] list:
+```
+	"active_sources":[7,3,5,9,6,8,2,4,10,11,12],
+	"detail_sources":[3, 9, 1],
+	"sourceid_order":[3, 9, 1, 2, 4, 7, 5, 6, 8, 10, 12, 11],
+	"prime_source_order":[2,4,10,12,7,3,5,1,9,6,8,11],
+```
 
 ###Channel Names
 The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name. `./tv_grab_test_json.py` will detect any undefined chanids.
@@ -234,8 +248,11 @@ If a groupid can not be extracted from one of its sources, you can add a chanid 
 
 If a logo can not be extracted form any of the sources or you have a better logo source you can define it under the [["logo_names"|grabber_datafile#-logo_names]] keyword. Add the chanid as key with a two part list containing the logoid and the logo name as value:
 ```
+"logo_provider":{
+	"101": "http://www.oorboekje.nl/img/logo/"},
 "logo_names":{
 	"--description--":["", "If no extension is provided .png will be assumed"],
 	"0-1" : ["4", "npo1"],
 	"0-2" : ["4", "npo2"],
+	...
 ```
