@@ -234,7 +234,8 @@ If a groupid can not be extracted from one of its sources, you can add a chanid 
 
 If a logo can not be extracted form any of the sources or you have a better logo source you can define it under the [["logo_names"|grabber_datafile#-logo_names]] keyword. Add the chanid as key with a two part list containing the logoid and the logo name as value:
 ```
-		"--description--":["", "If no extension is provided .png will be assumed"],
-		"0-1" : ["4", "npo1"],
-		"0-2" : ["4", "npo2"],
+"logo_names":{
+	"--description--":["", "If no extension is provided .png will be assumed"],
+	"0-1" : ["4", "npo1"],
+	"0-2" : ["4", "npo2"],
 ```
