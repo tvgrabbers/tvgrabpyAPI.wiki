@@ -76,7 +76,7 @@ Except for the first modus you do need a configuration file in ~/.xmltv. Before 
 
 ### Coming in the near future
 * Extension of the functionality of the `tv_grab_test_json.py` script.
-* A better version of tv_grab_test_sourcefile.py. At present it is difficult to explain as it is mostly ad-hoc. It will in the future be runnable through command-line options. It uses a set of debug parameters as explained in DataTreeGrab that in part are still experimental.
+* Extension of the tests that can be performed with .`tv_grab_test_source.py`
 * A graphical GTK program to add and update the language files.
 
 ### Coming in the further future
