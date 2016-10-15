@@ -1,4 +1,10 @@
 ##Debugging
+* [[InfoFiles|debugging#infofiles]]
+* [[Blocking the download of the datafiles|debugging#blocking-the-download-of-the-datafiles]]
+* [[Testing the datafiles|debugging#testing-the-datafiles]]
+* [[Testing the sourcefiles and their output|debugging#testing-the-sourcefiles-and-their-output]]
+* [[Coming in the near future|debugging#coming-in-the-near-future]]
+* [[Coming in the further future|debugging#coming-in-the-further-future]]
 
 ###InfoFiles
 
@@ -45,7 +51,7 @@ tvgrabpyAPI.Configure.__init__(self)
 ```
 Downloading the datafiles will not be attempted. Only locally in` ~/.xmltv/sources` and in `/var/lib/tvgrabpyAPI` will be looked.
 
-### Testing the data-files
+### Testing the datafiles
 Since release [beta-1.0.2-p20160820](https://github.com/tvgrabbers/tvgrabpyAPI/releases/tag/beta-1.0.2-p20160820) there is a script: `tv_grab_test_json.py` in the package that can verify either a [[grabber_datafile|grabber_datafile]] or a [[sourcefile|sourcefile]]. It takes the name, including the path to the file, as an option and uses several data-files saved to `~\.json_struct` it retrieves on startup together with `tv_grab_API.json`. It uses functionality from both this API and from [DataTreeGrab 1.2](https://github.com/tvgrabbers/DataTree/wiki/testing) and does the following:
 * It tries to load the json file identifying it as a [[grabber_datafile|grabber_datafile]], a [[sourcefile|sourcefile]] (virtual, basic or with detail pages) or an unknown json-file. On failure the output from the json module is shown, which most of the time gives you a line and column number.
 * It verifies the presence of possible root-keys (dividing them into "required", "sugested" and "optional") and checks as far as possibly on the used syntax and reports to the stdout. Output to a file is forthcoming, but you can simply pipe the output to a file. For the tv_grab_py_API specific syntax the test_structs are mostly finished, on the structs to test the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) we are still working.
@@ -55,7 +61,18 @@ Since release [beta-1.0.2-p20160820](https://github.com/tvgrabbers/tvgrabpyAPI/r
   * 2: JSON errors were issued  
   * 3: No valid struct was found to test the file  
   * 4: The file was recognized and tested but serious errors were found  
+  
+See the [DataTreeGrab 1.2](https://github.com/tvgrabbers/DataTree/wiki/testing) wiki for more detail.
 
+### Testing the sourcefiles and their output
+As of release [beta-1.0.4-p20161015](https://github.com/tvgrabbers/tvgrabpyAPI/releases/tag/beta-1.0.4-p20161015) there is a script: `tv_grab_test_source.py` in the package that can perform several tests. See `./tv_grab_test_source.py --help` for the most up to date option list. The options used to set a variable can also be set in `~/.json_struct/tv_grab_test.conf` and you can create a default one with:  `./tv_grab_test_source.py --config-file`. All reports and a log-file are by default placed in ~/tv_grab_output/ but that directory can both be changed in the config-file or through an option.  
+The current four test modi are:
+* channels: Test the "channels" or "base-channels"data_def and report on lineup changes.
+* base: Test the "base" data_def
+* detail: Test the "detail" data_def, but only if the source is marked as a detail-source.
+* lineup: Test all sourcefiles with `tv_grab_test_json.py` and report on any lineup changes.
+
+Except for the first modus you do need a configuration file in ~/.xmltv. Before performing a test first the [[grabber_datafile|grabber_datafile]] and the relevant [[sourcefile|sourcefile]] is tested with `tv_grab_test_json.py` placing the output in the report directory.
 
 ### Coming in the near future
 * Extension of the functionality of the `tv_grab_test_json.py` script.

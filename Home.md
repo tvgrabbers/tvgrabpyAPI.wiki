@@ -20,5 +20,5 @@
   * Goto the [DataTreeGrab data_def page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
   * Goto the [[graber datafile|grabber_datafile]] syntax page  
 
-* [[Debugging|debugging]]
+* [[Debugging and testing|debugging]]
 
