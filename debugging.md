@@ -79,7 +79,8 @@ See the [DataTreeGrab 1.2](https://github.com/tvgrabbers/DataTree/wiki/testing) 
 ### Testing the sourcefiles and their output
 As of release [beta-1.0.4-p20161015](https://github.com/tvgrabbers/tvgrabpyAPI/releases/tag/beta-1.0.4-p20161015) there is a script: `tv_grab_test_source.py` in the package that can perform several tests. See `./tv_grab_test_source.py --help` for the most up to date option list. The options used to set a variable can also be set in `~/.json_struct/tv_grab_test.conf` and you can create a default one with:  `./tv_grab_test_source.py --config-file`. All reports and a log-file are by default placed in ~/tv_grab_output/ but that directory can both be changed in the config-file or through an option.  
 
-Except for the `channels` modus you do need a configuration file in ~/.xmltv. Before performing a test first the [[grabber_datafile|grabber_datafile]] and the relevant [[sourcefile|sourcefile]] is tested with `tv_grab_test_json.py` placing the output in the report directory.
+Except for the `channels` modus you do need a configuration file in ~/.xmltv. Before performing a test first the [[grabber_datafile|grabber_datafile]] and the relevant [[sourcefile|sourcefile]] is tested with `tv_grab_test_json.py` placing the output in the report directory.  
+Use an editor capable of collapsing trees to view the output. This makes it more readable. I use [Scite](http://www.scintilla.org/SciTE.html) with the language set to Python and when occasionally I work under Windows [Notepad++](https://notepad-plus-plus.org/).
 
 The possible options / config values  are:
 #####source_dir
