@@ -8,7 +8,7 @@
 * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
 
 ### The developer pages
-* Goto the English [Developer Google List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer)
+* Goto the English [Developer Google mailing List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer). If you're interested in creating and maintaining a grabber or sourcefile, apply there for membership.
 * HowTo create new items:
   * Creating a [[sourcefile|creating_a_sourcefile]]  
   * Creating the [[graber datafile|creating_a_grabber_datafile]]  

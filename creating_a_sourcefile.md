@@ -196,7 +196,7 @@ Also notice that the last node_def only contains data retrieval and manipulation
 			{"tag":"img", "attrs":{"class": {"link":1}},"attr":"src"}]
 			]},
 ```
-Here first as "varid" `1` retrieve the channel name we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid (we stored previously as link 1) in the "class" attribute.
+Here first as "varid" `1` retrieve the channel name we in the key-path transformed to the channelid and next we walk way back down the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid (we stored previously as link 1) in the "class" attribute.
 
 If you now run [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted values grouped by their key-value in the `rawdata.txt` file in your report directory. 
 
@@ -275,7 +275,7 @@ You can use [[tv_grab_test_json.py source-example.com.json|debugging#testing-the
 Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]].
 
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
-Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
+Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]]. Also we refere back to the more extensively handled [["channels" data_def|creating_a_sourcefile#the-channels-data_def]].  
 Before continuing you need the following information:
 * The syntax used for the URLs. This involves several things:
   * does it fetch evey channel separate, in group-pages, all together or can you supply a list of channels to fetch?
