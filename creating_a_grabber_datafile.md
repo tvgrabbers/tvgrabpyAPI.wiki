@@ -52,7 +52,7 @@ You set a timezone and language or leave them to the defaults: "UTC" and "en" an
 You save the file as `tv_grab_xx.json`, where `xx` should be replaced by your country code like: `nl`, `gb`, `de`.
 
 ### Testing
-You can use [[./tv_grab_test_json.py tv_grab_xx.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. It also will check for instance if a used sourceid is defined under the `sources`keyword. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py tv_grab_xx.com.json -1 > testreport.txt`.
+You can use [[tv_grab_test_json.py tv_grab_xx.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. It also will check for instance if a used sourceid is defined under the `sources`keyword. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `tv_grab_test_json.py tv_grab_xx.com.json -1 > testreport.txt`.
 
 ###roletrans
 [["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with, adding values when you encounter them or you can already add some common translations in your language to the lists:
@@ -213,7 +213,7 @@ If your source is a detail source, you'll have to add it to the [["detail_source
 ```
 
 ###Channel Names
-The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name. `./tv_grab_test_json.py` will detect any undefined chanids.
+The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name. `tv_grab_test_json.py` will detect any undefined chanids.
 ```
 	"channel_rename":{
 		"0-7":"BBC One England",
@@ -232,7 +232,7 @@ A dict with any of the channel groups as key and the prefered prime source as va
 Similar to the previous but here you use a chanid as key
 * By the user setting the prime source in his or her configuration file
 
-`./tv_grab_test_json.py` will detect any undefined sourceids, groupids or chanids.
+`tv_grab_test_json.py` will detect any undefined sourceids, groupids or chanids.
 
 ###Channel Grouping
 If a groupid can not be extracted from one of its sources, you can add a chanid to a group under the [["channel_grouping"|grabber_datafile#-channel_groups]] keyword by adding it to the list contain under the groupid keyword. Any chanid without a groupid will be added to groupid `99`.

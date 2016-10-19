@@ -79,15 +79,6 @@ When first setting up a source file we start with:
 saving it as `source-example.com.json`. Adapt [["example.com"|creating_a_sourcefile#examplecom]], [["language"|sourcefile#-language]] and [["site-timezone"|sourcefile#-site-timezone]] to the values for this site. For instance [["site-timezone"|sourcefile#-site-timezone]] will often be the one for your area, but some sources, especially JSON, use UTC timings. All other [[root keywords|sourcefile#the-root-keywords]] we add or fill later.
 
 ###The "**channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
-You can test the url and output of your new sourcefile with [[`./tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]]. However you then first will need to assign the source a unique sourceid in your grabber datafile like:
-```
-	"sources":{
-    ...
-		"1":{
-			"json file":"source-example.com",
-			"version":0,
-    ...
-```
 Before continuing you need the following information:
 * Is there a page that supplies this info or must we here add a dict supplying the supported channels?
 * The syntax used for the URLs? This involves several things:
@@ -136,7 +127,16 @@ Here [[url-type|sourcefile#-url-type]] and [url-data](https://github.com/tvgrabb
 would do the same in above example. Do not add a "User-Agent" to the header data as it is automatically added at random from the list supplied in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json).  
 If you do not set the [encoding](https://github.com/tvgrabbers/DataTree/wiki/Glossary#encoding) we'll try to extract it from the returned page-header or html-header, but if you know you better set it.
 
-If you now run [[`./tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the used url values and, if succesfully imported, the page in the `datatree.txt` file in your report directory. You can use this datatree to create the next sections. Once they are (partially) in place you can find how this tree was parsed in `dataparse.txt`.
+You can test the url and output of your new sourcefile with [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]]. However you then first will need to assign the source a unique sourceid in your grabber datafile like:
+```
+	"sources":{
+    ...
+		"1":{
+			"json file":"source-example.com",
+			"version":0,
+    ...
+```
+At this stage you will find after running the above command the used url values and, if succesfully imported, the page in the `datatree.txt` file in your report directory. You can use this datatree to create the next sections. Once they are (partially) in place you can find how this tree was parsed in `dataparse.txt`.
 
 ####The init-path
 - location: `data/init-path`  
@@ -198,7 +198,7 @@ Also notice that the last node_def only contains data retrieval and manipulation
 ```
 Here first as "varid" `1` retrieve the channel name we in the key-path transformed to the channelid and next we walk way back the tree and up into another part where we retrieve the logo as "varid" `2`, identifying it by the channelid (we stored previously as link 1) in the "class" attribute.
 
-If you now run [[`./tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted values grouped by their key-value in the `rawdata.txt` file in your report directory. 
+If you now run [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted values grouped by their key-value in the `rawdata.txt` file in your report directory. 
 
 ####Optional keywords in data
 
@@ -267,10 +267,10 @@ Function '101' looks into the list of logo providers in `tv_grab_API.json` and i
 "icon":{"funcid":101, "data":[{"funcid":2, "data":["http://www.oorboekje.nl", {"varid": 3}]}]},
 ```
 
-If you now run [[`./tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted data in the `output.txt` file in your report directory. Also you will find a lineup report in `lineup_changes.txt`.
+If you now run [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted data in the `output.txt` file in your report directory. Also you will find a lineup report in `lineup_changes.txt`.
 
 ###Testing and integrating the Sourcefile
-You can use [[./tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.  
+You can use [[tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.  
 See also [[Testing the datafiles|debugging#testing-the-datafiles]].  
 
 Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]].
