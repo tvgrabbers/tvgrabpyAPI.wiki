@@ -10,6 +10,7 @@
     * [[Optional keywords in data|creating_a_sourcefile#optional-keywords-in-data]]
     * [[Optional keywords in the root of "channels"|creating_a_sourcefile#optional-keywords-in-the-root-of-channels]]
     * [[The value_defs|creating_a_sourcefile#the-value_defs]]
+  * [[Testing and integrating the Sourcefile|creating_a_sourcefile#testing-and-integrating-the-sourcefile]]
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
 	* [[The URL|creating_a_sourcefile#the-url-1]]
 * [[Extras|creating_a_sourcefile#extras]]
@@ -48,7 +49,6 @@ A for the grabber unique string identifying a channel for the grabber. Channelid
 The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
 ##The basics
-You can use `./tv_grab_test_json.py source-example.com.json` to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.
 
 ###The root keywords
 We here set:
@@ -254,7 +254,13 @@ Function '101' looks into the list of logo providers in `tv_grab_API.json` and i
 "icon":{"funcid":101, "data":[{"funcid":2, "data":["http://www.oorboekje.nl", {"varid": 3}]}]},
 ```
 
-Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]]
+###Testing and integrating the Sourcefile
+You can use [[./tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `./tv_grab_test_json.py source-example.com.json -1 > testreport.txt`.  
+See also [[Testing the datafiles|debugging#testing-the-datafiles]].  
+
+Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]].
+
+With the source integrated into your grabber, you want to test the resulting values. 
 
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  
