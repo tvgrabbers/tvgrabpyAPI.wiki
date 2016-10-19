@@ -33,7 +33,7 @@
 * Data extraction, merging and manipulation is fully steared by json data-files. The two main files are downloaded on every run and the others on an indicated update in the main file. This way all source related updates can be handled without the user needing to upgrade. The user only may need to re-run `--configure` to implement lineup changes into his/her configuration. The maintainer can notify the users of such changes through his/her log file.
 * Multi-threading with each source, each channel, logging and caching each on their own thread.
 * Extensive list of user-settable options to give a user maximum oportunity to adapt the program to his or her need.
-* Independent settable timezones for every source with a by the user settable output timezone. Internally all datetimes are stored in GMT.
-* Every channel has a by the maintainer set prime_source[[prime_source|grabber_datafile#prime_source]] that will supply the start and stop times for the programmes. A user can overrule this value. Next to that the user can set the `prefered_description` to the source he/she finds to supply the best descriptions for that channel.
+* Independent settable timezones for the fetching process, every source and a by the user settable output timezone. Internally all datetimes are stored in GMT.
+* Every channel has a by the maintainer set [[prime_source|grabber_datafile#prime_source]] that will supply the start and stop times for the programmes. A user can overrule this value. Next to that the user can set the `prefered_description` to the source he/she finds to supply the best descriptions for that channel.
 * Multi language support for all messages and for the log. At present only English and Dutch.
-* User setable genre translation tables with developer settable defaults.
+* Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set.

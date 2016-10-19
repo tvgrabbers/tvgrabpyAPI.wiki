@@ -180,7 +180,7 @@ In general the cattrans tables in the source should translate source specific ge
 			["overige", ""],
 			["", ""]]},
 ```
-With the basic settings in place you can continue with creating your first [[sourcefile|creating_a_sourcefile]].
+With the basic settings in place you can continue with creating your first [[sourcefile|creating_a_sourcefile]]. 
 
 ##Integrating a source into the [[graber datafile|grabber_datafile]]
 You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0` If you are not adding to an existing grabber or you have not jet created a [[grabber_datafile|creating_a_grabber_datafile]] you should do now:

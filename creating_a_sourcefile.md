@@ -49,6 +49,15 @@ A for the grabber unique string identifying a channel for the grabber. Channelid
 The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
 ##The basics
+You can test the url and output of your new sourcefile with [[`./tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]]. However you then first will need to assign the source a unique sourceid in your grabber datafile like:
+```
+	"sources":{
+    ...
+		"1":{
+			"json file":"source-example.com",
+			"version":0,
+    ...
+```
 
 ###The root keywords
 We here set:
