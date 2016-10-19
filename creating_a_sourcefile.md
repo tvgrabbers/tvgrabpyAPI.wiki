@@ -260,7 +260,7 @@ See also [[Testing the datafiles|debugging#testing-the-datafiles]].
 
 Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]].
 
-With the source integrated into your grabber, you want to test the resulting values. 
+With the source integrated into your grabber, you want to test the resulting values. For this there is the more extensive test script:  [[./tv_grab_test_source.py|debugging#testing-the-sourcefiles-and-their-output]]
 
 ###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]].  

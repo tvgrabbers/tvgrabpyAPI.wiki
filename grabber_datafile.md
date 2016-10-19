@@ -128,12 +128,12 @@ Every item in this dict consists of an chanid as keyword containing a two part l
 
 A list of genres that should be recognized as a movie.
 
-#####* prime_source
-* type: dict  
-* default: {}  
+#####* prime_source_order
+* type: list of integer  
+* default: []  
 * As of version: 1.0.0  
 
-The same as the previous but now on individual chanids.
+The `prime_source` for a channel is the source delivering the timings and the title of the programmes. If no prime_source is set for a channel, the first source in this list available for that channel is used as `prime_source`. So order your sources in this list with the most dependable first. The rest of the sources are ordered according to the [[active_sources|grabber_datafile#active_sources]] list.
 
 #####* prime_source_groups
 * type: dict  
@@ -142,12 +142,12 @@ The same as the previous but now on individual chanids.
 
 Here you can set a default `prime_source` per [[channel_group|grabber_datafile#channel_groups]]. The keyword is the stringed channel_group and the value the source-id to be used as default `prime_source`.
 
-#####* prime_source_order
-* type: list of integer  
-* default: []  
+#####* prime_source
+* type: dict  
+* default: {}  
 * As of version: 1.0.0  
 
-The `prime_source` for a channel is the source delivering the timings and the title of the programmes. If no prime_source is set for a channel, the first source in this list available for that channel is used as `prime_source`. So order your sources in this list with the most dependable first. The rest of the sources are ordered according to the [[active_sources|grabber_datafile#active_sources]] list.
+The same as `prime_source_groups` but now on individual chanids.
 
 #####* rating
 * type: dict  
