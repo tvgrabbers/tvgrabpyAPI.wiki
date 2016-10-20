@@ -288,6 +288,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 
 ####The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
+
 See also: [data_def URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions)  
 Some examples:
 
@@ -316,7 +317,7 @@ This one is quite strait forward. A HTML-page with a page for each day and each 
 		"url-date-format":"%Y%m%d",
 ```
 This one is a little more complex. It is a JSON-page and the date is in the URL, but requested channelid is given as post-data. Also an accept header is needed to get JSON and not HTML. The date here is given as a string "%Y%m%d" returning a value like "20161020". [See here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior) for the format codes.  
-* The next ones are [[url-type|sourcefile#-url-type]] 2, meaning a page for every day with all available channels.
+* The next ones are [[url-type|sourcefile#-url-type]] 2, meaning a page for every day with all available channels or as in the third one with all requested channels.
 ```
 	"base":{
 		"url":["http://www.vpro.nl/epg-embeddable/content/0.html"],
@@ -383,14 +384,14 @@ The variable `["channelgrp"]` returns the group the requested channels are in. `
 			"station": ["channels"]},
 ```
 Here we see two more complex calls to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11. Functions can use two types of values: the ones given in your [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) like `"url-date-type": 2` that for every call are the same and variables supplied on every call like in `["channels"]` which in full would be `[0, "channels"]` or a call to the default [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 with the `"channels"` variable. A call to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11 would in full be `[11, "offset"]`, but since `"offset"` is the default variable to use here like [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 is the default function it can be ommitted. Here we use the variables `"ahead"` and `"back"`. Basically a function-call must be an integer or a list. If the first item in the list is not an integer, function 0 is assumed. Next to that most functions that need variables will have default to use. Any string value in the url list or the url-data will be used literally. The available variables for creating an URL are:
-  *"channels": A comma separated list of the requested channelids
-  *"channel":  A single requested channelid
-  *"channelgrp": The channelgroup that is requested
-  *"offset": The currently requested day as an integer relative to today (being 0)
-  *"start": The day to start fetching as an integer relative to today. This is the offset given by the user.
-  *"end": The day to stop fetching as an integer relative to today. This is the offset + days given by the user, with a maximum of 14 days.
-  *"back": The negative value of "start"
-  *"ahead":  "end" - 1
+  * "channels": A comma separated list of the requested channelids
+  * "channel":  A single requested channelid
+  * "channelgrp": The channelgroup that is requested
+  * "offset": The currently requested day as an integer relative to today (being 0)
+  * "start": The day to start fetching as an integer relative to today. This is the offset given by the user.
+  * "end": The day to stop fetching as an integer relative to today. This is the offset + days given by the user, with a maximum of 14 days.
+  * "back": The negative value of "start"
+  * "ahead":  "end" - 1
   
 **(availability is dependent on the url-type!)**
 * [[url-type|sourcefile#-url-type]]  9 is for sites returning a set number of days for every channel
