@@ -36,4 +36,6 @@
 * Independent settable timezones for the fetching process, every source and a by the user settable output timezone. Internally all datetimes are stored in GMT.
 * Every channel has a by the maintainer set [[prime_source|grabber_datafile#prime_source]] that will supply the start and stop times for the programmes. A user can overrule this value. Next to that the user can set the `prefered_description` to the source he/she finds to supply the best descriptions for that channel.
 * Multi language support for all messages and for the log. At present only English and Dutch.
-* Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set.
+* Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set. These tables can be found after the first run at `~/.xmltv/tv_grab_xx_py.set, where `xx` stands for the specific grabber frontends language/nation code.
+
+And many more!

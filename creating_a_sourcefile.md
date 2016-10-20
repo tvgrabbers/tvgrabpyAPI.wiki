@@ -288,6 +288,149 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 
 ####The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
+See also: [data_def URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions)  
+Some examples:
+
+* [[url-type|sourcefile#-url-type]] 1
+```
+	"base":{
+		"url":["http://www.tvgids.tv/zenders/",["channel"], "/",11, "/"],
+		"data-format":"text/html",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type": 1,
+		"url-data":{},
+		"autoclose-tags":["meta", "link"],
+```
+This one is quite strait forward. A HTML-page with a page for each day and each channel, both set in the URL. `["channel"]` means insert the channelid. `11` means execute [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11 and insert its result, which is a date value. As here we want the default format (an integer offset from today) no further settings are needed. Tags list in [autoclose-tags](https://github.com/tvgrabbers/DataTree/wiki/Glossary#autoclose-tags) are assumed to be self-closed even when the slash is missing.
+```
+	"base":{
+		"url":["http://services.vrt.be/epg/schedules/", 11],
+		"data-format":"application/json",
+		"encoding":"utf-8",
+		"accept-header":"application/vnd.epg.vrt.be.schedule_3.1+json",
+		"url-type": 1,
+		"url-data":{
+			"channel_code":["channel"],
+			"type":"day"},
+		"url-date-format":"%Y%m%d",
+```
+This one is a little more complex. It is a JSON-page and the date is in the URL, but requested channelid is given as post-data. Also an accept header is needed to get JSON and not HTML. The date here is given as a string "%Y%m%d" returning a value like "20161020". [See here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior) for the format codes.  
+* The next ones are [[url-type|sourcefile#-url-type]] 2, meaning a page for every day with all available channels.
+```
+	"base":{
+		"url":["http://www.vpro.nl/epg-embeddable/content/0.html"],
+		"data-format":"text/html",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type": 2,
+		"url-data":{"day":11},
+		"url-date-format": "%Y-%m-%d",
+		"autoclose-tags":["meta", "link"],
+		"enclose-with-html-tag":true,
+```
+Here we see another option `"enclose-with-html-tag":true,`. This page is an embedded page consisting of more than one tree lacking one enclossing tag. So we need to add one or only the first part will be seen.
+```
+	"base":{
+		"url":["http://www.oorboekje.nl/program.php"],
+		"data-format":"text/html",
+		"encoding":null,
+		"accept-header":null,
+		"url-type": 2,
+		"url-date-type": 2,
+		"url-data":{"day":11},
+		"url-weekdays":[1, 2, 3, 4, 5, 6, 7],
+		"autoclose-tags":["meta", "link"],
+```
+Here we see a non-standard `"url-date-type": 2`, the default being `0`. Now function 11 returns a weekday number with Monday being `0`. As also a `"url-weekdays"` list (with exactly 7 values!) is present instead the coresponding value from that list is returned.
+```
+	"base":{
+		"url":["http://www.tvgids.nl/json/lists/programs.php"],
+		"data-format":"application/json",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type": 2,
+		"url-data":{
+			"channels":["channels"],
+			"day":11},
+```
+Here we see another available variable `["channels"]` being a comma seperated list off all requested channelids.
+* Some sites don't put all channels in one page but in two or more. Here we use [[url-type|sourcefile#-url-type]] 3
+```
+	"base":{
+		"url":["http://www.humo.be/api/epg/humosite/schedule/", ["channelgrp"], "/", 11, "/full"],
+		"data-format":"application/json",
+		"encoding":"utf-8",
+		"accept-header":"",
+		"url-type": 3,
+		"url-data":{},
+		"url-date-format":"%Y-%m-%d",
+		"url-channel-groups": ["main","rest"],
+```
+The variable `["channelgrp"]` returns the group the requested channels are in. `"url-channel-groups"` lists the available groups.
+* [[url-type|sourcefile#-url-type]]  6 we use for sites capable of returning all channels and all days in one.
+```
+	"base":{
+		"url":["http://www.rtl.nl/system/s4m/tvguide/guide_for_one_day.xml"],
+		"data-format":"application/json",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type":6,
+		"url-data":{
+			"output": "json",
+			"days_ahead":[11, "ahead"],
+			"days_back": [11, "back"],
+			"station": ["channels"]},
+```
+Here we see two more complex calls to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11. Functions can use two types of values: the ones given in your [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) like `"url-date-type": 2` that for every call are the same and variables supplied on every call like in `["channels"]` which in full would be `[0, "channels"]` or a call to the default [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 with the `"channels"` variable. A call to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11 would in full be `[11, "offset"]`, but since `"offset"` is the default variable to use here like [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 is the default function it can be ommitted. Here we use the variables `"ahead"` and `"back"`. Basically a function-call must be an integer or a list. If the first item in the list is not an integer, function 0 is assumed. Next to that most functions that need variables will have default to use. Any string value in the url list or the url-data will be used literally. The available variables for creating an URL are:
+  *"channels": A comma separated list of the requested channelids
+  *"channel":  A single requested channelid
+  *"channelgrp": The channelgroup that is requested
+  *"offset": The currently requested day as an integer relative to today (being 0)
+  *"start": The day to start fetching as an integer relative to today. This is the offset given by the user.
+  *"end": The day to stop fetching as an integer relative to today. This is the offset + days given by the user, with a maximum of 14 days.
+  *"back": The negative value of "start"
+  *"ahead":  "end" - 1
+  
+**(availability is dependent on the url-type!)**
+* [[url-type|sourcefile#-url-type]]  9 is for sites returning a set number of days for every channel
+```
+	"base":{
+		"url":["http://www.nieuwsblad.be/tv-gids/",["channel"], "/",11],
+		"data-format":"text/html",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type": 9,
+		"url-data":{},
+		"url-date-type":2,
+		"url-date-range":6,
+		"url-weekdays":["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
+		"url-relative-weekdays":{"eergisteren":-2,"gisteren":-1,"vandaag":0,"morgen":1,"overmorgen":2},
+		"autoclose-tags":["meta", "link", "img", "input"],
+```
+Here a variation on `"url-date-type":2`. Not weekday numbers but weekday names are used and to make it more complicated, for the days around today they use words like "today" or "tomorrow". These are defined in the `"url-relative-weekdays"` dict, with the value being the relative day to today. This dict is on calling integrated into the `"url-weekdays"` list.
+* [[url-type|sourcefile#-url-type]] 13
+```
+	"base":{
+		"url":["https://web-api-salt.horizon.tv/oesp/api/NL/nld/web/listings/"],
+		"data-format":"application/json",
+		"encoding":"utf-8",
+		"accept-header":null,
+		"url-type":13,
+		"url-data":{
+			"byStationId": ["channel"],
+			"byStartTime": 14,
+			"range":4,
+			"sort": "startTime"},
+		"url-date-type":1,
+		"url-date-multiplier":1000,
+		"default-item-count":100,
+		...
+		"data":{
+			"total-item-count":[{"key":"totalResults", "default": 0}],
+			"page-item-count":[{"key":"entryCount", "default": 0}],
+```
+As the last example a site using timestamps (`"url-date-type":1`) and returning a set number of records. A timestamp is the number of seconds since ...?, but here they use milliseconds. Hence the `"url-date-multiplier"` of 1000. The post-data here takes two [URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) returning a range. Function 14 a date-range being the requested days and Function 4 a record-range. This page on returning holds two values, the total requested number of records and the number of returned records. The [value_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) `"total-item-count"` and `"page-item-count"` extract those. We will request the number of records given by `"default-item-count"` untill the number returned by `"total-item-count"` is reached. To that effect function 4 will return first `1-100`, then `101-200` etc.
 
 ##Extras 
 
