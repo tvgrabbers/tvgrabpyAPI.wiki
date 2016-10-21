@@ -170,8 +170,7 @@ Save the current set commandline options to the configuration file.
 * Location: Global  
 * Values: boolean
 * Default: True
-prime_source
-Many settings are set in the grabber and source JSON files downloaded from internet and kept up-to-date there. Some of these settings you can change in your configuration file, but would get reset on running [[--configure|configuration#configure]]. Setting this value in your configuration to False prevents this. The effected settings are [[prime_source|configuration#prime_source]], the channelgroup, the channelname and the channellogo.
 
+Many settings are set in the grabber and source JSON files downloaded from internet and kept up-to-date there. Some of these settings you can change in your configuration file, but would get reset on running [[--configure|configuration#configure]]. Setting this value in your configuration to False prevents this. The effected settings are [[prime_source|configuration#prime_source]], the channelgroup, the channelname and the channellogo.
 
 
