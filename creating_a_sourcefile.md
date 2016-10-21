@@ -13,6 +13,7 @@
   * [[Testing and integrating the Sourcefile|creating_a_sourcefile#testing-and-integrating-the-sourcefile]]
   * [[The "base" data_def|creating_a_sourcefile#the-base-data_def]]
 	* [[The URL|creating_a_sourcefile#the-url-1]]
+    * [[The data_def|creating_a_sourcefile#the-data_def]]
 * [[Extras|creating_a_sourcefile#extras]]
   * [[Empty Channels|creating_a_sourcefile#empty-channels]]
   * [[The "base-channels" data_def|creating_a_sourcefile#the-base-channels-data_def]]
@@ -290,7 +291,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 See also: [data_def URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions)  
-Some examples:
+Some examples grouped by [[url-type|sourcefile#-url-type]]. Of the not here described url-types 5 should work, but is not tested as we have not jet encountered a site needing it. The others (7, 10, 11, 14 and 15) are not jet implemented. We will look at it and the basics are in place, but as long as we do not have a site to test on...
 
 * [[url-type|sourcefile#-url-type]] 1
 ```
@@ -383,7 +384,7 @@ The variable `["channelgrp"]` returns the group the requested channels are in. `
 			"days_back": [11, "back"],
 			"station": ["channels"]},
 ```
-Here we see two more complex calls to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11. Functions can use two types of values: the ones given in your [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) like `"url-date-type": 2` that for every call are the same and variables supplied on every call like in `["channels"]` which in full would be `[0, "channels"]` or a call to the default [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 with the `"channels"` variable. A call to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11 would in full be `[11, "offset"]`, but since `"offset"` is the default variable to use here like [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 is the default function it can be ommitted. Here we use the variables `"ahead"` and `"back"`. Basically a function-call must be an integer or a list. If the first item in the list is not an integer, function 0 is assumed. Next to that most functions that need variables will have default to use. Any string value in the url list or the url-data will be used literally. The available variables for creating an URL are:
+Here we see two more complex calls to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11. Functions can use two types of values: the ones given in your [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) like `"url-date-type": 2` that for every call are the same and variables supplied on every call like in `["channels"]` which in full would be `[0, "channels"]` or a call to the default [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 with the `"channels"` variable. A call to [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 11 would in full be `[11, "offset"]`, but since `"offset"` is the default variable to use here like [URL function](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) 0 is the default function it can be ommitted. Here we use the variables `"ahead"` and `"back"`. Basically a function-call must be an integer or a list. If the first item in the list is not an integer, function 0 is assumed. Next to that most functions that need variables will have defaults to use. Any string value in the url list or the url-data dict will be used literally. The available variables for creating an URL are:
   * "channels": A comma separated list of the requested channelids
   * "channel":  A single requested channelid
   * "channelgrp": The channelgroup that is requested
@@ -432,6 +433,11 @@ Here a variation on `"url-date-type":2`. Not weekday numbers but weekday names a
 			"page-item-count":[{"key":"entryCount", "default": 0}],
 ```
 As the last example a site using timestamps (`"url-date-type":1`) and returning a set number of records. A timestamp is the number of seconds since ...?, but here they use milliseconds. Hence the `"url-date-multiplier"` of 1000. The post-data here takes two [URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions) returning a range. Function 14 a date-range being the requested days and Function 4 a record-range. This page on returning holds two values, the total requested number of records and the number of returned records. The [value_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) `"total-item-count"` and `"page-item-count"` extract those. We will request the number of records given by `"default-item-count"` untill the number returned by `"total-item-count"` is reached. To that effect function 4 will return first `1-100`, then `101-200` etc.
+
+Ones you have your URL definition in place you can test it and get a datatree to work with on developping the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) with the two test scripts [[tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] and  [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus base --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]].
+
+###The data_def
+Most here works the same as with the channels [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), but the data to extract is more complex. Especially the datetimes for the start and end-times of the programmes on HTML pages can be a challenge as often only times are provided with an implied date.
 
 ##Extras 
 

@@ -2,6 +2,7 @@
 Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] and you can almost completely copy that. You only have to adapt a few things:
  * At line 25/26 you have to adapt for the backend version you are writing the frontend for.
  * Al line 30 and further in the Configure class you adapt the values to match your frontend. Most is self explaining.
+  * First a description as returned by the `--description` option and your frontend version.
   * self.opt_dict['output_tz'] Follows the naming and directory structure used in Linux, probably at `/usr/share/zoneinfo`
   * self.source_url is the location where your grabber_datafile can be downloaded. If the sourcefiles themselves are somewhere else, that can be set in that file.
   * self.datafile is the name of your grabber_datafile with .json appended to it.
