@@ -30,14 +30,14 @@
   * Merging the data from the several sources into one channel/program tree, performing optional theTVDB.com lookups.
   * Data-output in XMLTV format
   
-* All extracted data is stored in a sqlite database and reused on subsequent fetches. Only data not already fetched and the data for the current day is retrieved from the source(s). Optionally one can for that run exclude internet retrieval and only merge and create the allready in cache available data.
-* Data extraction, merging and manipulation is fully steared by json data-files. The two main files are downloaded on every run and the others on an indicated update in the main file. This way all source related updates can be handled without the user needing to upgrade. The user only may need to re-run `--configure` to implement lineup changes into his/her configuration. The maintainer can notify the users of such changes through his/her log file.
+* All extracted data is stored in a sqlite database and reused on subsequent fetches. Only data not already fetched and the data for the current day is retrieved from the source(s). Optionally with the [[use-only-cache|configuration#use-only-cache]] option one can for that run exclude internet retrieval and only merge and create the allready in cache available data.
+* Data extraction, merging and manipulation is fully driven by json data-files. The two main files are downloaded on every run and the others on an indicated update in the main file. This way all source related updates can be handled without the user needing to upgrade. The user only may need to re-run `--configure` to implement lineup changes into his/her configuration. The maintainer can notify the users of such changes through his/her log file.
 * Multi-threading with each source, each channel, logging and caching each on their own thread.
 * Extensive list of user-settable options to give a user maximum oportunity to adapt the program to his or her need.
-* Independent settable timezones for the fetching process, every source and a by the user settable output timezone. Internally all datetimes are stored in GMT.
-* Every channel has a by the maintainer set [[prime_source|grabber_datafile#prime_source]] that will supply the start and stop times for the programmes. A user can overrule this value. Next to that the user can set the `prefered_description` to the source he/she finds to supply the best descriptions for that channel.
+* Independent settable timezones for the fetching process, every source and a by the user settable [[output timezone|configuration#output_tz]]. Internally all datetimes are stored in GMT.
+* Every channel has a by the maintainer set [[prime_source|configuration#prime_source]] that will supply the start and stop times for the programmes. A user can overrule this value. Next to that the user can set the [[prefered_description|configuration#prefered_description]] to the source he/she finds to supply the best descriptions for that channel.
 * Multi language support for all messages and for the log. At present only English and Dutch.
-* Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set. These tables can be found after the first run at `~/.xmltv/tv_grab_xx_py.set, where `xx` stands for the specific grabber frontends language/nation code.
+* Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set. These tables can be found after the first run at [[~/.xmltv/tv_grab_xx_py.set|configuration#tv_grab_xx_pyset]], where `xx` stands for the specific grabber frontends language/nation code.
 
 And many more!
 

@@ -364,3 +364,71 @@ Normally you do not need to set this explicitly as the channel default set in th
 
 By default the longest description given by any of the sources is added to the xmltv output. This however does not need to be the best one. On channel level you can set this value to prefer if present the description from a specific source. If this source does not supply a description the longest of the remaining descriptions is used. Any description will be prepended with the subgenre and if found the broadcaster (for channels with multiple broadcasters).
 
+####mark_hd
+* Location: Commandline, Global, Channel  
+* Commandline: `--mark-HD , -H`  
+* Values: boolean
+* Default: False
+
+Some sources mark programmes as being in HD. If you're recording in SD or even analog you might not be interested. By default this information therefor is not added. Set this to True either global or for selected channels to add this information to your xmltv output.
+
+####add_hd_id
+* Location: Channel  
+* Values: boolean
+* Default: False
+
+If you can receive a channel both in HD and in SD you might want the HD channel listing to have the above mentioned HD info while you do not want it for the other. By turning this option on for a channel two listings are returned in the xmltv output. One without and one with the HD information and wit `-hd` appended to the xmltvid.
+
+####cattrans
+* Location: Commandline, Global, Channel  
+* Commandline: `--cattrans / --nocattrans, -t`  
+* Values: boolean
+* Default: True
+
+Genre translation happens in two steps. The first from source specific to a generic genre/subgenre set and the second from genre/subgenre to a single genre with the subgenre prepended to the description. This switch can disable/enable the second step. The translation tables have a default in the JSON data-files. They also are updated on every run and written to the [[~/.xmltv/tv_grab_xx_py.set|configuration#tv_grab_xx_pyset]] file, where you can see and update them.
+
+####overlap_strategy
+* Location: Commandline, Global, Channel  
+* Commandline: `--overlap_strategy , -a <average|stop|start|none>`  
+* Values: average|stop|start|none 
+* Default: avarage
+
+####max_overlap
+* Location: Commandline, Global, Channel  
+* Commandline: `--max_overlap, -m <minutes>`  
+* Values: integer
+* Default: 10
+
+The by a source given end-times do not always match the start-time for the next programme. These two options determin how to treat these incidenses. Any difference (positive or negative) larger then [[max_overlap|configuration#max_overlap]] will always be left as-is. The treatment of a smaller value is decided by [[overlap_strategy|configuration#overlap_strategy]]:
+* avarage: take the average of the two times and adjust both
+* stop: keep the stop-time and adjust the start-time to it
+* start: keep the start-time and adjust the stop-time to it
+* none (or an invalid value): leave it as-is.
+
+####desc_length
+* Location: Commandline, Global, Channel  
+* Commandline: `--desc-length , -l <characters>`  
+* Values: integer
+* Default: 475
+
+This is the maximum length you want a description to be (including spaces and the at the beginning added subgenre and optional broadcaster). Any text past this length will be truncated and replaced with an ellips (...). I myself keep it at 1000. If you set it to `0` the program switches to fast modus!
+
+####ratingstyle
+* Location: Global  
+* Values: ong|short|single|none  
+* Default: short
+
+If your frontend incorporates a rating (not to be confused with a star-rating), this setting determins how this is represented in the xmltv output:
+* long: Include if present for each occurence both descriptive text and any logo
+* short: Include if present for each occurence a few character code and any logo.
+* single: Include a singletext item being the appended short codes. This options is especially for MythTV as it will only read a single item for each programme and limits it to a text value of 16 characters. Any logo is disregarded.
+* none: Add nothing
+
+####use_split_episodes
+* Location: Global, Channel  
+* Values: boolean
+* Default: True
+
+This is an option originally from tv_grab_nl_py that has not jet been implemented. Sometimes sources list following episodes of the same series as one programme item, while others name them separately. When we implement this it gives you the choise of wich to prefere. At present it depends on how the first source handles this.
+
+##tv_grab_xx_py.set

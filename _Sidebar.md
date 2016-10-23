@@ -60,4 +60,4 @@
 [[version|configuration#version]]  
 [[xmltvid_alias|configuration#xmltvid_alias]]   
 
-[[tv_grab_nl_py.set|configuration#tv_grab_nl_pyset]]
+[[tv_grab_xx_py.set|configuration#tv_grab_xx_pyset]]
