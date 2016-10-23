@@ -4,7 +4,7 @@
 * Goto the English [Google Forum](https://groups.google.com/forum/#!forum/tvgrabpyapi)
 * [[New|New]] compared to tv_grab_nl_py 2.2.x
 * Installation Under construction. (See also the frontpage)
-* [[Configuration|configuration]] Under construction
+* About the [[Configuration|configuration]]
 * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
 
 ### The developer pages
