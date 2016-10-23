@@ -1,3 +1,23 @@
+#About the configuration
+
+A configuration consists of several layer.  
+First there are the several JSON-datafiles:
+* tv_grab_API.json with some generic setting applicable to all frontends
+* tv_grab_xx.json where `xx` should be replaced with that used by your frontend like tv_grab_nl.json. Here all for the frontend generic defaults are set and all for the frontend available sources are defined and integrated.
+* source-xxxxxx.xxx with one for every source defining what and how to extract.
+  
+The first two are downloaded on every run and the source-files only if tv_grab_xx.json indicates an update or if it is not found locally in `~/.xmltv/sources`. So by clearing this directory you can force a fresh download. Do not edit these files as they will be overwritten on any update. The version number here is added to the name, so the program can easilly check if a download is needed.  
+Many of these defaults you as user can adapt to your own preferred settings. Either on the commandline or in one of the two configuration files in `~/.xmltv`.
+* [[tv_grab_xx_py.conf|configuration#tv_grab_xx_pyconf]]
+* [[tv_grab_xx_py.set|configuration#tv_grab_xx_pyset]]
+
+Next to these you will here find the database file `program_cache3.db`, the log-file `tv_grab_xx_py.log` and possible backups of any of these files: `tv_grab_xx_py.conf.old`, `tv_grab_xx_py.set.old`, `program_cache3.db.bak` and `tv_grab_xx_py.log.old`. All files for the dutch frontend tv_grab_nl3.py will have a 3 appended after nl to distinquish them from the old version 2 files. You thus can use these in parallel.  
+All available options you will find listed alfabetically to the right in the sidebar where they link to the description further down.  
+
+##tv_grab_xx_py.conf
+
+
+
 ##The Options
 There are options to use on the command line, others you use in your configuration file, global or for just one channel. Or you can use them in all of those circumstances. Location will tell you. The header is the name to use in your configuration, any commandline options are given separatly after Commandline and often have hivens in stead of underscores.
 
