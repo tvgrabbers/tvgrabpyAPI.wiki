@@ -28,7 +28,7 @@ Sets the language used (if available) for messages, log, etc. to the the given o
  As of version 1.0.0  
 
 With this option you determine what timezone is used in the xmltv output for start and stop times. See in Linux under `/usr/share/zoneinfo` for possible values. That path might differ slightly on your Linux flavor. Your frontend should set it to a reasonable default.  
-On the commandline you can always switch to "UTC" with the `--utc` or `-u` option. Originally in the configuration a similar boolean `use-utc` option is supported. It will be recognized, but use `output_tz = UTC` instead.
+On the commandline you can always switch to "UTC" with the `--utc` or `-u` option. Originally in the configuration a similar boolean `use_utc` option is supported. It will be recognized, but use `output_tz = UTC` instead.
 
 ###use-only-cache
  Use: Commandline  
@@ -36,7 +36,7 @@ On the commandline you can always switch to "UTC" with the `--utc` or `-u` optio
  Values: Boolean  
  As of version 1.0.0  
 
-Tels the API to not extract data from internet. It will only use already gathered data from the cache. This will make a rune very fast.
+Tels the API to not extract data from internet. It will only use already gathered data from the cache. This will make a run very fast.
 
 ###ratingstyle
  Use: Configuration Section  
