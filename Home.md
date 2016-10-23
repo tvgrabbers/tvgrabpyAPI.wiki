@@ -40,3 +40,13 @@
 * Flexible two step user setable genre translation tables with developer settable defaults. First from every source to a by the maintainer set standard and next optional to a by the user desired for his program optimized set. These tables can be found after the first run at `~/.xmltv/tv_grab_xx_py.set, where `xx` stands for the specific grabber frontends language/nation code.
 
 And many more!
+
+###Possible future extentions/updates:
+* theMovieDB.com lookup
+* Optional SchedulesDirect JSON integration
+* Adding support for the not jet supported [[url-types|sourcefile#-url-type]]
+* More [[languages|languagefile]] . Please supply them!
+* Updates on some not jet fuly implemented options like [[use_split_episodes|configuration#use_split_episodes]]
+* Updates on the [[development and debugging|debugging]] tools
+* ...
+* Let us know if you're missing anything.

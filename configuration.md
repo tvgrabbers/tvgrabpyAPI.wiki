@@ -290,3 +290,77 @@ If your frontend knows many sources, your internet-connection can get saturated 
 
 This is the time (in seconds) to wait on any request completion before calling it a failure. If you see many incomplete reads or time-out errors and you have an old and slow internet connection raising this might help. If it does not help lowering it can speed-up the total time slightly.
 
+####fast
+* Location: Commandline, Global, Channel  
+* Commandline: `--fast ,-f /--slow, -s`  
+* Values: boolean
+* Default: False
+
+This option sets whether any detail-pages should be fetched. By default they are. If fast is True detail-pages are only retrieved from the cache (if present). Can be set globaly or per channel.
+
+####offset
+* Location: Commandline, Global  
+* Commandline: `--offset ,-o <0-14>`  
+* Values: (integer) 0-14
+* Default: 0
+
+The first day to return programme info for. By default this is today.
+
+####days
+* Location: Commandline, Global  
+* Commandline: `--days ,-g <0-14>`  
+* Values: (integer) 0-14
+* Default: 14
+
+The total days to return data for starting at offset. The sum off offset and days can not exceed 14 days. So offset 1 and days 1 means only data for tomorrow. If data is already present in the cache that will be used. Only data not present and data for today will be fetched from the source.
+
+####slowdays
+* Location: Commandline, Global, Channel  
+* Commandline: `--slowdays , -G <0-14>`  
+* Values: (integer) 0-14, None
+* Default: None
+
+For the here set days detail pages if not already present in the cache are fetched. Any further days will be fetched in fast modus.
+If set other then to None the value for [[fast|configuration#fast]] will be ignored. If set to the same value as [[days|configuration#days]] [[fast|configuration#fast]] = False or slow modus is assumed. If set to `0` fast modus is assumed.  
+Even in slow modus detail pages are not retrieved for all programmes. In the JSON data-file a list of genres is present for which programmes, detail pages should get retrieved.
+
+####disable_source
+* Location: Commandline, Global, Channel  
+* Commandline: `--disable-source <ID>`  
+* Values: 
+* Default: 
+
+Disable the given source either global or just for one channel. Run with [[--show-sources|configuration#show-sources]] to get a list of the available sources. If a source experiences problems we can also (temporarily) through the JSON datafile disable a source.
+
+####disable_detail_source
+* Location: Commandline, Global, Channel  
+* Commandline: `--disable-detail-source <ID>`  
+* Values: 
+* Default: 
+
+Disable the given source for detail fetches either global or just for one channel. Run with [[--show-detail-sources|configuration#show-detail-sources]] to get a list of the available sources.
+
+####disable_ttvdb
+* Location: Commandline, Global, Channel  
+* Commandline: `--disable-ttvdb`  
+* Values: boolean
+* Default: False
+
+Disable ttvdb-lookup either global or just for one channel. If you disable ttvdb-lookup globally you can not enable it for one channel.  
+Through the JSON datafile channels can also be excluded from ttvdb-lookup. Notable radio and regional channels. Also lookup is only attempted if it is marked as a series and an episode-title is present.
+
+####prime_source
+* Location: Channel  
+* Values: integer
+* Default: Set through the JSON data-file
+
+The prime_source is the source delivering all start and stop times.  
+Normally you do not need to set this explicitly as the channel default set in the JSON data-file should be optimal. In there there firstly is a general source preference list with the most dependable source listed first. Next a prime_source can be set for a channel group and lastly for a channel.  
+
+####prefered_description
+* Location: Channel  
+* Values: integer
+* Default: The longest description given by any of the sources
+
+By default the longest description given by any of the sources is added to the xmltv output. This however does not need to be the best one. On channel level you can set this value to prefer if present the description from a specific source. If this source does not supply a description the longest of the remaining descriptions is used. Any description will be prepended with the subgenre and if found the broadcaster (for channels with multiple broadcasters).
+

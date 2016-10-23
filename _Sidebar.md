@@ -1,9 +1,8 @@
-**De opties**
+**The Options**
 
 [[add_hd_id|configuration#add_hd_id]]  
 [[add-ttvdb-title|configuration#add-ttvdb-title]]  
 [[always_use_json|configuration#always_use_json]]  
-[[append_tvgidstv|configuration#append_tvgidstv]]   
 [[cache|configuration#cache]]  
 [[capabilities|configuration#capabilities]]  
 [[cattrans|configuration#cattrans]]  
