@@ -45,7 +45,7 @@ allatonce
 ```
 ####language
 * Location: Commandline , Global 
-* Commandline: `--language, -l`
+* Commandline: `--language, -l <lang>`
 * Values: (two char string) at present: `en|nl`
 * Default: en
 

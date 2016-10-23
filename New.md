@@ -32,7 +32,7 @@ On the commandline you can always switch to "UTC" with the `--utc` or `-u` optio
 
 ###use-only-cache
  Use: Commandline  
- Command-line: `--use-only-cache, -U`  
+ Commandline: `--use-only-cache, -U`  
  Values: Boolean  
  As of version 1.0.0  
 
