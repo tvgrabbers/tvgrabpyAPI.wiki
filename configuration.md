@@ -173,7 +173,7 @@ Place all active channels at the top of the `[Channels]` section in a separate g
 
 ####config_file
 * Location: Commandline  
-* Commandline: `--config-file, -C <bestand>`  
+* Commandline: `--config-file, -C <file>`  
 * Values: Path and filename
 * Default: `~/.xmltv/tv_grab_xx_py.conf`
 
@@ -195,7 +195,7 @@ Many settings are set in the grabber and source JSON files downloaded from inter
 
 ####output_file
 * Location: Commandline, Global  
-* Commandline: `--output ,-W <bestand>`  
+* Commandline: `--output ,-W <file>`  
 * Values: Path and filename or None
 * Default: None
 
@@ -211,7 +211,7 @@ By default the XMLTV output is coded in UTF-8. Especially under msWindows you ca
 
 ####cache
 * Location: Commandline  
-* Commandline: `--cache, -A <bestand>`  
+* Commandline: `--cache, -A <file>`  
 * Values: Path and filename or None
 * Default: `~/.xmltv/program_cache3`
 
@@ -246,7 +246,7 @@ Before possible retrieving data from theTVdb.com first the database is checked. 
 
 ####add-ttvdb-title
 * Location: Commandline  
-* Commandline: `--add-ttvdb-title <serie titel> [<taalcode>]`  
+* Commandline: `--add-ttvdb-title <series title> [<languagecode>]`  
 * Values: string optionally followed by a language code
 
 It is possible that a series present on theTVdb.com is not found. For instance the series 'Castle' is stored as 'Castle (2009)` as already an earlier series by the name 'Castle' exists. Through this option you can tell the API to look for 'Castle (2009)'. When you call this option a list of possible matching series is shown, giving you the oportunity to select the right one. At the same time then the data for this series is stored into the database. By default data for English and the for your frontend defined languages is retrieved. You can add optionally an extra two letter language code after the series title. If spaces are precent in the title you need to enclose it with quotes.
