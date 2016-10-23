@@ -11,7 +11,7 @@ Many of these defaults you as user can adapt to your own preferred settings. Eit
 * [[tv_grab_xx_py.conf|configuration#tv_grab_xx_pyconf]]
 * [[tv_grab_xx_py.set|configuration#tv_grab_xx_pyset]]
 
-Next to these you will here find the database file `program_cache3.db`, the log-file `tv_grab_xx_py.log` and possible backups of any of these files: `tv_grab_xx_py.conf.old`, `tv_grab_xx_py.set.old`, `program_cache3.db.bak` and `tv_grab_xx_py.log.old`. All files for the dutch frontend tv_grab_nl3.py will have a 3 appended after nl to distinquish them from the old version 2 files. You thus can use these in parallel.  
+Next to these you will here find the database file `program_cache3.db`, the log-file `tv_grab_xx_py.log` and any old instances or backups of these files: `tv_grab_xx_py.conf.old`, `tv_grab_xx_py.set.old`, `program_cache3.db.bak` and `tv_grab_xx_py.log.old`. All files for the dutch frontend tv_grab_nl3.py will have a 3 appended after nl to distinquish them from the old version 2 files. You thus can use these in parallel.  
 All available options you will find listed alfabetically to the right in the sidebar where they link to the description further down.  
 
 ##tv_grab_xx_py.conf
@@ -21,7 +21,7 @@ The configuration-file consists of several sections. At the top there first are 
 # encoding: utf-8
 # configversion: 3.004
 ```
-After these two lines the order of the sections is irrelevant and any section may apear multiple times as every line is first read and sorted by section prior to any processing. However if an option apears more then one time (exept for the [[disable_detail_source|configuration#disable_detail_source]] and [[disable_source|configuration#disable_source]] options) the one furthest down will be used. On running [[--configure|configuration#configure]] the order will get organized again. Any unrecognized section is ignored!
+After these two lines the order of the sections is irrelevant and any section may apear multiple times as every line is first read and sorted by section prior to any processing. However if an option apears more then one time in any section (exept for the [[disable_detail_source|configuration#disable_detail_source]] and [[disable_source|configuration#disable_source]] options, that may be used multiple times) the one furthest down will be used. On running [[--configure|configuration#configure]] the order will get organized again. Any unrecognized section is ignored!
 
 The first section is the **Configuration** section containing all Global settings. Many of those you can also set through commandline options and many are described by inline remarks. All possible settings with their current value will be placed here on creating the file and updated with any commandline options given together with [[--configure|configuration#configure]].  
 At the top you see the `data_version`. This is the version of `tv_grab_xx.json` used when creating this configuration. Whenever important messages are placed in this JSON file and your `data_version` is lower, they are added to  the top of your log-file. If you next run [[--configure|configuration#configure]] this value is updated to the current `tv_grab_xx.json` version.  
@@ -29,7 +29,7 @@ At the top you see the `data_version`. This is the version of `tv_grab_xx.json` 
 Next comes the **Channels** section. Here all available channels are listed separated into groups and within each group sorted alfabeticaly. Every line consists of several values separated by a `;`. On first creation of the configuration-file all channels are inactivated by a leading `#`. Remove those for the channels you want to fetch listing-data for.
 * The name of the channel. This for instance is used in the log and can be changed
 * The channel-group the channel will be placed in. Next to organizing the channels in the configuration, the channel-group is used to set some defaults like: the [[prime_source|configuration#prime_source]] and whether ttvdb-lookup will be attempted.  
-The Dutch/Flemish frontend uses the following channel-groups:
+The Dutch/Flemish frontend for instance uses the following channel-groups:
     * 1 'Nederlands',
     * 2 'Vlaams',
     * 3 'Engels',
@@ -499,3 +499,43 @@ If your frontend incorporates a rating (not to be confused with a star-rating), 
 This is an option originally from tv_grab_nl_py that has not jet been implemented. Sometimes sources list following episodes of the same series as one programme item, while others name them separately. When we implement this it gives you the choise of wich to prefere. At present it depends on how the first source handles this.
 
 ##tv_grab_xx_py.set
+
+This file contains several translation tables. First to line-up the different sources to a common standard and secondly to adapt the genre/subgenre combinations to a single genre needed by the xmltv standard. Also here you can update some programme title manipulation tables and set the genres for which you want detail pages being fetched. The genre translation tables will get updated with new found values, so you should check now and then whether you agree with the automatically assigned translations. All tables are on first creation based on defaults set in the JSON data-files.  
+
+You will find the following tables:
+
+###no title split list
+
+Whenever a programme name containing a collon `:` is encountered this title is split. Together with a possible episode title this gives a three part title. During matching the titles from the several sources it is desided what is really the name and what is the episode title. This splitting is not done on movies or on titles contained in this list. These will mostely be spin-off series like "NCIS: Los Angeles". During this process also is check for episode titles also containing the Series name.
+
+###remove groupname list
+
+Some channels have group programmes consisting of Movies or a genre of Series like "Premiére" or "Detective Night". This makes ttvdb or tmdb3 matching difficult to impossible. If you want to strip of such a group name, you add it to this list.
+
+###rename title list
+
+Sometimes sources or channels use alternative names. Especially differences between sources makes the matching process difficult. In this list you can add titles followed by the title they should be translated to. For instance:
+```
+[rename title list]
+inspector banks = DCI Banks
+navy ncis = NCIS
+```
+
+###genres to get detail pages for
+
+In this list you give the Genres for which you want to fetch Detail-pages. Next to the case-insensitive genre names there are two special keywords:
+* all: If you add this keyword every possible detail-page is fetched. Any other value becomes irrelevant.
+* none: If you include this keyword detail-pages for programmes without any genre are retrieved. This can be relevant if all or most genres are only supplied through the detail-pages.
+
+###Genre/subgenre translation tables for `"cattrans type":1` sources
+
+These sources supply a limitted set of genres and may or may not also supply a more detailed subgenre. These tables consist of a collon separated genre/subgenre set, an equal sign and again a genre/subgenre to translate to. A missing subgenre in the first set means any subgenre will do, unless it is specified else in the list. A missing subgenre in the second set means use the original subgenre.
+
+###Tables for adding genres to the single subgenres from `"cattrans type": 2` sources
+
+These sources supply a chaotic list of genres we will try to match to a genre through matching rules set in the JSON data-file using the original genre as subgenre.  
+This table is a list of genres with after the equal sign a subgenre to match to this genre.
+
+###The final [[cattrans|configuration#cattrans]] or genre conversion table
+
+This is a list of collon separated genre/subgenre sets with after the equal sign the final genre to use in your xmltv output. At the top you will fist find all genres without a subgenre after the collon with the genre to use if an unknown subgere is encountered.
