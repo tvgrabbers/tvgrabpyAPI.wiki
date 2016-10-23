@@ -2,7 +2,7 @@
 
 A configuration consists of several layer.  
 First there are the several JSON-datafiles:
-* tv_grab_API.json with some generic setting applicable to all frontends
+* tv_grab_API.json with some generic settings applicable to all frontends
 * tv_grab_xx.json where `xx` should be replaced with that used by your frontend like tv_grab_nl.json. Here all for the frontend generic defaults are set and all for the frontend available sources are defined and integrated.
 * source-xxxxxx.xxx with one for every source defining what and how to extract.
   
@@ -15,11 +15,22 @@ Next to these you will here find the database file `program_cache3.db`, the log-
 All available options you will find listed alfabetically to the right in the sidebar where they link to the description further down.  
 
 ##tv_grab_xx_py.conf
-
-
+The configuration-file consists of several sections. At the top there first are two lines indicating the codeset and the version (the API version + 2). Do not change these lines.
+```
+# encoding: utf-8
+# configversion: 3.004
+```
+Next comes the **Configuration** section containing all Global settings. Many of those you can also set through commandline options and may are described by inline remarks. All possible settings with their current value will be placed her on creating the file.  
+At the top you see the `data_version`. This is the version of `tv_grab_xx.json` used when creating this configuration. Whenever important messages are placed in this JSON file and your `data_version` is lower, they are added to  the top of your log-file. If you next run [[--configure|configuration#configure]] this value is updated to the current `tv_grab_xx.json` version
 
 ##The Options
-There are options to use on the command line, others you use in your configuration file, global or for just one channel. Or you can use them in all of those circumstances. Location will tell you. The header is the name to use in your configuration, any commandline options are given separatly after Commandline and often have hivens in stead of underscores.
+There are options to use on the command line, others you use in your configuration file, global or for just one channel. Or you can use them in all of those circumstances. Location will tell you. The header is the name to use in your configuration, any commandline options are given separatly after Commandline and often have hivens in stead of underscores.  
+Boolean option in the configuration file recognice the following values:
+* True, 1, On or no value means that the option is enabled
+* False, 0, Off or an invalid value means that the option is disabled
+
+For the command line adding a boolean option normally means enabling it, but some know an opposing option, like [[--fast|configuration#fast]] and [[--slow|configuration#fast]].  
+Commandline options always overrule any setting in the configuration. Check your log-file to see a list of currently used options.
 
 ####help
 * Location: Commandline  
