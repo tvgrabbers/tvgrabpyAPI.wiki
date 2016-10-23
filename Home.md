@@ -18,8 +18,8 @@
 * Syntax pages:
   * Goto the [[sourcefile syntax|sourcefile]] page  
   * Goto the [DataTreeGrab data_def](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) page  
-  * Goto the [[graber datafile syntax |grabber_datafile]]page  
-  * Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd)
+  * Goto the [[graber datafile syntax|grabber_datafile]] page  
+  * Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd) page  
 
 * [[Debugging and testing|debugging]]
 
