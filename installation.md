@@ -48,7 +48,7 @@ mailport = 25
 Set `mail_log` to True to activate the mailing. If you have a default Linux mailserver running on your machine as many Linux distributions do, the above settings should work as postmaster is a mandatory address. However you can use any mailserver that does not need SSL/startTLS or authentication to send a mail. Many provider mailservers qualify as they restrict uncontrolled access by only allowing clients from within there own sub-net on internet. Gmail, Hotmail etc. won't work.  
 You are advised to try the first time running from a console as any errors on sending the mail won't make it to the log as it then already is closed for sending!  
 
-Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase.
+Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase. **If you use the [[quiet|configuration#quiet]] option this will not show much!**
 
 ###The Database
 
@@ -57,7 +57,7 @@ The default name and location for the database is `~/.mythtv/program_cache3.db`.
 * All previously fetched programme listings not older then 1 day. On running, all programme listings for before midnight the previous day is cleared from the database. All programme data is stored as it was retrieved, before integrating the data from the respective sources, but after applying some name and genre translations to unify the data from the respective sources.  
 You can clear this data with the [[--clear_cache|configuration#clear_cache]] option
 * [[theTVdb.com|installation#thetvdbcom]] lookup results.  
-You can clear this data with the[[clear_cache|configuration#clear_cache]] option.
+You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
 
 ###About channels and sources
 
