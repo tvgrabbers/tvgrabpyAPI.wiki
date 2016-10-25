@@ -9,6 +9,7 @@
   * [[Prime Source|creating_a_grabber_datafile#prime-source]]
   * [[Channel Grouping|creating_a_grabber_datafile#channel-grouping]]
   * [[Channel Logos|creating_a_grabber_datafile#channel-logos]]
+* [[Other Settings|creating_a_grabber_datafile#other-settings]]
 
 
 ##Some names
@@ -258,3 +259,7 @@ If a logo can not be extracted form any of the sources or you have a better logo
 	...
 ```
 Return to [[Testing and integrating the Sourcefile|creating_a_sourcefile#testing-and-integrating-the-sourcefile]] to test the new "channels" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) and continue with adding a "base" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+
+##Other Settings
+
+`<under construction>`

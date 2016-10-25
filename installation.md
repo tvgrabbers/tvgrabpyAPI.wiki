@@ -139,12 +139,16 @@ You can disable ttvdb-lookup either globally or for single channels using the [[
 
 ###Detail Pages
 
-Sources are very different in how they deliver their data. Aside from JSON or HTML they can have a single (detailed) page for every channel and every day, a single page containing all channels and days or anything in between. Also some sources only have basic (time and title) data on their main page(s) with a detailed page for every programme, sometimes grouping all airings of a single show for one day together. These pages often have a maximum of data, but also take most of the time any fetch takes. With the old version 2 Dutch grabber fetching all data for all days and all channels would take more then 24 hours and that with all sources fetching in parallel. This API already reduces the time needed by reusing more data from the cache, but as we all have our prefered channels and shows we will never use a lot of this data, so you can set the amount of detail to fetch based on the channel, the genre and the nearness in time reducing total fetch time further.  
+Sources are very different in how they deliver their data. Aside from JSON or HTML they can have a single (detailed) page for every channel and every day, a single page containing all channels and days or anything in between. Also some sources only have basic (time and title) data on their main page(s) with a detailed page for every programme, sometimes grouping all airings of a single show for one day together. These pages often have a maximum of data, but also take most of the time any run takes. With the old version 2 Dutch grabber fetching all data for all days and all channels would take more then 24 hours and that with all sources fetching in parallel. This API already reduces the time needed by reusing more data from the cache, but as we all have our prefered channels and shows we will never use a lot of this data, so you can set the amount of detail to fetch based on the channel, the genre and the nearness in time reducing total fetch time further.  
 
 The fastest fetch can be achieved with the [[--use-only-cache|configuration#use-only-cache]] option. Adding this option on the commandline excludes any new data from the source and will create xmltv output based only on the data already present in the database in essence recreating the output from the last normal run. As I understand TVheadend does not buffer listing data like MythTV does. By linking the grabber with this option to TVheadend and running the grabber normally once or twice a day through a cron-job to update the database, you can improve the reaction-time in TVheadend significantly. I have no real experience with TVheadend, but you might have to encapsulate the script in a small shell-script, like included with tv_grab_nl.py, if you can not add your own options to the TVheadend call.
 
+`<under construction>`
+
 ###Further Tuning
 
-
+`<under construction>`
 
 ###Retrieving your data
+
+`<under construction>`

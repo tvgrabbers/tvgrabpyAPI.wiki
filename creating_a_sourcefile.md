@@ -439,17 +439,31 @@ Ones you have your URL definition in place you can test it and get a datatree to
 ###The data_def
 Most here works the same as with the channels [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), but the data to extract is more complex. Especially the datetimes for the start and end-times of the programmes on HTML pages can be a challenge as often only times are provided with an implied date.
 
+`<under construction>`
+
 ##Extras 
+
+`<under construction>`
 
 ###Empty Channels
 
+`<under construction>`
+
 ###The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+
+`<under construction>`
 
 ###Detail pages
 
+`<under construction>`
+
 ###Cattrans
 
+`<under construction>`
+
 ###Rating
+
+`<under construction>`
 
 ###Creating a virtual source
 A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [["combined_channels"|grabber_datafile#-combined_channels]], [["combined_channels-tz"|grabber_datafile#-combined_channels-tz]] and [["virtual-sub-channels"|grabber_datafile#-combined_channels-tz]] keywords.  
