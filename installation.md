@@ -8,7 +8,8 @@
 * [[About channels and sources|installation#about-channels-and-sources]]
 * [[TheTVdb.com|installation#thetvdbcom]]
 * [[Detail Pages|installation#detail-pages]]
-* [[Tuning|installation#tuning]]
+* [[Further Tuning|installation#further-tuning]]
+* [[Retrieving your data|installation#retrieving-your-data]]
 * [[|installation#]]
 
 ###Requirements
@@ -21,7 +22,7 @@
 
 ###Installation
 
-* Especially under Windows, make sure Python 2.7.9 or higher is installed. You will find [Python 2.7.12 here](https://www.python.org/downloads/windows/) 
+* Especially under Windows, make sure Python 2.7.9 or higher is installed. You will find [Python 2.7.12 for Windows here](https://www.python.org/downloads/windows/). I regularly test the package under Windows, but I do not use it there, so issues may slip my notice. Be sure to raise them!
 * Make sure the above mentioned Python 2 packages are installed on your system
 * Download the latest release and unpack it into a directory
 * Run:
@@ -70,7 +71,7 @@ You can clear this data with the [[--clear_cache|configuration#clear_cache]] opt
 * [[theTVdb.com|installation#thetvdbcom]] lookup results.  
 You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
 
-On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check a previous backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. So at most the results of a run in progress can get lost. In over a year I have not had need to fall back to this backup.
+On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check a previous backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. So at most the results of a run in progress can get lost. In over a year I have not had need to fall back to this backup. The size of the databasefile can grow to over a Gigabyte! When only containing lineup data it will be several Megabytes depending on the amount of sources and channels covered by your frontend.
 
 ###About channels and sources
 
@@ -82,6 +83,7 @@ On start-up after verifying its sanity a backup copy is made of the database. If
 A grabber frontend extracts data from several sources, the Dutch/Flemish grabber uses eleven and a twelfth to combine listings for time-share channels. They can range from cable and broadcasting company-sites to newssites and public JSON services. Every source suplies listings for a number of channels (less then ten to over a hundred), for a number of days (4 to more then 14, actually one has data for months in the future), with a varying degree of detail, completness and accuracy. All this data overlaps to some degree and this API combines this data in one single as accurate and as complete as possible set of listings. Most of this process is managed by settings in the JSON data-files, but as user there also are many settings you can adjust to your own preferences. Use [[--show-sources|configuration#show-sources]] and [[--show-detail-sources|configuration#show-detail-sources]] to get a list of available sources. Check for individual channels the available [[channelids|configuration#the-channels-section]] in the configuration-line.
 * Most important is the [[prime_source|configuration#prime_source]], this is the source that for that channel delivers the best start- (and stop-) times. First all sources are ordered in decreasing dependability and for some channel-groups a specific [[prime_source|configuration#prime_source]] is set as default. Sometimes, as you yourself also can do, a [[prime_source|configuration#prime_source]] is set for a single channel.
 * Next you can set a [[prefered_description|configuration#prefered_description]]. By default the longest description available from any of the sources is used, but that does not need to be the best. I for instance prefer the descriptions from the Dutch vpro.nl (7) source.
+* You can disable a source either globally or for single channels using the [[disable_source|configuration#disable_source]] = `<sourceid>` option (or `[[--disable_source|configuration#disable_source]] <sourceid>` on the commandline). Once you disable it globally you can not enable it for a single channel. To disable only detail-pages use: [[disable_detail_source|configuration#disable_detail_source]] = `<sourceid>`. If a source is showing problems we also can (temporarilly) disable it in the JSON datafile.
 
 `<under construction>`
 
@@ -130,11 +132,17 @@ The series "castle" is already saved under ttvdbID: 83462 -> Castle (2009)
 ```
 Followed by the list to select from. If you are satisfied with this press `q` to leave the database as is.  
 
-Known languages on theTVdb.com are: ("cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hr", "hu", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sl", "sv", "tr", "zh"). However not all will be available for all series. They then will be substituted by the English version.
+Known languages on theTVdb.com are: ("cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hr", "hu", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sl", "sv", "tr", "zh"). However not all will be available for all series. They then will be substituted by the English version.  
+
+You can clear all theTVdb.com data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.  
+You can disable ttvdb-lookup either globally or for single channels using the [[disable_ttvdb|configuration#disable_ttvdb]] option. Once you disable it globally you can not enable it for a single channel. If the cache function is disabled, ttvdb-lookup is disabled automatically too!
 
 ###Detail Pages
 
+Sources are very different in how they deliver their data. Aside from JSON or HTML they can have a single (detailed) page for every channel and every day, a single page containing all channels and days or anything in between. Also some sources only have basic (time and title) data on their main page(s) with a detailed page for every programme, sometimes grouping all airings of a single show for one day together. These pages often have a maximum of data, but also take most of the time any fetch takes. With the old version 2 Dutch grabber fetching all data for all days and all channels would take more then 24 hours and that with all sources fetching in parallel. A lot of this data you will never use as we all have our prefered channels and shows, so you can set they amount of detail to fetch based on the channel, the genre and the nearness in time.
+
+###Further Tuning
 
 
-###Tuning
 
+###Retrieving your data
