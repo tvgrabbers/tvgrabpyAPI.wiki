@@ -28,11 +28,14 @@ If you want the help text in your configuration and your log to be in another la
 ###Using a non standard configuration location
 
 By default all configuration files, the database and the logfiles are placed in the user HOME directory in `.xmltv`. This should ensure that sufficient rights exist and that the database is not accessed by two users simultaniously, which would cause the second user to run without cache.  
+
 If you want to create and or access a configuration in a different location and/or with a different name, you use the [[--config_file|configuration#config_file]] <filename and path> option. You can use a relative path to your current  location. Be sure you have sufficient rights or a fatal error will follow. The log-file will always be placed in the same location and with the same name, but with a `.log` extension. MythTV uses this option to place the configuration in the `~/.mythtv` directory naming it after the coresponding videosource with an `.xmltv` extension.
+
 For the sqlite database there is a similar option [[--cache|configuration#cache]] <filename and path> option. After the given name a `.db` extension will be added. Be carefull if you want to share this database between multiple users. If for whatever reason the datbase can not be accessed an error is given and the run is continued without cache functionality. You can force this (without an error) by giving `None` as the database name.
 
 ###The logfile
 For every time you run the script a logfile in the same place and with the same name as the configuration file, but with a `.log` extension is created. If that logfile already exists. it is renamed to `.old` and a new file is opened. You should regularily at least check the top of the logfile as any messages on lineup changes or program updates will be placed there.  
+
 You can set what to log through [[log_level|configuration#log_level]] and [[match_log_level|configuration#match_log_level]] in your configuration. Except for log_level 8 and 16 (they manage the same but 8 to the screen and 16 to the log) and the report on the actual settings everything going to the log is by default also printed to the screen. Use [[quiet|configuration#quiet]]/[[verbose|configuration#quiet]] to dis/enable logging to the screen.
 
 You can also choose to mail the log after completion. In your configuration you find the following:
@@ -43,7 +46,8 @@ mailserver = localhost
 mailport = 25
 ```
 Set `mail_log` to True to activate the mailing. If you have a default Linux mailserver running on your machine as many Linux distributions do, the above settings should work as postmaster is a mandatory address. However you can use any mailserver that does not need SSL/startTLS or authentication to send a mail. Many provider mailservers qualify as they restrict uncontrolled access by only allowing clients from within there own sub-net on internet. Gmail, Hotmail etc. won't work.  
-You are advised to try the first time running from a console as any errors on sending the mail won't make it to the log as it then already is closed for sending!
+You are advised to try the first time running from a console as any errors on sending the mail won't make it to the log as it then already is closed for sending!  
+
 Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase.
 
 ###The Database
@@ -58,8 +62,9 @@ You can clear this data with the[[clear_cache|configuration#clear_cache]] option
 ###About channels and sources
 
 * sourceid: the ID for a source you can find by running [[--show-sources|configuration#show-sources]]
-* chanid: the unique source independent ID for a channel. By default also the xmltvID.
-* channelid: the for a source unique ID for a channel. Together with the sourceid it gives a default chanid.  
+* chanid: the unique source independent ID for a channel. By default also the xmltvID. This is item 3 in a [[channel-configuration-line|configuration#the-channels-section]]
+* channelid: the for a source unique ID for a channel. Often the ID used by that source, but sometimes constructed from the channelname. Together with the sourceid it gives a default chanid. This is item <sourceid> + 4 in a [[channel-configuration-line|configuration#the-channels-section]].
+* logo-sourceid: This is the second item from the end in a [[channel-configuration-line|configuration#the-channels-section]]. Check [[--show-logo-sources|configuration#show-logo-sources]] for a list.
 
 A grabber frontend extracts data from several sources, the Dutch/Flemish grabber uses eleven and a twelfth to combine listings for time-share channels. They can range from cable and broadcasting company-sites to newssites and public JSON services. Every source suplies listings for a number of channels (less then ten to over a hundred), for a number of days (4 to more then 14, actually one has data for months in the future), with a varying degree of detail, completness and accuracy. All this data overlaps to some degree and this API combines this data in one single as accurate and as complete as possible set of listings. Most of this process is managed by settings in the JSON data-files, but as user there also are many settings you can adjust to your own preferences. Use [[--show-sources|configuration#show-sources]] and [[--show-detail-sources|configuration#show-detail-sources]] to get a list of available sources. Check for individual channels the available [[channelids|configuration#the-channels-section]] in the configuration-line.
 * Most important is the [[prime_source|configuration#prime_source]], this is the source that for that channel delivers the best start- (and stop-) times. First all sources are ordered in decreasing dependability and for some channel-groups a specific [[prime_source|configuration#prime_source]] is set as default. Sometimes, as you yourself also can do, a [[prime_source|configuration#prime_source]] is set for a single channel.

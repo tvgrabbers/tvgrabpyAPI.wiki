@@ -25,13 +25,19 @@ The configuration-file consists of several sections. At the top there first are 
 ```
 After these two lines the order of the sections is irrelevant and any section may apear multiple times as every line is first read and grouped by section prior to any processing. However if an option apears more then one time in any section (exept for the [[disable_detail_source|configuration#disable_detail_source]] and [[disable_source|configuration#disable_source]] options, that may be used multiple times) the one furthest down will be used. On running [[--configure|configuration#configure]] the order will get organized again. Any unrecognized section is ignored and will be removed on running [[--configure|configuration#configure]]!
 
+####The [Configuration] section
+
 The first section is the **Configuration** section containing all Global settings. Many of those you can also set through commandline options and many are described by inline remarks. All possible settings with their current value will be placed here on creating the file and updated with any commandline options given together with [[--configure|configuration#configure]].  
 At the top you see the `data_version`. This is the version of `tv_grab_xx.json` used when creating this configuration. Whenever important messages are placed in this JSON file and your `data_version` is lower, they are added to  the top of your log-file. If you next run [[--configure|configuration#configure]] this value is updated to the current `tv_grab_xx.json` version.  
 
+####The [Channels] section
+```
+# NPO 1;1;0-1;;nederland-1;;1;263;24443942983;30;npo_1;npo1;npo1;;;;4;npo1.png
+```
 Next comes the **Channels** section. Here all available channels are listed separated into groups and within each group sorted alfabeticaly. Every line consists of several values separated by a `;`. On first creation of the configuration-file all channels are inactivated by a leading `#`. Remove those for the channels you want to fetch listing-data for.
 * The name of the channel. This for instance is used in the log and can be changed
-* The channel-group the channel will be placed in. Next to organizing the channels in the configuration, the channel-group is used to set some defaults like: the [[prime_source|configuration#prime_source]] and whether ttvdb-lookup will be attempted.  
-The Dutch/Flemish frontend for instance uses the following channel-groups:
+* The channel-group the channel will be placed in. Next to organizing the channels in the configuration, the channel-group is also used to set some defaults like: the [[prime_source|configuration#prime_source]] and whether ttvdb-lookup will be attempted.  
+   The Dutch/Flemish frontend uses the following channel-groups:
     * 1 'Nederlands',
     * 2 'Vlaams',
     * 3 'Engels',
@@ -49,12 +55,17 @@ The Dutch/Flemish frontend for instance uses the following channel-groups:
     * 12 'Radio Vlaams',
     * 13 'Radio Overig',
     * 99 'Overig'
+	
+	Group 99 (Other) is for all frontends the default group if no group is set, so most of the time new, as jet unbound channelids will show up in this group.
 * The chanid or the source independent channel identifier. By default it is formed by combining the sourcid and the channelid from the first source, but it can be any other unique string. It is defined in `tv_grab_xx.json` where the channelids from the several sources are linked to it. **Do not change it.** By default it will be the xmltvid, but you can change this. See the [[xmltvid_alias|configuration#xmltvid_alias]] and [[compat|configuration#compat]] options.
-* The succesive channelids if available for that source with position 4 being empty (in tv_grab_nl.py version 2 we knew a source 0, but that source has been moved to ID 3 as now sourceids must be higher then 0), position 5 being source 1 etc. You can prevent fetching from a source by removing that channelid, however be careful to not remove a `;`. Also on running [[--configure|configuration#configure]] the next time they will be inserted again. You beter use [[disable_source|configuration#disable_source]] for that channel if for whatever reason you want to disable a source.
+* The succesive channelids if available for that source with position 4 being empty (in tv_grab_nl.py version 2 we knew a source 0, but that source has been moved to ID 3 as now sourceids must be higher then 0), position 5 being source 1 etc. You can prevent fetching from a source by removing that channelid, however be careful to not remove a `;`. Also on running [[--configure|configuration#configure]] the next time they will be inserted again. You beter use [[disable_source|configuration#disable_source]] for that channel if for whatever reason you want to disable a source.  
+So above example has channelids for source 1, 3, 4, 5, 6, 7, 8 and 9
 * The last two values set the channel-logo source and the channel-logo itself. A channel-logo source of `-1` means no logo. If you want to set your own channel-logo for a channel, set the channel-logo source to `99` and add the full URL in the last position.
 
 Use the [[--show-logo-sources|configuration#show-logo-sources]] and [[--show-sources|configuration#show-sources]] to get a list of available sources for either.  
 Use [[group_active_channels|configuration#group_active_channels]] either on the commandline together with [[--configure|configuration#configure]] or in your configuration to group all active channels as the first group independent of their actual channel-group.
+
+#### The [Channel <chanid>] sections
 
 After these two sections additional sections for any of the channels can be added to specify channel specific options like `[Channel <chanid>]` or:
 ```
