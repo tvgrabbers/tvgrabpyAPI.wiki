@@ -1,4 +1,15 @@
 #Installing and tuning tvgrabpyAPI
+* [[Home|home]]
+* [[Requirements|installation#requirements]]
+* [[Installation|installation#installation]]
+* [[Using a non standard configuration location|installation#using-a-non-standard-configuration-location]]
+* [[The logfile|installation#the-logfile]]
+* [[The Database|installation#the-database]]
+* [[About channels and sources|installation#about-channels-and-sources]]
+* [[TheTVdb.com|installation#thetvdbcom]]
+* [[Detail Pages|installation#detail-pages]]
+* [[Tuning|installation#tuning]]
+* [[|installation#]]
 
 ###Requirements
 
@@ -10,7 +21,7 @@
 
 ###Installation
 
-* Especially under Windows, make sure Python 2.7.9 or higher is installed 
+* Especially under Windows, make sure Python 2.7.9 or higher is installed. You will find [Python 2.7.12 here](https://www.python.org/downloads/windows/) 
 * Make sure the above mentioned Python 2 packages are installed on your system
 * Download the latest release and unpack it into a directory
 * Run:
@@ -81,7 +92,7 @@ The API can do a lookup for programmes on theTVdb.com. Whenever a lookup is succ
 **theTVdb.com lookup (database or internet) is only attempted for programmes with a genre marked as being a series genre.** Also there must be an episode title. Some channel-groups (with radio or local stations) are excluded.  
 
 It can happen that a wrong ttvdbID is associated with a title. Whenever an already existing title is added to theTVdb.com, that title is appended with the premiere year. So 'Castle' being an old British series about old Castles, the series most of us know as 'Castle' is stored as 'Castle (2009)'. To fix this we have added a ttvdb_alias table to the database we already for you have filled with 'Castle (2009)', 'Father Brown (2013)' and 'The Player (2015)', but others might occure or you get an airing of the original series.  
-You can manage this table with the `[[--add-ttvdb-title|configuration#add-ttvdb-title]] <progamme name> [<two letter language code>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different lange then the interface language set with the [[--language|configuration#language]] option. 
+You can manage this table with the `[[--add-ttvdb-title|configuration#add-ttvdb-title]] <progamme name> [<two letter language code>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different language then the interface language set with the [[--language|configuration#language]] option. 
 Running `tv_grab_nl3.py --add-ttvdb-title castle` returns:
 ```
 The series "castle" is not jet known!
