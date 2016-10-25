@@ -59,6 +59,8 @@ You can clear this data with the [[--clear_cache|configuration#clear_cache]] opt
 * [[theTVdb.com|installation#thetvdbcom]] lookup results.  
 You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
 
+On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check the backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. In over a year I have not had need to fall back to this backup.
+
 ###About channels and sources
 
 * sourceid: the ID for a source you can find by running [[--show-sources|configuration#show-sources]]
