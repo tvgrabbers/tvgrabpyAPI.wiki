@@ -48,7 +48,7 @@ mailport = 25
 Set `mail_log` to True to activate the mailing. If you have a default Linux mailserver running on your machine as many Linux distributions do, the above settings should work as postmaster is a mandatory address. However you can use any mailserver that does not need SSL/startTLS or authentication to send a mail. Many provider mailservers qualify as they restrict uncontrolled access by only allowing clients from within there own sub-net on internet. Gmail, Hotmail etc. won't work.  
 You are advised to try the first time running from a console as any errors on sending the mail won't make it to the log as it then already is closed for sending!  
 
-Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase. **If you use the [[quiet|configuration#quiet]] option this will not show much!**
+Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase. **If you use the [[quiet|configuration#quiet]] option this will not show much as all cron can do is sent the screen output!**
 
 ###The Database
 
@@ -59,7 +59,7 @@ You can clear this data with the [[--clear_cache|configuration#clear_cache]] opt
 * [[theTVdb.com|installation#thetvdbcom]] lookup results.  
 You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
 
-On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check the backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. In over a year I have not had need to fall back to this backup.
+On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check a previous backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. So at most the results of a run in progress can get lost. In over a year I have not had need to fall back to this backup.
 
 ###About channels and sources
 
@@ -75,6 +75,53 @@ A grabber frontend extracts data from several sources, the Dutch/Flemish grabber
 `<under construction>`
 
 ###TheTVdb.com
+
+The API can do a lookup for programmes on theTVdb.com. Whenever a lookup is succesfull and a ttvdbID is retrieved, data for all known episodes on theTVdb.com is fetched and stored into the database. If no ttvdbID could be found the failure also is stored. Whenever a programme is found in the database (either with data or as a failure) and that data is not older then 30 days, no request to theTVdb.com is done and only available data is used. Once the data gets older then 30 days, a check on updates is done on the theTVdb.com and the 'last_request_date' is updated. By default data for several languages as set in the grabber-datafile, but always including English, is fetched and stored. Mostly this will be the grabber language and the channel language.  
+
+**theTVdb.com lookup (database or internet) is only attempted for programmes with a genre marked as being a series genre.** Also there must be an episode title. Some channel-groups (with radio or local stations) are excluded.  
+
+It can happen that a wrong ttvdbID is associated with a title. Whenever an already existing title is added to theTVdb.com, that title is appended with the premiere year. So 'Castle' being an old British series about old Castles, the series most of us know as 'Castle' is stored as 'Castle (2009)'. To fix this we have added a ttvdb_alias table to the database we already for you have filled with 'Castle (2009)', 'Father Brown (2013)' and 'The Player (2015)', but others might occure or you get an airing of the original series.  
+You can manage this table with the `[[--add-ttvdb-title|configuration#add-ttvdb-title]] <progamme name> [<two letter language code>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different lange then the interface language set with the [[--language|configuration#language]] option. 
+Running `tv_grab_nl3.py --add-ttvdb-title castle` returns:
+```
+The series "castle" is not jet known!
+
+theTVDB Search Results:
+  1 ->     82607: (en) Castle
+  2 ->     83462: (nl) Castle (2009)
+  3 ->    261384: (en) An Englishman's Castle
+  4 ->    251457: (en) The Hero Yoshihiko and the Devil King's Castle
+  5 ->     83462: (en) Castle (2009)
+  6 ->    266240: (en) Dani's Castle
+  7 ->    277084: (en) Mysteries at the Castle
+  8 ->     74533: (en) Queenie's Castle
+  9 ->     78403: (en) Eureeka's Castle
+ 10 ->    184991: (en) Noah's Castle
+ 11 ->    247852: (en) The Queen's Castle
+ 12 ->     74787: (en) Takeshi's Castle
+ 13 ->    251944: (en) The Castle of Sand (2011)
+ 14 ->    251872: (en) The Castle of Sand (2004)
+Enter choice (first number, q to abort):
+```
+But you could for instance retrieve the French data using the Dutch interface:
+```
+tv_grab_nl3.py --add-ttvdb-title castle fr --language nl
+```
+So here you select the ttvdb_alias and ttvdbID that should be used. After selecting a value the alias is stored and all episode data for that series is retrieved and stored. Selecting 2 will return (after 1 or 2 seconds):
+```
+Removing old instance
+Adding "Castle (2009)" under alias "castle" as ttvdbID: 83462 to the database for lookups!
+```
+If already data is found on querying the database you for instance will see in stead of `The series "castle" is not jet known!`:
+```
+The series "castle" is already saved under ttvdbID: 83462 -> Castle (2009)
+    for the languages: (fr, en, nl, de)
+```
+Followed by the list to select from. If you are satisfied with this press `q` to leave the database as is.  
+
+Known languages on theTVdb.com are: ("cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hr", "hu", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sl", "sv", "tr", "zh"). However not all will be available for all series. They then will be substituted by the English version.
+
+###Detail Pages
 
 
 
