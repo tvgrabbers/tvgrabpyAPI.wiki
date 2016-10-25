@@ -65,7 +65,7 @@ So above example has channelids for source 1, 3, 4, 5, 6, 7, 8 and 9
 Use the [[--show-logo-sources|configuration#show-logo-sources]] and [[--show-sources|configuration#show-sources]] to get a list of available sources for either.  
 Use [[group_active_channels|configuration#group_active_channels]] either on the commandline together with [[--configure|configuration#configure]] or in your configuration to group all active channels as the first group independent of their actual channel-group.
 
-#### The [Channel <chanid>] sections
+#### The [Channel `<chanid>`] sections
 
 After these two sections additional sections for any of the channels can be added to specify channel specific options like `[Channel <chanid>]` or:
 ```

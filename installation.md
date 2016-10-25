@@ -63,14 +63,14 @@ You can clear this data with the[[clear_cache|configuration#clear_cache]] option
 
 * sourceid: the ID for a source you can find by running [[--show-sources|configuration#show-sources]]
 * chanid: the unique source independent ID for a channel. By default also the xmltvID. This is item 3 in a [[channel-configuration-line|configuration#the-channels-section]]
-* channelid: the for a source unique ID for a channel. Often the ID used by that source, but sometimes constructed from the channelname. Together with the sourceid it gives a default chanid. This is item <sourceid> + 4 in a [[channel-configuration-line|configuration#the-channels-section]].
+* channelid: the for a source unique ID for a channel. Often the ID used by that source, but sometimes constructed from the channelname. Together with the sourceid it gives a default chanid. This is item `<sourceid> + 4` in a [[channel-configuration-line|configuration#the-channels-section]].
 * logo-sourceid: This is the second item from the end in a [[channel-configuration-line|configuration#the-channels-section]]. Check [[--show-logo-sources|configuration#show-logo-sources]] for a list.
 
 A grabber frontend extracts data from several sources, the Dutch/Flemish grabber uses eleven and a twelfth to combine listings for time-share channels. They can range from cable and broadcasting company-sites to newssites and public JSON services. Every source suplies listings for a number of channels (less then ten to over a hundred), for a number of days (4 to more then 14, actually one has data for months in the future), with a varying degree of detail, completness and accuracy. All this data overlaps to some degree and this API combines this data in one single as accurate and as complete as possible set of listings. Most of this process is managed by settings in the JSON data-files, but as user there also are many settings you can adjust to your own preferences. Use [[--show-sources|configuration#show-sources]] and [[--show-detail-sources|configuration#show-detail-sources]] to get a list of available sources. Check for individual channels the available [[channelids|configuration#the-channels-section]] in the configuration-line.
 * Most important is the [[prime_source|configuration#prime_source]], this is the source that for that channel delivers the best start- (and stop-) times. First all sources are ordered in decreasing dependability and for some channel-groups a specific [[prime_source|configuration#prime_source]] is set as default. Sometimes, as you yourself also can do, a [[prime_source|configuration#prime_source]] is set for a single channel.
 * Next you can set a [[prefered_description|configuration#prefered_description]]. By default the longest description available from any of the sources is used, but that does not need to be the best. I for instance prefer the descriptions from the Dutch vpro.nl (7) source.
 
-<under construction>
+`<under construction>`
 
 ###TheTVdb.com
 
