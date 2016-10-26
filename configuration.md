@@ -537,18 +537,18 @@ navy ncis = NCIS
 ###genres to get detail pages for
 
 In this list you give the Genres for which you want to fetch Detail-pages. Next to the case-insensitive genre names there are two special keywords:
-* all: If you add this keyword every possible detail-page is fetched. Any other value becomes irrelevant.
 * none: If you include this keyword detail-pages for programmes without any genre are retrieved. This can be relevant if all or most genres are only supplied through the detail-pages.
+* all: If you add this keyword every possible detail-page is fetched. Any other value now mean the opposite, for those genres NO details will be fetched! (this last is not implemented jet in 1.0.4 beta, but will be in the following stable release).
 
 ###Genre/subgenre translation tables for `"cattrans type":1` sources
 
-These sources supply a limitted set of genres and may or may not also supply a more detailed subgenre. These tables consist of a collon separated genre/subgenre set, an equal sign and again a genre/subgenre to translate to. A missing subgenre in the first set means any subgenre will do, unless it is specified else in the list. A missing subgenre in the second set means use the original subgenre.
+These sources supply a limitted set of genres and may or may not also supply a more detailed subgenre. These tables consist of a collon separated genre/subgenre set, an equal sign and again a genre/subgenre to translate to. A missing subgenre in the first set means any subgenre will do, unless it is specified else in the list. A missing subgenre in the second set means use the original subgenre. After encountering an unknown genre or subgenre they are added to the list, enabling you to change a translation.
 
 ###Tables for adding genres to the single subgenres from `"cattrans type": 2` sources
 
 These sources supply a chaotic list of genres we will try to match to a genre through matching rules set in the JSON data-file using the original genre as subgenre.  
-This table is a list of genres with after the equal sign a subgenre to match to this genre.
+This table is a list of genres with after the equal sign a subgenre to match to this genre. After encountering an unknown subgenre they are added to the list, enabling you to change a translation.
 
 ###The final [[cattrans|configuration#cattrans]] or genre conversion table
 
-This is a list of collon separated genre/subgenre sets with after the equal sign the final genre to use in your xmltv output. At the top you will fist find all genres without a subgenre after the collon with the genre to use if an unknown subgere is encountered.
+This is a list of collon separated genre/subgenre sets with after the equal sign the final genre to use in your xmltv output. At the top you will fist find all genres without a subgenre after the collon with the genre to use if an unknown subgere is encountered. After encountering an unknown genre or subgenre they are added to the list, enabling you to change the translation on future encounters.
