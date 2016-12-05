@@ -12,3 +12,13 @@ First from running the old tv_grab_nl.py version 2.2.20:
 
 ![](https://github.com/tvgrabbers/tvgrabpyAPI/wiki/graphs/processesold.png)
 
+And With the new tv_grab_py_API version 1.0.5
+
+![](https://github.com/tvgrabbers/tvgrabpyAPI/wiki/graphs/cpu.png)
+
+![](https://github.com/tvgrabbers/tvgrabpyAPI/wiki/graphs/load.png)
+
+![](https://github.com/tvgrabbers/tvgrabpyAPI/wiki/graphs/memory.png)
+
+![](https://github.com/tvgrabbers/tvgrabpyAPI/wiki/graphs/processes.png)
+

@@ -8,6 +8,7 @@
 * About the [[Configuration|configuration]]
 * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
 * Get the [Latest stable release](https://github.com/tvgrabbers/tvgrabpyAPI/releases/latest)  
+* [[Resource Usage|resources]]
 
 ### The developer pages
 * Goto the English [Developer Google mailing List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer). If you're interested in creating and maintaining a grabber or sourcefile, apply there for membership.
