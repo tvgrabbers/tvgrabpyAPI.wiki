@@ -43,7 +43,7 @@ By default all configuration files, the database and the logfiles are placed in 
 
 If you want to create and or access a configuration in a different location and/or with a different name, you use the [[--config_file|configuration#config_file]] <filename and path> option. You can use a relative path to your current  location. Be sure you have sufficient rights or a fatal error will follow. The log-file will always be placed in the same location and with the same name, but with a `.log` extension. MythTV uses this option to place the configuration in the `~/.mythtv` directory naming it after the coresponding videosource with an `.xmltv` extension.
 
-For the sqlite database there is a similar option [[--cache|configuration#cache]] <filename and path> option. After the given name a `.db` extension will be added. Be carefull if you want to share this database between multiple users. If for whatever reason the datbase can not be accessed an error is given and the run is continued without cache functionality. You can force this (without an error) by giving `None` as the database name.
+For the sqlite database there is a similar [[--cache|configuration#cache]] <filename and path> option. After the given name a `.db` extension will be added. Be carefull if you want to share this database between multiple users. If for whatever reason the datbase can not be accessed an error is given and the run is continued without cache functionality. You can force this (without an error) by giving `None` as the database name.
 
 ###The logfile
 For every time you run the script a logfile in the same place and with the same name as the configuration file, but with a `.log` extension is created. If that logfile already exists. it is renamed to `.old` and a new file is opened. You should regularily at least check the top of the logfile as any messages on lineup changes or program updates will be placed there.  
@@ -57,16 +57,16 @@ mail_log_address = postmaster
 mailserver = localhost
 mailport = 25
 ```
-Set `mail_log` to True to activate the mailing. If you have a default Linux mailserver running on your machine as many Linux distributions do, the above settings should work as postmaster is a mandatory address. However you can use any mailserver that does not need SSL/startTLS or authentication to send a mail. Many provider mailservers qualify as they restrict uncontrolled access by only allowing clients from within there own sub-net on internet. Gmail, Hotmail etc. won't work.  
+Set `mail_log` to True to activate the mailing. If you have a default Linux mailserver running on your machine as many Linux distributions do, the above settings should work as postmaster is a mandatory address. However you can use any mailserver that does not need SSL/startTLS or authentication to send a mail. Many provider mailservers qualify as they restrict uncontrolled access by only allowing clients from within their own sub-net on internet. Gmail, Hotmail etc. won't work.  
 You are advised to try the first time running from a console as any errors on sending the mail won't make it to the log as it then already is closed for sending!  
 
 Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase. **If you use the [[quiet|configuration#quiet]] option this will not show much as all cron can do is sent the screen output!**
 
 ###The Database
 
-The default name and location for the database is `~/.mythtv/program_cache3.db`. It is used to store three groups of data:
+The default name and location for the database is `~/.xmltv/program_cache3.db`. It is used to store three groups of data:
 * All lineup data retrieved on running [[--configure|configuration#configure]] and used to create and update the configuration file. Not all this data is also stored in the configuration file. Especially for sites like humo.be that group channels together on their own pages, this grouping information is retrieved from the database. So if for whatever reason you delete the database-file, first run [[--configure|configuration#configure]] to recreate the database and fill it with the lineup data.
-* All previously fetched programme listings not older then 1 day. On running, all programme listings for before midnight the previous day is cleared from the database. All programme data is stored as it was retrieved, before integrating the data from the respective sources, but after applying some name and genre translations to unify the data from the respective sources.  
+* All previously fetched programme listings not dating further back then 1 day. On running, all programme listings for before midnight the previous day is cleared from the database. All programme data is stored as it was retrieved, before integrating the data from the respective sources, but after applying some name and genre translations to unify the data from the respective sources.  
 You can clear this data with the [[--clear_cache|configuration#clear_cache]] option
 * [[theTVDB.com|installation#thetvdbcom]] lookup results.  
 You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
@@ -158,6 +158,8 @@ You can clear all theTVDB.com data with the [[--clear_ttvdb|configuration#clear_
 You can disable ttvdb-lookup either globally or for single channels using the [[disable_ttvdb|configuration#disable_ttvdb]] option. Once you disable it globally you can not enable it for a single channel. If the cache function is disabled, ttvdb-lookup is disabled automatically too!
 
 At all times you can check on what ttvdb matches were made in `~/.xmltv/ttvdb.log`. Here all matches and failures from the last run are logged in detail. The previous log is stored as `~/.xmltv/ttvdb.log.old`.
+
+Both the ttvdb seriesid and the ttvdb episodeid are stored in the xmltv output, to be used by the application you use the data with.
 
 ###Detail Pages
 
