@@ -53,6 +53,7 @@
 [[show-sources|configuration#show-sources]]   
 [[slow|configuration#fast]]  
 [[slowdays|configuration#slowdays]]  
+[[ttvdb_lookup_level|configuration#ttvdb_lookup_level]] as of 1.0.5  
 [[use-only-cache|configuration#use-only-cache]]  
 [[utc|configuration#utc]]  
 [[use_split_episodes|configuration#use_split_episodes]]  

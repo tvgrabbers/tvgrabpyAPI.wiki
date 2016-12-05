@@ -2,10 +2,12 @@
 
 ### The User pages
 * Goto the English [Google Forum](https://groups.google.com/forum/#!forum/tvgrabpyapi)
+* Goto the old Dutch [tvgrabnlpy Google Forum](https://groups.google.com/forum/#!forum/tvgrabnlpy)
 * [[New|New]] compared to tv_grab_nl_py 2.2.x
 * [[Installling|installation]] the API and tuning your installation
 * About the [[Configuration|configuration]]
 * Goto the [Dutch tv_grab_nl_py pages](https://github.com/tvgrabbers/tvgrabnlpy/wiki)
+* Get the [Latest stable release](https://github.com/tvgrabbers/tvgrabpyAPI/releases/latest)  
 
 ### The developer pages
 * Goto the English [Developer Google mailing List](https://groups.google.com/forum/#!forum/tvgrabpyapi-developer). If you're interested in creating and maintaining a grabber or sourcefile, apply there for membership.

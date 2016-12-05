@@ -311,6 +311,18 @@ Before possible retrieving data from theTVdb.com first the database is checked. 
 
 It is possible that a series present on theTVdb.com is not found. For instance the series 'Castle' is stored as 'Castle (2009)` as already an earlier series by the name 'Castle' exists. Through this option you can tell the API to look for 'Castle (2009)'. When you call this option a list of possible matching series is shown, giving you the oportunity to select the right one. At the same time then the data for this series is stored into the database. By default data for English and the for your frontend defined languages is retrieved. You can add optionally an extra two letter language code after the series title. If spaces are precent in the title you need to enclose it with quotes.
 
+####ttvdb_lookup_level
+* Location: Global, Channel  
+* Values: integer [0 - 3]
+* Default: 1
+* As of version 1.0.5
+
+Through this parameter you can select when to do a ttvdb lookup. In all cases a programme must be a series to qualify. Also if ttvdb is disabled either global or for the channel this value is ignored. To reduce fetch time set it to 0 on all channels that are not that interesting in this respect. By default lookup is always disabled for for instance radio channels.
+* 0: This is effectively the same as setting [[disable_ttvdb|configuration#disable_ttvdb]] to True, but with one difference. Once you disable ttvdb global you can not enable it for an individual channel. Setting ttvdb_lookup_level globally to 0 leaves room to set a different level for individual channels.
+* 1: Only do a lookup if an episode title and an empty season number are found. This is what was used in tv_grab_nl.py version 2 and is intended to find a missing season/episode numbering or to convert an absolute episode number to a season/episode number
+* 2: Do a lookup for all series that already have an episode title.
+* 3: Do a lookup on all series. This setting potentially will give a lot of failures.
+
 ####xmltvid_alias
 * Location: Channel  
 * Values: string
