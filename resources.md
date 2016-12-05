@@ -4,11 +4,11 @@ To give an idea here some 24 hour graphs from my Mythtv backend. Next to Mythtv 
 
 First from running the old tv_grab_nl.py version 2.2.20:  
 
-![CPU usage](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-cpu-old.png)
+![](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-cpu-old.png)
 
-![Average load](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-load-old.png)
+![](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-load-old.png)
 
-![Memory usage](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-memory-old.png)
+![](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-memory-old.png)
 
-![Processes](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-processes-old.png)
+![](https://github.com/tvgrabbers/tvgrabnlpy/wiki/sys-processes-old.png)
 
