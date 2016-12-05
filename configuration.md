@@ -549,9 +549,12 @@ navy ncis = NCIS
 
 ###genres to get detail pages for
 
-In this list you give the Genres for which you want to fetch Detail-pages. Next to the case-insensitive genre names there are two special keywords:
+In this list you give the Genres for which you want to fetch Detail-pages. These are the genres resulting from the first translation from source specific to generic. Next to the case-insensitive genre names there are two special keywords:
 * none: If you include this keyword detail-pages for programmes without any genre are retrieved. This can be relevant if all or most genres are only supplied through the detail-pages.
 * all: If you add this keyword every possible detail-page is fetched. Any other value now mean the opposite, for those genres NO details will be fetched! (this last is not implemented jet in 1.0.4 beta, but will be in the following stable release).
+
+###Genres to treat as Series/Movies/Sports
+These are lists of the genres to treat as respectively a Series, a Movie or a Sports event. They are the genres resulting from the first translation from source specific to generic. Series genres are for instance used to decide on ttvdb lookup, while to prevent MythTV from recognizing them as a Series, for Movies and Sports any season/episode information from the sources is ignored and removed. You can add extras to the default, but you can not remove any of the default genres.
 
 ###Genre/subgenre translation tables for `"cattrans type":1` sources
 
@@ -564,4 +567,4 @@ This table is a list of genres with after the equal sign a subgenre to match to 
 
 ###The final [[cattrans|configuration#cattrans]] or genre conversion table
 
-This is a list of collon separated genre/subgenre sets with after the equal sign the final genre to use in your xmltv output. At the top you will fist find all genres without a subgenre after the collon with the genre to use if an unknown subgere is encountered. After encountering an unknown genre or subgenre they are added to the list, enabling you to change the translation on future encounters.
+This is a list of collon separated genre/subgenre sets with after the equal sign the final genre to use in your xmltv output. At the top you will first find all genres without a subgenre after the collon with the genre to use if an unknown subgere is encountered. After encountering an unknown genre or subgenre they are added to the list, enabling you to change the translation on future encounters.
