@@ -100,7 +100,7 @@ The API can do a lookup for programmes on theTVDB.com. Whenever a lookup is succ
 Some channel-groups (with radio or local stations) are always excluded.  
 
 It can happen that a wrong ttvdbID is associated with a title. Whenever an already existing title is added to theTVDB.com, that title is appended with the premiere year. So 'Castle' being an old British series about old Castles, the series most of us know as 'Castle' is stored as 'Castle (2009)'. To fix this we have added a ttvdb_alias table to the database we already for you have filled with 'Castle (2009)', 'Father Brown (2013)' and 'The Player (2015)', but others might occure or you get an airing of the original series.  
-You can manage this table with the [[--add-ttvdb-title|configuration#add-ttvdb-title]] `<progamme name> [<two letter language code>] [<ttvdbid>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different language then the interface language set with the [[--language|configuration#language]] option. 
+You can manage this table with the [[--add-ttvdb-title|configuration#add-ttvdb-title]] `<progamme name> [<two letter language code>] [<ttvdbid>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language and ttvdbid are optional. This can be a different language then the interface language set with the [[--language|configuration#language]] option. 
 Running `tv_grab_nl3.py --add-ttvdb-title castle` returns:
 ```
 The series "castle" is not jet known!
@@ -156,6 +156,8 @@ Please press y or n.
 
 You can clear all theTVDB.com data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.  
 You can disable ttvdb-lookup either globally or for single channels using the [[disable_ttvdb|configuration#disable_ttvdb]] option. Once you disable it globally you can not enable it for a single channel. If the cache function is disabled, ttvdb-lookup is disabled automatically too!
+
+At all times you can check on what ttvdb matches were made in `~/.xmltv/ttvdb.log`. Here all matches and failures from the last run are logged in detail. The previous log is stored as `~/.xmltv/ttvdb.log.old`.
 
 ###Detail Pages
 
