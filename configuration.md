@@ -302,14 +302,14 @@ This has preference over removing the database file as also configuration and tt
 * Commandline: `--clear_ttvdb`  
 
 Clear all ttvdb data from the database.  
-Before possible retrieving data from theTVdb.com first the database is checked. Only if a series is not found there or the last check on theTVdb.com is more then a month old the theTVdb.com is queried. If a series is not found there an empty record is inserted into the database to prevent repeatedly fruitless queries for the next month.
+Before possible retrieving data from theTVDB.com first the database is checked. Only if a series is not found there or the last check on theTVDB.com is more then a month old the theTVDB.com is queried. If a series is not found there an empty record is inserted into the database to prevent repeatedly fruitless queries for the next month.
 
 ####add-ttvdb-title
 * Location: Commandline  
-* Commandline: `--add-ttvdb-title <series title> [<languagecode>]`  
+* Commandline: `--add-ttvdb-title <series title> [<languagecode>] [<ttvdbid>]`  
 * Values: string optionally followed by a language code
 
-It is possible that a series present on theTVdb.com is not found. For instance the series 'Castle' is stored as 'Castle (2009)` as already an earlier series by the name 'Castle' exists. Through this option you can tell the API to look for 'Castle (2009)'. When you call this option a list of possible matching series is shown, giving you the oportunity to select the right one. At the same time then the data for this series is stored into the database. By default data for English and the for your frontend defined languages is retrieved. You can add optionally an extra two letter language code after the series title. If spaces are precent in the title you need to enclose it with quotes.
+It is possible that a series present on theTVDB.com is not found. For instance the series 'Castle' is stored as 'Castle (2009)` as already an earlier series by the name 'Castle' exists. Through this option you can tell the API to look for 'Castle (2009)'. When you call this option a list of possible matching series is shown, giving you the oportunity to select the right one. At the same time then the data for this series is stored into the database. By default data for English and the for your frontend defined languages is retrieved. You can add optionally an extra two letter language code after the series title. If spaces are precent in the title you need to enclose it with quotes. If after the title an integer value is given it is assumed to be the ttvdbid you want to store the alias for. See also [[theTVDB.com|installation#thetvdbcom]] on the [[Installling|installation]] the API and tuning your installation page
 
 ####ttvdb_lookup_level
 * Location: Global, Channel  

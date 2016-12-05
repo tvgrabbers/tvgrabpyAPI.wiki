@@ -6,7 +6,7 @@
 * [[The logfile|installation#the-logfile]]
 * [[The Database|installation#the-database]]
 * [[About channels and sources|installation#about-channels-and-sources]]
-* [[TheTVdb.com|installation#thetvdbcom]]
+* [[theTVDB.com|installation#thetvdbcom]]
 * [[Detail Pages|installation#detail-pages]]
 * [[Further Tuning|installation#further-tuning]]
 * [[Retrieving your data|installation#retrieving-your-data]]
@@ -68,7 +68,7 @@ The default name and location for the database is `~/.mythtv/program_cache3.db`.
 * All lineup data retrieved on running [[--configure|configuration#configure]] and used to create and update the configuration file. Not all this data is also stored in the configuration file. Especially for sites like humo.be that group channels together on their own pages, this grouping information is retrieved from the database. So if for whatever reason you delete the database-file, first run [[--configure|configuration#configure]] to recreate the database and fill it with the lineup data.
 * All previously fetched programme listings not older then 1 day. On running, all programme listings for before midnight the previous day is cleared from the database. All programme data is stored as it was retrieved, before integrating the data from the respective sources, but after applying some name and genre translations to unify the data from the respective sources.  
 You can clear this data with the [[--clear_cache|configuration#clear_cache]] option
-* [[theTVdb.com|installation#thetvdbcom]] lookup results.  
+* [[theTVDB.com|installation#thetvdbcom]] lookup results.  
 You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.
 
 On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check a previous backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. So at most the results of a run in progress can get lost. In over a year I have not had need to fall back to this backup. The size of the databasefile can grow to over a Gigabyte! When only containing lineup data it will be several Megabytes depending on the amount of sources and channels covered by your frontend.
@@ -87,14 +87,14 @@ A grabber frontend extracts data from several sources, the Dutch/Flemish grabber
 
 `<under construction>`
 
-###TheTVdb.com
+###theTVDB.com
 
-The API can do a lookup for programmes on theTVdb.com. Whenever a lookup is succesfull and a ttvdbID is retrieved, data for all known episodes on theTVdb.com is fetched and stored into the database. If no ttvdbID could be found the failure also is stored. Whenever a programme is found in the database (either with data or as a failure) and that data is not older then 30 days, no request to theTVdb.com is done and only available data is used. Once the data gets older then 30 days, a check on updates is done on the theTVdb.com and the 'last_request_date' is updated. By default data for several languages as set in the grabber-datafile, but always including English, is fetched and stored. Mostly this will be the grabber language and the channel language.  
+The API can do a lookup for programmes on theTVDB.com. Whenever a lookup is succesfull and a ttvdbID is retrieved, data for all known episodes on theTVDB.com is fetched and stored into the database. If no ttvdbID could be found the failure also is stored. Whenever a programme is found in the database (either with data or as a failure) and that data is not older then 30 days, no request to theTVDB.com is done and only available data is used. Once the data gets older then 30 days, a check on updates is done on the theTVDB.com and the 'last_request_date' is updated. By default data for several languages as set in the grabber-datafile, but always including English, is fetched and stored. Mostly this will be the grabber language and the channel language.  
 
-**theTVdb.com lookup (database or internet) is only attempted for programmes with a genre marked as being a series genre.** Also there must be an episode title. Some channel-groups (with radio or local stations) are excluded.  
+**theTVDB.com lookup (database or internet) is only attempted for programmes with a genre marked as being a series genre.** Also there must be an episode title. Some channel-groups (with radio or local stations) are excluded.  
 
-It can happen that a wrong ttvdbID is associated with a title. Whenever an already existing title is added to theTVdb.com, that title is appended with the premiere year. So 'Castle' being an old British series about old Castles, the series most of us know as 'Castle' is stored as 'Castle (2009)'. To fix this we have added a ttvdb_alias table to the database we already for you have filled with 'Castle (2009)', 'Father Brown (2013)' and 'The Player (2015)', but others might occure or you get an airing of the original series.  
-You can manage this table with the [[--add-ttvdb-title|configuration#add-ttvdb-title]] `<progamme name> [<two letter language code>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different language then the interface language set with the [[--language|configuration#language]] option. 
+It can happen that a wrong ttvdbID is associated with a title. Whenever an already existing title is added to theTVDB.com, that title is appended with the premiere year. So 'Castle' being an old British series about old Castles, the series most of us know as 'Castle' is stored as 'Castle (2009)'. To fix this we have added a ttvdb_alias table to the database we already for you have filled with 'Castle (2009)', 'Father Brown (2013)' and 'The Player (2015)', but others might occure or you get an airing of the original series.  
+You can manage this table with the [[--add-ttvdb-title|configuration#add-ttvdb-title]] `<progamme name> [<two letter language code>] [<ttvdbid>]` commandline interface. If the name contains spaces you must enclose it in quotes and the language is optional. This can be a different language then the interface language set with the [[--language|configuration#language]] option. 
 Running `tv_grab_nl3.py --add-ttvdb-title castle` returns:
 ```
 The series "castle" is not jet known!
@@ -132,9 +132,23 @@ The series "castle" is already saved under ttvdbID: 83462 -> Castle (2009)
 ```
 Followed by the list to select from. If you are satisfied with this press `q` to leave the database as is.  
 
-Known languages on theTVdb.com are: ("cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hr", "hu", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sl", "sv", "tr", "zh"). However not all will be available for all series. They then will be substituted by the English version.  
+Known languages on theTVDB.com are: ("cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hr", "hu", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sl", "sv", "tr", "zh"). However not all will be available for all series. They then will be substituted by the English version.  
 
-You can clear all theTVdb.com data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.  
+Sometimes the right series is not shown. In that case you can suply the right ttvdbid after the series title. For instance for "Secrets and Lies" there are two versions:
+* 277531 "Secrets & Lies" from Network Ten in 2014
+* 279214 "Secrets and Lies (2015)" from ABC in 2015
+
+If you query "Secrets and Lies" only the first one is shown, if you query "Secrets & Lies" both are listed. So to attach the alias "Secrets and Lies" to 279214 "Secrets and Lies (2015)" you use `--add-ttvdb-title "Secrets and Lies" 279214 and it will show for instance:
+```
+The series "secrets and lies" is already saved under ttvdbID: 277531 -> Secrets & Lies
+    for the languages: (fr, en, nl, de)
+	
+	Do you want to replace it with 279214 ("Secrets and Lies (2015)")? <y/n>
+	
+Please press y or n.
+```
+
+You can clear all theTVDB.com data with the [[--clear_ttvdb|configuration#clear_ttvdb]] option.  
 You can disable ttvdb-lookup either globally or for single channels using the [[disable_ttvdb|configuration#disable_ttvdb]] option. Once you disable it globally you can not enable it for a single channel. If the cache function is disabled, ttvdb-lookup is disabled automatically too!
 
 ###Detail Pages
@@ -149,7 +163,7 @@ There are several option that regulate whether detail-pages are fetched:
 * You can disable detail fetching from any of the sources by adding [[disable_detail_source|configuration#disable_detail_source]] = `<sourceid>` global or for selected channels. With the [[--show-detail-sources|configuration#show-detail-sources]] option you can get a list of available detail-sources.
 * Another option is to select for wat genres to fetch details. You can in [[tv_grab_xx_py.set|configuration#genres-to-get-detail-pages-for]] either list the genres you DO want to fetch details for or add "all" and list genres to NOT fetch genres for. If you see a lot of programmes without a genre, either add "none" to the list to include those without genre or use "all" and exclude all genres you are not interested in. The genres you should add here are the ones from before [[cattrans|configuration#cattrans]]. You can find those also in [[tv_grab_xx_py.set|configuration#the-final-cattrans-or-genre-conversion-table]].  
 
-Any previously fetched detail-page stored in the database is always used and merged. On any fetch maximal one detail-page for every programme is fetched. Any other detail-pages from another source will be fetched on a next run.
+Any previously fetched detail-page stored in the database is always used and merged. On any fetch a maximum of one detail-page for every programme is fetched. Any other detail-pages from another source will be fetched on a next run.
 
 ###Further Tuning
 
