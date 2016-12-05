@@ -162,9 +162,10 @@ This is the sum of one or more of the following values:
 * 8 include detail fetches and ttvdb lookups to the screen
 * 16 include detail fetches and ttvdb lookups to the log
 * 32 include matchlogging (see [[match_log_level|configuration#match_log_level]])
-* 64 Title renames and other title manipulations according to the tables in tv_grab_xx_py.set
+* 64 Title renames and other title manipulations according to the tables in tv_grab_xx_py.set, including overlap correction
 * 128 ttvdb failures
 * 256 DataTreeGrab warnings
+* 512 Print Queue Status every 5 min to the screen
 
 ####match_log_level
 * Location: Global  
