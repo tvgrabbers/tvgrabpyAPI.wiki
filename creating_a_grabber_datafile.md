@@ -1,4 +1,4 @@
-#Creating the Grabber datafile
+# Creating the Grabber datafile
 * [[Some names|creating_a_grabber_datafile#some-namess]]
 * [[The basics|creating_a_grabber_datafile#the-basics]]
   * [[Testing the Grabber datafile|creating_a_grabber_datafile#testing]]
@@ -12,23 +12,23 @@
 * [[Other Settings|creating_a_grabber_datafile#other-settings]]
 
 
-##Some names
+## Some names
 #####sourceid
 A unique integer identifying the sources. They are defined under the [["sources"|grabber_datafile#-sources]] keyword.
-#####channelid
+##### channelid
 A for the source unique string identifying a channel on that source. Normally they are extracted from the source.
-#####chanid
+##### chanid
 A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid
-#####groupid
+##### groupid
 In the configuration file channels can be grouped. This can be whatever you want like national/regional/ foreign, tv/radio, news/sports/movie, etc. The groups are defined under the [["channel_groups"|grabber_datafile#-channel_groups]] keyword. Often a source groups its channels and that can be the basis. On the basis of a group you can:
 * assign a [[prime source|grabber_datafile#-prime_source_groups]]
 * assign a [[language|grabber_datafile#-group-language]] used for ttvdb searches
 * disable [[ttvdb lookup|grabber_datafile#-ttvdb-disable-groups]]  
 
-#####logoid
+##### logoid
 The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
-##The basics
+## The basics
 Before you go on to [[create a sourcefile|creating_a_sourcefile]] you need a basic grabber_datafile. Containing the keywords under [[Required|grabber_datafile#--required--]]. Part of them ([["sources"|grabber_datafile#-sources]], [["source_channels"|grabber_datafile#-source_channels]], [["active_sources"|grabber_datafile#-active_sources]]) you for now fill with an empty list or dict. They get filled after creating the first source. Some are simple, here you see them with the Dutch version:
 ```
 	"data_version":0,
@@ -55,7 +55,7 @@ You save the file as `tv_grab_xx.json`, where `xx` should be replaced by your co
 ### Testing
 You can use [[tv_grab_test_json.py tv_grab_xx.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. It also will check for instance if a used sourceid is defined under the `sources`keyword. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `tv_grab_test_json.py tv_grab_xx.com.json -1 > testreport.txt`.
 
-###roletrans
+### roletrans
 [["roletrans"|grabber_datafile#-roletrans]] you can leave basic to start with, adding values when you encounter them or you can already add some common translations in your language to the lists:
 ```
 	"roletrans":{
@@ -71,7 +71,7 @@ You can use [[tv_grab_test_json.py tv_grab_xx.json|debugging#testing-the-datafil
 		"producer": ["producer"],
 		"editor": ["editor"]},
 ```
-###cattrans
+### cattrans
 For [["cattrans"|grabber_datafile#-cattrans]] you have to do some thinking. The process uses a two step translation with the second step being optional to the user. Both this table for the second step and the per source table in every [[sourcefile|sourcefile#-cattrans]] for the first step deliver defaults for setting up the user editable tables in tv_grab_xx_py.set. So they do not need to be complete. The tables in tv_grab_xx_py.set get updated on encountering new genre/subgenre sets, using [["cattrans_unknown"|grabber_datafile#-cattrans_unknown]] for new, unknown genres found in the first step.  
 In general the cattrans tables in the source should translate source specific genre/subgenre sets to a common set of genres with either taking the subgenre from the source or also translating to common subgenres. The second step is next meant to translate to single genres that will be understood by the program used by the user. My set translates to English genres understood by MythTV. The lists contain sets of genre/subgenre or single genres to translate to the keywords. An empty subgenre means any subgenre will do. The last list `["", ""]`under "Unknown" ensures that any undefined value gets translated to "Unknown".
 ```
@@ -183,7 +183,7 @@ In general the cattrans tables in the source should translate source specific ge
 ```
 With the basic settings in place you can continue with creating your first [[sourcefile|creating_a_sourcefile]]. 
 
-##Integrating a source into the [[graber datafile|grabber_datafile]]
+## Integrating a source into the [[graber datafile|grabber_datafile]]
 You start by adding a record to the [["sources"|grabber_datafile#-sources]] dict in the [[grabber_datafile|grabber_datafile]] giving the source a sourceid. The sourceid must be an unique integer larger then `0` If you are not adding to an existing grabber or you have not jet created a [[grabber_datafile|creating_a_grabber_datafile]] you should do now:
 ```
 	"sources":{
@@ -213,7 +213,7 @@ If your source is a detail source, you'll have to add it to the [["detail_source
 	"prime_source_order":[2,4,10,12,7,3,5,1,9,6,8,11],
 ```
 
-###Channel Names
+### Channel Names
 The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_order]] that has data about a channel is used for the name. Sometimes, for whatever reason, it gives an incorrect name. By adding a record in the [["channel_rename"|grabber_datafile#-channel_rename]] dict with the chanid as key, you can change this name. `tv_grab_test_json.py` will detect any undefined chanids.
 ```
 	"channel_rename":{
@@ -223,7 +223,7 @@ The name of first source in the [["sourceid_order"|grabber_datafile#-sourceid_or
 		...
 ```
 
-###Prime Source
+### Prime Source
 Every channel has a prime source. This is the source from which the data is first proccessed and that determines the start and stop times. There are four ways to define a prime source:
 * [["prime_source_order"|grabber_datafile#-prime_source_order]]  
 This is a list of all the sources with the most dependable at the start. If no prime source is defined for the group or the chanid itself, the first source in this list containing data for this channel will be the prime source.
@@ -235,7 +235,7 @@ Similar to the previous but here you use a chanid as key
 
 `tv_grab_test_json.py` will detect any undefined sourceids, groupids or chanids.
 
-###Channel Grouping
+### Channel Grouping
 If a groupid can not be extracted from one of its sources, you can add a chanid to a group under the [["channel_grouping"|grabber_datafile#-channel_groups]] keyword by adding it to the list contain under the groupid keyword. Any chanid without a groupid will be added to groupid `99`.
 ```
 "channel_grouping":{
@@ -246,7 +246,7 @@ If a groupid can not be extracted from one of its sources, you can add a chanid 
 	...
 ```
 
-###Channel Logos
+### Channel Logos
 
 If a logo can not be extracted form any of the sources or you have a better logo source you can define it under the [["logo_names"|grabber_datafile#-logo_names]] keyword. Add the chanid as key with a two part list containing the logoid and the logo name as value:
 ```
@@ -260,6 +260,6 @@ If a logo can not be extracted form any of the sources or you have a better logo
 ```
 Return to [[Testing and integrating the Sourcefile|creating_a_sourcefile#testing-and-integrating-the-sourcefile]] to test the new "channels" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) and continue with adding a "base" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 
-##Other Settings
+## Other Settings
 
 `<under construction>`

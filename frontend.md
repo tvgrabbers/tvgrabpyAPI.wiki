@@ -1,4 +1,4 @@
-##Creating a Frontend
+## Creating a Frontend
 Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] and you can almost completely copy that. You only have to adapt a few things:
  * At line 25/26 you have to adapt for the backend version you are writing the frontend for.
  * Al line 30 and further in the Configure class you adapt the values to match your frontend. Most is self explaining.
@@ -11,7 +11,7 @@ Below you see the [[Dutch/Flemish frontend|frontend#the-dutchflemish-frontend]] 
   
 Next you continue to create a [[grabber_datafile|creating_a_grabber_datafile]].
 
-###The Dutch/Flemish frontend
+### The Dutch/Flemish frontend
 ```
 #!/usr/bin/env python2
 # -*- coding: utf-8 -*-

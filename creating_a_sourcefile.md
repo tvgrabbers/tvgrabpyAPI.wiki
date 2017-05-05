@@ -1,4 +1,4 @@
-#Creating a source file
+# Creating a source file
 * [[Some names|creating_a_sourcefile#some-namess]]
 * [[The basics|creating_a_sourcefile#the-basics]]
   * [[The root keywords|creating_a_sourcefile#the-root-keywords]]
@@ -37,21 +37,21 @@ Go to the [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.
 A source file is a JSON dict consisting of several values used by tv_grab_py_API to identify and set-up the source and several [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) defining how and what to fetch from that source. Tv_grab_py_API itself merges this data from the several source into one programme-listing and creates the xmltv outputfile.  
 When creating a new **sourcefile** for a new grabber you should first create a basic [[grabber datafile|creating_a_grabber_datafile]] , as data in there is used and defines some of the possible settings. If you are creating it for an existing grabber, keep that handy.  
 
-##Some names
-#####example.com
+## Some names
+##### example.com
 In all examples we use "example.com" as the base url, with a filename "source-example.com.json" Replace it with your own.
-#####sourceid
+##### sourceid
 A unique integer identifying the source. It is defined in your [[grabber datafile|creating_a_grabber_datafile]] under the [["sources"|grabber_datafile#-sources]] keyword.
-#####channelid
+##### channelid
 A for the source unique string identifying a channel on that source. Normally they are extracted from the source.
-#####chanid
+##### chanid
 A for the grabber unique string identifying a channel for the grabber. Channelids are linked to a chanid under the [["source_channels"|grabber_datafile#-source_channels]] keyword in your [[grabber datafile|creating_a_grabber_datafile]]. If not defined for a channelid it will default to the sourceid and the channelid concatenated with a hyven. It is the basis of the xmltvid  
-#####logoid
+##### logoid
 The commom part of a logo URL is stored under [["logo_provider"|grabber_datafile#-logo_provider]] keword assigning it an id. In `tv_grabAPI.json` a list is present, but you can also add logo providers in your grabber datafile. You should use id starting at "100".
 
-##The basics
+## The basics
 
-###The root keywords
+### The root keywords
 We here set:
 * The base url, e.g. [["example.com"|creating_a_sourcefile#examplecom]]
 * The language used by the source for text items like [["description"|sourcefile#description]] and [["programme title"|sourcefile#name]]
@@ -79,7 +79,7 @@ When first setting up a source file we start with:
 ```
 saving it as `source-example.com.json`. Adapt [["example.com"|creating_a_sourcefile#examplecom]], [["language"|sourcefile#-language]] and [["site-timezone"|sourcefile#-site-timezone]] to the values for this site. For instance [["site-timezone"|sourcefile#-site-timezone]] will often be the one for your area, but some sources, especially JSON, use UTC timings. All other [[root keywords|sourcefile#the-root-keywords]] we add or fill later.
 
-###The "**channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+### The "**channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Before continuing you need the following information:
 * Is there a page that supplies this info or must we here add a dict supplying the supported channels?
 * The syntax used for the URLs? This involves several things:
@@ -100,7 +100,7 @@ If the source does not supply channel data, we'll have to add them here in the f
 			"RTCR": {"name": "RTL Crime", "group": 7, "icon": "logo_rtlcrime.png", "icongrp": 3},
 			"RTLT": {"name": "RTL Telekids", "group": 7, "icon": "logo_telekids.png", "icongrp": 3}}},
 ```
-####The URL
+#### The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 Else we start setting up the URL data like:
@@ -139,7 +139,7 @@ You can test the url and output of your new sourcefile with [[`tv_grab_test_sour
 ```
 At this stage you will find after running the above command the used url values and, if succesfully imported, the page in the `datatree.txt` file in your report directory. You can use this datatree to create the next sections. Once they are (partially) in place you can find how this tree was parsed in `dataparse.txt`.
 
-####The init-path
+#### The init-path
 - location: `data/init-path`  
 
 This one is optional and for JSON pages most times of no use. It is the first part of the data retrieval path common to all, like:
@@ -157,7 +157,7 @@ This one is optional and for JSON pages most times of no use. It is the first pa
 See the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) on the syntax.  
 Do not overdefine the nodes and try not to use attributes containing layout, as those often are the first to change. If a node has for instance two "div" child tags, but only one of them contains the following child, you do not need to further define it. If the "init-path" results in more then one node, only the first is used! If you want to select on the presence of an attribute but do not care about its value, use null: `"attrs":{"id":null}`
 
-####The key-path
+#### The key-path
 - location: `data/key-path` or `data/iter/key-path`  
 
 Every channel named on the pages has several values, like a name, a URL and a logo. Point this path to one of these values and define in the last node_def how that value should be retrieved. These will be "varid" `0` for every channel. Start the path where the init-path stopped.  
@@ -177,7 +177,7 @@ Here you see an example of a negative attribute selection `{"tag":"option", "att
 Another negative selection is: `{"tag":"option", "notattrs":{"value":["all"]}}`. This has a slightly different meaning: Select a tag named "option", but exclude it if it has an attribute "value" with a value of "all". Else it does not matter if the attribute is present or not. You can contain more then one value in the list, but do not use an empty list as that means that nothing will qualify!  
 Also notice that the last node_def only contains data retrieval and manipulation statments. We could have inluded it in the previous one like: `{"tag":"option", "attrs":{"value":{"not":["all"]}},"attr":"value", "ascii-replace":["ss","s", "[-!?(), ]"], "link":1}`, but this way it is more readable. If a [node selection statement](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#node-selection-statements) like "path", "tag", "tags" and "index" (or "path" , "key", "keys" and "index" in case of a JSON page) is missing, any data-retrieval is done on the current node. If there are any following node_defs those are next processed.
 
-####The extracted values
+#### The extracted values
 - location: `data/values` or `data/iter/values`  
 
 ```
@@ -201,7 +201,7 @@ Here first as "varid" `1` retrieve the channel name we in the key-path transform
 
 If you now run [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted values grouped by their key-value in the `rawdata.txt` file in your report directory. 
 
-####Optional keywords in data
+#### Optional keywords in data
 
 If you have several sets of keys with each a different path, for instance the main channels with a big logo and a description and the others with just a link, you can contain several "key-path", "values" dicts in a "iter" list like:
 ```
@@ -234,7 +234,7 @@ for:
 ```
 Path is the path to the list to sort, childkeys are keys in the dicts in the list to sort on:
 
-####Optional keywords in the root of "channels"
+#### Optional keywords in the root of "channels"
 
 In case of HTML you can use the "text_replace" keyword to correct any errors or to get rid of layout keywords that are sometimes used and other times not and that do disturb your search tree.
 ```
@@ -251,7 +251,7 @@ Sometimes HTML pages use illegal characters inside text fields. Quotes, and `<>`
 ```
 The first one selects the text inside a "h6" tag (on a separate line) with a "class" attribute which value starts with "title" (optionally followed by hyphens, alfanumerical characters and/or space characters) and an optional "span" tag. The second one selects two consecutive attribute values.
 
-####The value_defs
+#### The value_defs
 - location: `values`  
 
 Next we have to tell the program what the values are and we can do some further data-manipulation.  
@@ -270,12 +270,12 @@ Function '101' looks into the list of logo providers in `tv_grab_API.json` and i
 
 If you now run [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus channels --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]] you will find the extracted data in the `output.txt` file in your report directory. Also you will find a lineup report in `lineup_changes.txt`.
 
-###Testing and integrating the Sourcefile
+### Testing and integrating the Sourcefile
 You can use [[tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] to test the syntax. It first will test for json errors like a missing comma or so. Next it will try to recognize all the keywords and check on values and keywords being of the right type. Keywords are seperated in required, sugested and optional and on whether they have a default value. By default any optional keys not present are not listed in the report. In many situations several syntaxes are possible, if a valid syntax is found, this also by default is not listed. If you want to get a full report, add after the filename a second option `-1` and, as this full report can be quite long, pipe it to a file like: `tv_grab_test_json.py source-example.com.json -1 > testreport.txt`. This test is also always performed by [[`tv_grab_test_source.py`|debugging#testing-the-sourcefiles-and-their-output]] before trying to import and parse the tree.
 
 Now that you can extract a channellist for your source you can continue with [[integrating the source into the graber datafile|creating_a_grabber_datafile#integrating-a-source-into-the-graber-datafile]].
 
-###The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+### The "**base**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 Here we only handle setting it up with the mandatory [["return values"|sourcefile#base]]: "prog_ID", "start-time", "stop-time", "channelid" and "name". Further detail return values are added the same as for the [[detail pages|creating_a_sourcefile#detail-pages]]. Also we refere back to the more extensively handled [["channels" data_def|creating_a_sourcefile#the-channels-data_def]].  
 Before continuing you need the following information:
 * The syntax used for the URLs. This involves several things:
@@ -287,7 +287,7 @@ Sometimes you have several options. Splitting it in more pages can make the tota
   * What is the format to set the requested day(s). The [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) date formatting functions 11 and 14 know several formats like a date string, a simple offset or a timestamp. You basically set it through the [url-date-type](https://github.com/tvgrabbers/DataTree/wiki/Glossary#url-date-type) keyword. Depending on its setting you may have to supply extra keywords.
 * For how many days ahead can this source supply programme data? The maximum value is 14 days. You set it through the [["max days"|sourcefile#-max-days]] keyword in the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def).
 
-####The URL
+#### The URL
 - location: The root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)  
 
 See also: [data_def URL functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#available-url-functions)  
@@ -436,36 +436,36 @@ As the last example a site using timestamps (`"url-date-type":1`) and returning 
 
 Ones you have your URL definition in place you can test it and get a datatree to work with on developping the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) with the two test scripts [[tv_grab_test_json.py source-example.com.json|debugging#testing-the-datafiles]] and  [[`tv_grab_test_source.py --grabber-name tv_grab_xx --test-modus base --source-id 1`|debugging#testing-the-sourcefiles-and-their-output]].
 
-###The data_def
+### The data_def
 Most here works the same as with the channels [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), but the data to extract is more complex. Especially the datetimes for the start and end-times of the programmes on HTML pages can be a challenge as often only times are provided with an implied date.
 
 `<under construction>`
 
-##Extras 
+## Extras 
 
 `<under construction>`
 
-###Empty Channels
+### Empty Channels
 
 `<under construction>`
 
-###The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
+### The "**base-channels**" [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def)
 
 `<under construction>`
 
-###Detail pages
+### Detail pages
 
 `<under construction>`
 
-###Cattrans
+### Cattrans
 
 `<under construction>`
 
-###Rating
+### Rating
 
 `<under construction>`
 
-###Creating a virtual source
+### Creating a virtual source
 A virtual sourcefile is a simplified sourcefile that allows you to combine channel listings from two or more separate channels that share a common 'frequency' at separate times. If already a listing exists for that combination you do not need a virtual channel. You can simply combine extra listings into the existing one. Aside from this sourcefile the details about the combining are set in the [[graber datafile|creating_a_grabber_datafile]] through the [["combined_channels"|grabber_datafile#-combined_channels]], [["combined_channels-tz"|grabber_datafile#-combined_channels-tz]] and [["virtual-sub-channels"|grabber_datafile#-combined_channels-tz]] keywords.  
 Use something like:
 

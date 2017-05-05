@@ -1,4 +1,4 @@
-#source file Syntax
+# source file Syntax
 * [[The root keywords|sourcefile#the-root-keywords]]
 * [[Keywords inside data_defs|sourcefile#keywords-inside-data_defs]]
 * [[More about the data_defs|sourcefile#more-about-the-data_defs]]
@@ -24,40 +24,40 @@ These [DataTreeGrab data_defs](https://github.com/tvgrabbers/DataTree/wiki/Gloss
 At least "**base**" and either "**channels**" or "**base-channels**" must be present, except for the [[virtual source|sourcefile#-is_virtual]] which should only have a "**channels**" data_def with a simple list of the supplied channels.  
 See [[More about the data_defs|sourcefile#more-about-the-data_defs]] and [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] further down.
 
-##The root keywords
+## The root keywords
 Any not required keyword can be ommited. The value given as default is then assumed.
 
-####--Required--  
-#####* api-version
+#### --Required--  
+##### * api-version
 * type: list of integer  
 * default: [1,0,0]  
 * As of version: 1.0.0
 
 The API version this source file is written for and expecting.
 
-#####* file-name
+##### * file-name
 * type: string  
 * default: None  
 * As of version: 1.0.0
 
 The name of the sourcefile without the .json extension. It should consist of "source-" followed by the base url, e.g. "source-horizon.tv"
 
-#####* name
+##### * name
 * type: string  
 * default: ""  
 * As of version: 1.0.0
 
 A string to identify the source in log messages. Should normally be the base url.
 
-#####* version
+##### * version
 * type: integer  
 * default: 0  
 * As of version: 1.0.0
 
 The same version number as in [[sources|grabber_datafile#sources]]
 
-####--Sugested--  
-#####* cattrans
+#### --Sugested--  
+#####  * cattrans
 * type: dict|dict of dicts  
 * default: {}
 * As of version: 1.0.0
@@ -67,90 +67,90 @@ Before the user enabled catrans function can be applied the genres as supplied b
  * 1: It should be a dict of dicts. The keywords from every item are the genres that can be found on this source. The containing dict has at least the "default" keyword containing a two part list of a genre and subgenre to use. If the subgenre is an empty string the on the source found subgenre is substituted. Next to the default item other items can be supplied. If any of those keywords matches the subgenre found the containing two part list of a genre and subgenre is in stead of the default item used.
  * 2: It should be a dict, where the keywords are the subgenres found on the site and the values the genres that should get added.
 
-#####* detail_processor
+##### * detail_processor
 * type: boolean  
 * default: False  
 * As of version: 1.0.0
 
 Whether this source has detail-pages
 
-#####* empty_channels
+##### * empty_channels
 * type: list of channelids  
 * default: []  
 * As of version: 1.0.0
 
 Often a list of channels supplied by a site contains old IDs that do not contain any programme info or even raise an error. Those channelids can be added to this list.
 
-#####* language
+##### * language
 * type: two char string  
 * default: "en"  
 * As of version: 1.0.0
 
-#####* rating
+##### * rating
 * type: dict  
 * default: {}  
 * As of version: 1.0.0
 
 This is a dict to translate rating values found on this site to the ones defined in [[rating|grabber_datafile#rating]]. The keys are strings or chars found the values are the single char keys in [[rating|grabber_datafile#rating]].
 
-#####* site-timezone
+##### * site-timezone
 * type: string  
 * default: "UTC"  
 * As of version: 1.0.0
 
 The timezone used by this site for its start and stop times. It is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as the [timezone](https://github.com/tvgrabbers/DataTree/wiki/Glossary#timezone)
 
-####--Optional--  
-#####* alt-channels
+#### --Optional--  
+##### * alt-channels
 * type: dict  
 * default: {}  
 * As of version: 1.0.0
 
 Sometimes a source uses two (or even more) channelids for one listing if that is shared by more broadcasters depending on which one is broadcasting. Add all secondary channelids as keyword with a two part list as value consisting of the main channelid and the main name. 
 
-#####* cattrans_keywords
+##### * cattrans_keywords
 * type: dict  
 * default: {}  
 * As of version: 1.0.0
 
 Only applicable to "cattrans type" 2 sources. Whenever an unknown subgenre is encountered it is checked for keywords and when one is encountered the associated genre is added. The keys in this dict are those keywords where the values are the genres.
 
-#####* description
+##### * description
 * type: list of strings  
 * default: None  
 * As of version: 1.0.0
 
 Just a text describing the file. It is not read.
 
-#####* empty-values
+##### * empty-values
 * type: list  
 * default: `[None, ""]`  
 * As of version: 1.0.0
 
 This is a [DataTreeGrab](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) value and is copied into the [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) as [empty-values](https://github.com/tvgrabbers/DataTree/wiki/Glossary#empty-values). It is used to identify empty values. Some sites for instance use a "-" to indicate no data.
 
-#####* is_virtual
+##### * is_virtual
 * type: boolean  
 * default: False  
 * As of version: 1.0.0
 
 Marking this as the virtual source containing the virtual channels as set in [[combined_channels|grabber_datafile#combined_channels]]. There should only be one virtual source per grabber. It is a stripped source file in essence only containing a "channels" section defining the supplied chanids.
 
-#####* night-date-switch
+##### * night-date-switch
 * type: integer  
 * default: 0  
 * As of version: 1.0.0
 
 Some sites supply the data from the previous day till somewhere in the morning. Set this value to the hour the site generally starts supplying the data for the current day. Use the [[site-timezone|sourcefile#site-timezone]].
 
-#####* no_genric_matching
+##### * no_genric_matching
 * type: list of channelids  
 * default: []  
 * As of version: 1.0.0
 
 In the old Dutch/Flemish grabber we also used a generic way on genre to catch some missed matches. This also gave a lot of false matches. This is a list of channelids to not apply generic matching on. As we have not implemented this generic matching mechanism in this API it is at present not used.
 
-#####* without-full-timings
+##### * without-full-timings
 * type: boolean  
 * default: False  
 * As of version: 1.0.0
@@ -160,8 +160,8 @@ HTML pages often only supply a start-time without a date. The date for the page 
 ###Keywords inside data_defs
 Inside the data_defs some keywords deviating from the [DataTreeGrab data_def language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) are recognized. **All [value_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) described below start their search at the [start_node](https://github.com/tvgrabbers/DataTree/wiki/Glossary#start_node) defined by the ["init-path"](https://github.com/tvgrabbers/DataTree/wiki/Glossary#init_def).**
 
-####--Required--  
-#####* url-type
+#### --Required--  
+########## * url-type
 * data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
 * type: integer  
 * default: 0  
@@ -185,7 +185,7 @@ A value of 5 should work.
 Values of (7, 10, 11, 14, 15) won't work jet.  
 See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) for more about the other available keywords.
 
-#####* url-date-range
+##### * url-date-range
 * data_def keyword(s): "base"/"data"  
 * type: integer or 'week'  
 * default: None  
@@ -193,7 +193,7 @@ See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree
 
 This is for sites returning a set number of days ([[url-type|sourcefile#-url-type]] 9, 10 and 11). You can either set the number of days starting from the requested day or use the keyword "week". In the latter case you can specify the first day of the week with: [[url-date-week-start|sourcefile#-url-date-week-start]].
 
-#####* url-date-week-start
+##### * url-date-week-start
 * data_def keyword(s): "base"/"data"  
 * type: integer  
 * default: 1  
@@ -201,7 +201,7 @@ This is for sites returning a set number of days ([[url-type|sourcefile#-url-typ
 
 This is for sites returning a set number of dayss ([[url-type|sourcefile#-url-type]] 9, 10 and 11). It specifies the integer weekday any page starts from 0 to 6 where 0 is Sunday.
 
-#####* provides
+##### * provides
 * data_def keyword(s): "  
 * type: list of keywords  
 * default: []  
@@ -209,8 +209,8 @@ This is for sites returning a set number of dayss ([[url-type|sourcefile#-url-ty
 
 This is for detail pages. It should hold a list of the keywords it can return, so we can check on whether it could potentially add for the current programme to the already known values. If not we won't fetch it. Do not include "prog_ID", "start-time", "stop-time", "channelid" and "name".
 
-####--Optional--  
-#####* text_replace
+#### --Optional--  
+##### * text_replace
 * data_def keyword(s): "base", "detail", "detail2  
 * type: list of list  
 * default: 14  
@@ -223,7 +223,7 @@ This is a list of lists with two string values, where every incidence of the fir
 ```
 It replaces any found link with just the text found in between the opening and closing tag.
 
-#####* max days
+##### * max days
 * data_def keyword(s): "base"  
 * type: integer  
 * default: 14  
@@ -231,7 +231,7 @@ It replaces any found link with just the text found in between the opening and c
 
 The maximum number of days into the future that this source can supply. We never go further then 14 days as even when they do (like the rtl.nl site) it will not be reliable or complete. Also It can be that the source does not supply the same number of days for every channel. It is your choice on whether you set it to a value where every channel is covered or to the maximum value that it only covers for some channels.
 
-#####* today
+##### * today
 * data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
@@ -239,7 +239,7 @@ The maximum number of days into the future that this source can supply. We never
 
 Especially HTML sources often only give a start time for the programmes. They don't give a date or an end time. Also they do mostly not switch to the new day at midnight but somewhere later. Often there is a central place on the page with what the pages sees as the current date. This [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) should return this date value, so we can check if they have already made the day-switch. Only applicable to [[url-type|sourcefile#-url-type]] 1, 2, and 3.
 
-#####* date-check
+##### * date-check
 * data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
@@ -247,7 +247,7 @@ Especially HTML sources often only give a start time for the programmes. They do
 
 Similar as the previous but it should give the date this page covers. We haven't jet implemented it. You should point to it from your programme definition, so you can there combine it with the start time. There are some techniques to detect past midnight start times we will explain later. Only applicable to [[url-type|sourcefile#-url-type]] 1, 2, and 3.
 
-#####* default-item-count
+##### * default-item-count
 * data_def keyword(s): "base"  
 * type: integer  
 * default: 0  
@@ -255,7 +255,7 @@ Similar as the previous but it should give the date this page covers. We haven't
 
 This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should hold this integer number.
 
-#####* total-item-count
+##### * total-item-count
 * data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
@@ -263,7 +263,7 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url-
 
 This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should return from the page the total number of records your request count. 
 
-#####* page-item-count
+##### * page-item-count
 * data_def keyword(s): "base"/"data"  
 * type: [value_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def)  
 * default: None  
@@ -404,24 +404,24 @@ These are the keywords used for the [link_defs](https://github.com/tvgrabbers/Da
 
 ###channels, base-channels
 
-####--Required--
-#####* channelid
+#### --Required--
+########## * channelid
 * Type: unique string
 
 This should be the ID to identify the channel, either on a page containing multiple channels or in creating the URL to fetch this channels data.
 
-#####* name
+##### * name
 * Type: string
 
 The name of the channel used in the configuration and in the xmltv output. The name delivered by the **prime_source** is used. If the name delivered by the source is unsatisfactory (for example because it is old and has changed), you can set an alternative name in your [[grabber datafile|grabber_datafile#-channel_rename]]
 
-#####* fetch_grp
+##### * fetch_grp
 * Type: string
 
 If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only relevant with [[url-type|sourcefile#-url-type]] 3, 7, 11 and 15
 
-####--Optional--
-#####* group
+#### --Optional--
+########## * group
 * Type: Integer or None/null
 * Default: As optionally set for this chanid through [[channel_grouping|grabber_datafile#-channel_grouping]]
 
@@ -431,20 +431,20 @@ It should be one of the groups defined in [[channel_groups|grabber_datafile#-cha
   * The language used for ttvdb look-ups through [[group language|grabber_datafile#-group language]]
   * Whether any ttvdb lookup should be attempted through [[ttvdb disable groups|grabber_datafile#-ttvdb disable groups]]. Radio stations and often also regional channels do not benefit from ttvdb look-up. So the groups containing those should be excluded.
 
-#####* icon
+##### * icon
 * Type: Two part tuple or list
 * Default: None
 
 Use data_def link function [[101|sourcefile#-101]] above to create this tuple from a full URL. If an icon for this channel is supplied in [[logo_names|grabber_datafile#-logo_names]] that will take precedence over any value suplied by any of the sources. Next for that channel all logo_sources in the order as set in "logo_source_preference" in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) are checked for a valid icon, which then is used. Logo_sources not present in that list are added on start-up in ascending order.  
 You can set an alternative order in your [[logo_names|grabber_datafile#-logo_source_preference]] 
 
-#####* HD
+##### * HD
 * Type: Boolean
 * Default: False
 
 If a channel has this set to True, the **mark_hd** option for this channel is set to True on running `--configure` and programmes that are marked as HD on retrieval get the HD flag set in the xmltv output. The user can if he whishes next disable this option.
 
-#####* inactive_channel
+##### * inactive_channel
 * Type: Boolean
 * Default: False
 
@@ -456,57 +456,57 @@ The [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd) t
 ####--Required--  
 When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url-type]] 1, 5, 9 and 13)
 
-#####* channelid
+##### * channelid
 * Type: string
 
 They ID within the source for this channel
 
-#####* name
+##### * name
 * Type: String
 * xmltv.dtd tag: title with [[language|sourcefile#-language]] as lang attribute
 
 The title of a programme
 
-#####* start-time
+##### * start-time
 * Type: datetime
 * xmltv.dtd tag: 
 
 The start time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url-type]] 1, 2 or 3.
 
-#####* stop-time
+##### * stop-time
 * Type: datetime
 * xmltv.dtd tag: 
 
 The end time of the programme. See function [4](https://github.com/tvgrabbers/DataTree/wiki/available-link-functions) on combining an extracted time and date value. Use a date value of None/null to use the page-date in case of [[url-type|sourcefile#-url-type]] 1, 2 or 3. Add in this function the start-time as reference time data[3]. If after combining the stop-time is before the start-time we assume passing midnight and we add a day to the stop-time. Page-wide this is for HTML pages handled by setting the [[ without-full-timings|sourcefile#- without-full-timings]] keyword to True. All JSON pages I so far have encountered supply full datetime values, they only not always supply an end-time, in which case the last programme is thrown away. For the others after sorting the programmes, the start of the next one is used as stop-time.
 
-#####* prog_ID
+##### * prog_ID
 * Type: String
 
 Only Required for sources with detail pages and used to uniquely identify the programme. It usally is the ID used in the URL. If an ID covers more programmes like all news shows for that day then use "gen_ID" instead. In the future we'll add support for fetching detail pages through this "gen_ID", fetching it only once.
 
-#####* detail_url
+##### * detail_url
 * Type: String
 
 Only Required for sources with detail pages. It is the value used to construct the detail URL and often also the "prog_ID". However it sometimes next to the ID also for instance contains the title or so, which you can leave out for the "prog_ID".
 
-####--Alternates--
+#### --Alternates--
 
-#####* alt-start-time
+##### * alt-start-time
 * Type: datetime
 
 An alternative to start-time in case the first one does not return a value. Sometimes you have two locations on the page you can retrieve the start-time. Put the more reliable in "start-time". You can also point it to the "stop-time" of the previous programme, unless it is a JSON page and the programmes are contained in a dict.
 
-#####* alt-stop-time
+##### * alt-stop-time
 * Type: datetime
 
 An alternative to stop-time in case the first one does not return a value. Sometimes you have two locations on the page you can retrieve the stop-time. Put the more reliable in "stop-time". You can also point it to the "start-time" of the next programme, unless it is a JSON page and the programmes are contained in a dict.
 
-#####* length
+##### * length
 * Type: timedelta
 
 The duration of the programme. If either "start-time" or "stop-time" is missing, it is used to calculate it from the other. This can be more reliable then using the start/stop from the neighbouring programme as there can be a gap in between.
 
-#####* gen_ID
+##### * gen_ID
 * Type: String
 * Default: 
 * xmltv.dtd tag: 
@@ -515,180 +515,180 @@ See [[prog_ID|sourcefile#prog_ID]]
 
 ####--Optional--
 
-#####* airdate
+##### * airdate
 * Type: date
 * Default: 
 * xmltv.dtd tag: date
 
 If not present and [[premiere year|sourcefile#premiere year]] is, that one is used.
 
-#####* audio
+##### * audio
 * Type: String
 * Default: 
 * xmltv.dtd tag: audio/stereo
 
 Only added on it being set The actual value is not used. ("" means unset)
 
-#####* blackwhite
+##### * blackwhite
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: video/color
 
 On True a value of "no" is added, else it is ignored
 
-#####* broadcaster
+##### * broadcaster
 * Type: String
 * Default: 
 * xmltv.dtd tag: 
 
 Sometimes a channels shares multiple broadcasters. This string value, if present, is between "()" added to the start of the description.
 
-#####* credits
+##### * credits
 * Type: dict or list
 * Default: 
 * xmltv.dtd tag: credits/`<credit title>` with optional role as attribute
 
 It should be a dict with "director", "actor", "guest", "writer", "composer", "presenter", "reporter", "commentator", "adapter", "producer", "editor" as key and a list of names or name/role-name dicts as content. If you know the kind of credit use that as return-value and the list is enough. Use data_def link function [[102|sourcefile#-102]] or [[103|sourcefile#-103]] above to extract/format the list(s) if not already correctly returned.
 
-#####* country
+##### * country
 * Type: list of two letter country codes
 * Default: 
 * xmltv.dtd tag: country
 
 We at precent only add the first country as we do not think any subsequent values will be read.
 
-#####* description
+##### * description
 * Type: String
 * Default: 
 * xmltv.dtd tag: desc with [[language|sourcefile#-language]] as lang attribute
 
 The values of [[subgenre|sourcefile#subgenre]] and [[broadcaster|sourcefile#broadcaster]] are added to this string before adding it as desc to the xmltv output.
 
-#####* episode
+##### * episode
 * Type: Integer
 * Default: 0
 * xmltv.dtd tag: episode-num with xmltv_ns as system attribute
 
 A value of 0 means no value. If episode is not present (bigger then 0) [[season|sourcefile#season]] and [[episodecount|sourcefile#episodecount]] are ignored. Set [[episode exclude genres|grabber_datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
 
-#####* episode title
+##### * episode title
 * Type: String
 * Default: 
 * xmltv.dtd tag: sub-title with [[language|sourcefile#-language]] as lang attribute
 
 
-#####* episodecount
+##### * episodecount
 * Type: Integer
 * Default: 
 * xmltv.dtd tag: episode-num with xmltv_ns as system attribute
 
 We assume this to be a count/season
 
-#####* genre
+##### * genre
 * Type: String
 * Default: 
 * xmltv.dtd tag: category
 
 If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber_datafile#-cattrans]] else this value is used with [[language|sourcefile#-language]] as lang attribute. Use data_def link function [[105|sourcefile#-105]] to try to extract/guess a genre from the description or title.
 
-#####* genres
+##### * genres
 * Type: String or list
 * Default: 
 * xmltv.dtd tag: 
 
 If you need to separate an item into genre/subgenre use this keyword and use data_def link function [[106|sourcefile#-106]] to do the separating.
 
-#####* group
+##### * group
 * Type: String
 * Default: 
 
 Sometimes a group of programmes is marked for repeating through a time periode especialy the night. Any subsequent set of programmes with the same value set for "group" will be repeated into a following Gap.
 
-#####* HD
+##### * HD
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: video/quality
 
 On True a value of "hdtv" is added, else it is ignored. Needs the **mark_hd** user-option.
 
-#####* infourl
+##### * infourl
 * Type: String
 * Default: 
 * xmltv.dtd tag: url
 
 Any url giving more info about the programme
 
-#####* last-chance
+##### * last-chance
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: last-chance
 
 Only used on value True
 
-#####* new
+##### * new
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: new
 
 Only used on value True
 
-#####* originaltitle
+##### * originaltitle
 * Type: String
 * Default: 
 * xmltv.dtd tag: title with the first value in [[country|sourcefile#country]] as lang attribute
 
 If present it will be added as an extra title in another language.
 
-#####* premiere
+##### * premiere
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: premiere
 
 Only used on value True
 
-#####* premiere year
+##### * premiere year
 * Type: String of four numbers
 * Default: 
 * xmltv.dtd tag: date
 
 Only used if [[airdate|sourcefile#airdate]] is not present
 
-#####* rating
+##### * rating
 * Type: List
 * Default: 
 * xmltv.dtd tag: rating with system set to the "name" value in [[rating|grabber_datafile#-rating]]
 
 Use data_def link function [[104|sourcefile#-104]] to translate source specific rating to grabber specific using the [[rating|sourcefile#-rating]] table.
 
-#####* rerun
+##### * rerun
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: previously-shown
 
 Only used on value True
 
-#####* season
+##### * season
 * Type: Integer
 * Default: 0
 * xmltv.dtd tag: episode-num with xmltv_ns as system attribute
 
 A value of 0 means no value. If episode is not present (bigger then 0) it is ignored. Set [[episode exclude genres|grabber_datafile#-episode-exclude-genres]] to genres that should not include any season/episode numbering. MythTV will if present make it into a series, which you do not want for Sports or Movies.
 
-#####* star-rating
+##### * star-rating
 * Type: String
 * Default: 
 * xmltv.dtd tag: star-rating/value
 
 This should be a value from 0 to 10 as used by themoviedb. We add it with "/10" attached. If needed we will add an option for this, but you can use [DataTreeGrab functions](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#data-manipilation-statements) to recalculate.
 
-#####* subgenre
+##### * subgenre
 * Type: String
 * Default: 
 * xmltv.dtd tag: keyword with [[language|sourcefile#-language]] as lang attribute
 
 If the user has set the cattrans option, the genre together with the subgenre are translated through [[cattrans|grabber_datafile#-cattrans]]. Further it is added to the start of the description. Sometimes the use a field alternating as some subgenre or as some kind of description. You then should limit its maximum length like: `"subgenre":{"funcid":11, "data":[{"varid": 5}, "genre"], "max length":25},`
 
-#####* teletext
+##### * teletext
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: subtitles with the type set to teletext
@@ -696,7 +696,7 @@ If the user has set the cattrans option, the genre together with the subgenre ar
 Only used on value True
 We at present do not support other markers for subtitles.
 
-#####* widescreen
+##### * widescreen
 * Type: Boolean
 * Default: False
 * xmltv.dtd tag: video/aspect
@@ -706,7 +706,7 @@ On True a value of "16:9" is added, else it is ignored
 
 The values "group name", "offset", "org-genre", "org-subgenre" and "ttvdbid" are for internal use, they are added to the list in [tv_grab_API.json](https://github.com/tvgrabbers/sourcematching/blob/master/tv_grab_API.json) as this also offers field names and types for the database.
 
-###detail, detail2
+### detail, detail2
 
 They can contain all the above keywords as defined for base [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def), with none being required. However it is good practice to include at least "start-time", "stop-time", "channelid" and "name".  
 Add to the root of the [data_def](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def) the keyword [["provides"|sourcefile#-provides]] keyword with a list of its return values. You should leave out "prog_ID", "start-time", "stop-time", "channelid" and "name" from this list.

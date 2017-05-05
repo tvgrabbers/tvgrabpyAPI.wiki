@@ -1,4 +1,4 @@
-##Debugging
+## Debugging
 * [[InfoFiles|debugging#infofiles]]
 * [[Blocking the download of the datafiles|debugging#blocking-the-download-of-the-datafiles]]
 * [[Testing the datafiles|debugging#testing-the-datafiles]]
@@ -6,7 +6,7 @@
 * [[Coming in the near future|debugging#coming-in-the-near-future]]
 * [[Coming in the further future|debugging#coming-in-the-further-future]]
 
-###InfoFiles
+### InfoFiles
 
 tv_grab_py_APY has a class to collect debugging information for the develloper called `InfoFiles`. Its functionality is activated by adding to your configuration file:
 ```
@@ -39,7 +39,7 @@ A list of lineup changes consisting of:
 * Tv_grab_nl_py url failures:  
 A list of failed urls with an error added, these are only URL, HTTP and time-out failures.
 
-###Blocking the download of the datafiles
+### Blocking the download of the datafiles
 
 If you add:
 ```
@@ -83,14 +83,14 @@ Except for the `channels` modus you do need a configuration file in ~/.xmltv. Be
 Use an editor capable of collapsing trees to view the output. This makes it more readable. I use [Scite](http://www.scintilla.org/SciTE.html) with the language set to Python and when occasionally I work under Windows [Notepad++](https://notepad-plus-plus.org/).
 
 The possible options / config values  are:
-#####source_dir
+##### source_dir
  Usage: Commandline and config  
  Commandline: `--source-dir`  
  Default: `~/.xmltv/sources`  
  
  The directory to look for source-files. Be aware that the name of a downloaded source-file is appended with its version before the `.json` extension. For these tests you need one without the version-number in the name.
 
-#####grabber_file_dir
+##### grabber_file_dir
  Usage: Only configuration  
  Default: The value set as `source_dir`  
  
@@ -103,7 +103,7 @@ The possible options / config values  are:
  
  The name of the grabber, eg. `tv_grab_de` 
 
-#####test_modus
+##### test_modus
  Usage: Commandline and config  
  Commandline: `--test-modus`  
  Values: `channels| base| detail|lineup`  
@@ -115,7 +115,7 @@ The current four test modi are:
 * detail: Test the "detail" data_def, but only if the source is marked as a detail-source.
 * lineup: Test all sourcefiles with `tv_grab_test_json.py` and report on any lineup changes. This lineup test is more complete then the one performed by the "channels" modus as it in essence performs a `--configure` without writing to the configuration. It gives the same output as you get when you set your grabber through [[InfoFiles|debugging#infofiles]] to mail you on every run, but then using your local source-files you are working on.
 
-#####offset
+##### offset
  Usage: Commandline and config  
  Commandline: `--offset`  
  Values: `0-14`  
@@ -123,7 +123,7 @@ The current four test modi are:
  
  The day to run the "base" test on
 
-#####sourceid
+##### sourceid
  Usage: Commandline and config  
  Commandline: `--source-id`  
  Values: any valid integer sourceid  
@@ -131,28 +131,28 @@ The current four test modi are:
  
  The source to run the "cannels", "base" or "detail" test on
 
-#####chanid
+##### chanid
  Usage: Commandline and config  
  Commandline: `--chanid`  
  Default: None  
  
  The channel to use for the "base" test. The coresponding channelid for the source is extracted from [["source_channels"|grabber_datafile#-source_channels]]. It does not need to be set active in your configuration. For the test-run this channel is set active with exclussion of all other channels.
 
-#####detailid
+##### detailid
  Usage: Commandline and config  
  Commandline: `--detailid`  
  Default: None  
  
  The detailid to use for testing a "detail" page. This is the value you on the base-page extract into the [[detail_url|sourcefile#-detail_url]] keyword. If no value is given a base-page is extracted and a list of found programmes with a [[detail_url|sourcefile#-detail_url]] value set is given to select from.
 
-#####report_dir
+##### report_dir
  Usage: Commandline and config  
  Commandline: `--report-dir`  
  Default: `~/tv_grab_output`  
  
  The directory to put all reports
 
-#####report_level
+##### report_level
  Usage: Commandline and config  
  Commandline: `--report-level`  
  Values: see [[Testing the datafiles|debugging#testing-the-datafiles]]  
@@ -160,37 +160,37 @@ The current four test modi are:
  
  The report-level to use on running `tv_grab_test_json.py`
 
-#####help
+##### help
  Usage: Commandline  
  Commandline: `--help`  
  
  Return a description of all possible options
 
-#####version
+##### version
  Usage: Commandline  
  Commandline: `--version`  
  
  Return the API version.
 
-#####config-file
+##### config-file
  Usage: Commandline  
  Commandline: `--config-file`  
  
  Create a default config file: `~/.json_struct/tv_grab_test.conf` or update the current one to the (through options) set values.
 
-#####show-sources
+##### show-sources
  Usage: Commandline  
  Commandline: `--show-sources`  
  
  List all known sources.
 
-#####show-detail-sources
+##### show-detail-sources
  Usage: Commandline  
  Commandline: `--show-detail-sources`  
  
  List all known Detail sources.
 
-#####show-logo-sources
+##### show-logo-sources
  Usage: Commandline  
  Commandline: `--show-logo-sources`  
  

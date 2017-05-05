@@ -1,4 +1,4 @@
-##The language files
+## The language files
 
 You can create a language-file so all message can be displayed in your own language. At present this involves some manual work, but we are working on a better solution.  
 Inside the tvgrabpyAPI/texts directory you'll find the current text files. For every language:

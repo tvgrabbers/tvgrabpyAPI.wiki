@@ -1,4 +1,4 @@
-##Welcome to the tvgrabpyAPI wiki!
+## Welcome to the tvgrabpyAPI wiki!
 
 ### The User pages
 * Goto the English [Google Forum](https://groups.google.com/forum/#!forum/tvgrabpyapi)
@@ -26,7 +26,7 @@
 
 * [[Debugging and testing|debugging]]
 
-###Features:
+### Features:
 * Anybody wanting to create and maintain a tv_grabber does not need to know coding. He/she only needs to manipulate the JSON data-files. A grabber can get created within a week.
 * Three step process with each also several sub-steps. This leaves open the future development of other input or output formats.
   * Data extraction from JSON or HTML using [DataTreeGrab](https://github.com/tvgrabbers/DataTree) creating a uniform internal data format. This data is stored in the cache for reuse.
@@ -44,7 +44,7 @@
 
 And many more!
 
-###Possible future extentions/updates:
+### Possible future extentions/updates:
 * theMovieDB.com lookup
 * Optional SchedulesDirect JSON integration
 * Adding support for the not jet supported [[url-types|sourcefile#-url-type]]

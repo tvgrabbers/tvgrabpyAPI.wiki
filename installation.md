@@ -1,4 +1,4 @@
-#Installing and tuning tvgrabpyAPI
+# Installing and tuning tvgrabpyAPI
 * [[Home|home]]
 * [[Requirements|installation#requirements]]
 * [[Installation|installation#installation]]
@@ -12,7 +12,7 @@
 * [[Retrieving your data|installation#retrieving-your-data]]
 * [[|installation#]]
 
-###Requirements
+### Requirements
 
  * Python 2.7.9 or higher (currently not python 3.x)
  * The [pytz module](http://pypi.python.org/pypi/pytz)
@@ -20,7 +20,7 @@
  * The [DataTreeGrab module](https://github.com/tvgrabbers/DataTree/)
  * Connection with the Internet
 
-###Installation
+### Installation
 
 * Especially under Windows, make sure Python 2.7.9 or higher is installed. You will find [Python 2.7.12 for Windows here](https://www.python.org/downloads/windows/). I regularly test the package under Windows, but I do not use it there, so issues may slip my notice. Be sure to raise them!
 * Make sure the above mentioned Python 2 packages are installed on your system
@@ -37,7 +37,7 @@
 If you want the help text in your configuration and your log to be in another language then English (currently only Dutch), add the [[--language|configuration#language]] <two letter language code> option. Ones you have a configuration you also can set the language there. This also works with the help screen. `tv_grab_nl3.py --help --language nl` will give you the Dutch help page.
 * Check the created configuration file ~/.xmltv/tv_grab_nl3.conf and activate the desired channels by removing the leading `#`.
 
-###Using a non standard configuration location
+### Using a non standard configuration location
 
 By default all configuration files, the database and the logfiles are placed in the user HOME directory in `.xmltv`. This should ensure that sufficient rights exist and that the database is not accessed by two users simultaniously, which would cause the second user to run without cache.  
 
@@ -45,7 +45,7 @@ If you want to create and or access a configuration in a different location and/
 
 For the sqlite database there is a similar [[--cache|configuration#cache]] <filename and path> option. After the given name a `.db` extension will be added. Be carefull if you want to share this database between multiple users. If for whatever reason the datbase can not be accessed an error is given and the run is continued without cache functionality. You can force this (without an error) by giving `None` as the database name.
 
-###The logfile
+### The logfile
 For every time you run the script a logfile in the same place and with the same name as the configuration file, but with a `.log` extension is created. If that logfile already exists. it is renamed to `.old` and a new file is opened. You should regularily at least check the top of the logfile as any messages on lineup changes or program updates will be placed there.  
 
 You can set what to log through [[log_level|configuration#log_level]] and [[match_log_level|configuration#match_log_level]] in your configuration. Except for log_level 8 and 16 (they manage the same but 8 to the screen and 16 to the log) and the report on the actual settings everything going to the log is by default also printed to the screen. Use [[quiet|configuration#quiet]]/[[verbose|configuration#quiet]] to dis/enable logging to the screen.
@@ -62,7 +62,7 @@ You are advised to try the first time running from a console as any errors on se
 
 Alternatly most cron-servers allow for mailing the output from cron-jobs. Check its manual if you want to try this. The advantage is that you receive the complete log including any follow-up from for instance mythfilldatabase. **If you use the [[quiet|configuration#quiet]] option this will not show much as all cron can do is sent the screen output!**
 
-###The Database
+### The Database
 
 The default name and location for the database is `~/.xmltv/program_cache3.db`. It is used to store three groups of data:
 * All lineup data retrieved on running [[--configure|configuration#configure]] and used to create and update the configuration file. Not all this data is also stored in the configuration file. Especially for sites like humo.be that group channels together on their own pages, this grouping information is retrieved from the database. So if for whatever reason you delete the database-file, first run [[--configure|configuration#configure]] to recreate the database and fill it with the lineup data.
@@ -73,7 +73,7 @@ You can clear this data with the [[--clear_ttvdb|configuration#clear_ttvdb]] opt
 
 On start-up after verifying its sanity a backup copy is made of the database. If the database fails this sanity check a previous backup copy is restored. Sqlite can run in a very save journaling modus, but with the heavy use that is made of the database, this would make the program extremely slow. Therefor we have choosen for a slightly less save modus, falling back to the backup in case of the unlikely event of database damage due to a crash interupted write operation. So at most the results of a run in progress can get lost. In over a year I have not had need to fall back to this backup. The size of the databasefile can grow to over a Gigabyte! When only containing lineup data it will be several Megabytes depending on the amount of sources and channels covered by your frontend.
 
-###About channels and sources
+### About channels and sources
 
 * sourceid: the ID for a source you can find by running [[--show-sources|configuration#show-sources]]
 * chanid: the unique source independent ID for a channel. By default also the xmltvID. This is item 3 in a [[channel-configuration-line|configuration#the-channels-section]]
@@ -87,7 +87,7 @@ A grabber frontend extracts data from several sources, the Dutch/Flemish grabber
 
 `<under construction>`
 
-###theTVDB.com
+### theTVDB.com
 
 The API can do a lookup for programmes on theTVDB.com. Whenever a lookup is succesfull and a ttvdbID is retrieved, data for all known episodes on theTVDB.com is fetched and stored into the database. If no ttvdbID could be found the failure also is stored. Whenever a programme is found in the database (either with data or as a failure) and that data is not older then 30 days, no request to theTVDB.com is done and only available data is used. Once the data gets older then 30 days, a check on updates is done on the theTVDB.com and the 'last_request_date' is updated. By default data for several languages as set in the grabber-datafile, but always including English, is fetched and stored. Mostly this will be the grabber language and the channel language.  
 
@@ -159,9 +159,9 @@ You can disable ttvdb-lookup either globally or for single channels using the [[
 
 At all times you can check on what ttvdb matches were made in `~/.xmltv/ttvdb.log`. Here all matches and failures from the last run are logged in detail. The previous log is stored as `~/.xmltv/ttvdb.log.old`.
 
-Both the ttvdb seriesid and the ttvdb episodeid are stored in the xmltv output, to be used by the application you use the data with.
+Both the ttvdb seriesid and the ttvdb episodeid are stored in the xmltv output to be used by the application you use the data with.
 
-###Detail Pages
+### Detail Pages
 
 Sources are very different in how they deliver their data. Aside from JSON or HTML they can have a single (detailed) page for every channel and every day, a single page containing all channels and days or anything in between. Also some sources only have basic (time and title) data on their main page(s) with a detailed page for every programme, sometimes grouping all airings of a single show for one day together. These pages often have a maximum of data, but also take most of the time any run takes. With the old version 2 Dutch/Flemish grabber fetching all data for all days and all channels would take more then 24 hours and that with all sources fetching in parallel. This API already reduces the time needed by reusing more data from the cache, but as we all have our prefered channels and shows we will never use a lot of this data, so you can set the amount of detail to fetch based on the channel, the source, the genre and the nearness in time reducing total fetch time further.  
 
@@ -189,10 +189,10 @@ There are several option that regulate whether detail-pages are fetched:
 
 Any previously fetched detail-page stored in the database is always used and merged. On any fetch a maximum of one detail-page for every programme is fetched. Any other detail-pages from another source will be fetched on a next run.
 
-###Further Tuning
+### Further Tuning
 
 `<under construction>`
 
-###Retrieving your data
+### Retrieving your data
 
 `<under construction>`
