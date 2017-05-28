@@ -271,10 +271,10 @@ This is for sites returning a set number of records ([[url-type|sourcefile#-url-
 
 This is for sites returning a set number of records ([[url-type|sourcefile#-url-type]] 13, 14 and 15). It should return from the page the current number of records returned on your request. We can use it to compare with [[default-item-count|sourcefile#-default-item-count]]. If it is lower then we know we have reached the last page.
 
-##More about the data_defs
+## More about the data_defs
 Primarily we point to the [DataTreeGrab data_def language page](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) for the syntax in these [data_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#data_def). Here we only focus on the extras. See also [[keywords inside data_defs|sourcefile#keywords-inside-data_defs]] for some add-ons. For the URLs we follow the [data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) and only use the default functions. For the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension) we have defined some extra functions:
 
-####* 101: 
+#### * 101: 
 * **input:**
   * 0: a full url pointing to an channel-icon or logo  
 * **output:**  a two part tuple  
@@ -282,7 +282,7 @@ Primarily we point to the [DataTreeGrab data_def language page](https://github.c
 This function is for the **"icon"** keyword in **"channels"** and **"base-channels"**.  
 It compares the start of the url on whether it matches any of the values in [[logo_provider|grabber_datafile#-logo_provider]]. If a match is found it returns a two part tuple with first the second part of the URL and second the ID of the [[logo_provider|grabber_datafile#-logo_provider]]. If no match is found `('',-1)` is returned.
 
-####* 102: 
+#### * 102: 
 * **input:**
   * 0: a list of names or a comma separated string with names
   * 1: a list with the coresponding roles or a single role as in [[roletrans|grabber_datafile#-roletrans]]
@@ -326,7 +326,7 @@ And here from the primo.eu detail pages {"varid":1} is a dict as a result from u
 ```
 	"credits":{"funcid":102, "data":[{"varid":1}]},
 ```
-####* 103: 
+#### * 103: 
 * **input:**
   * 0: a string, for instance the description or a list of strings
   * 1: optionally a list or a single string to look for specifically. (those do not need to be followed by a ":")
@@ -343,7 +343,7 @@ And looking for a specific keyword (meaning in english "with among others"):
 	"credits":{"funcid":103, "data":[{"varid":6}, "met oa"], "default":{}},
 ```
 
-####* 104: 
+#### * 104: 
 Process a rating item  
 * **input:**
   * 0: a string or list containing rating item(s)
@@ -360,7 +360,7 @@ Process a rating item
 	"rating":{"funcid":104, "data":[{"varid":10},"as_list", 2]}}},
 ```
   
-####* 105: 
+#### * 105: 
 * **input:**
   * 0: A dict of keywords and genres
   * 1: the string to scan for the keywords.
@@ -373,7 +373,7 @@ An example from oorboekje.nl: {"varid":0} is the name of the programme and {"var
 			{"muziek": "muziek", "nieuws": "nieuws/actualiteiten", "sport": "sport", "actualiteiten": "nieuws/actualiteiten"}, 
 			{"varid":5}, {"varid":0}], "default": "overige"}]},
 ```
-####* 106: 
+#### * 106: 
 * **input:**
   * 0: A string value
   * 1: An integer giving the length of the genric part
@@ -384,7 +384,7 @@ split a genre code in a generic part of known length and a specific part
 	"genres":{"funcid":106, "data":[{"varid":8}, 5]},
 ```
 
-####* 201: 
+#### * 201: 
 * **input:**
   * 0: A dict
   * 1: A list of known keywords
@@ -399,10 +399,10 @@ Originaly 107 which is also accepted, but by moving it to a 200 number it won't 
 			"nr. aflevering","seizoen","jaar","land","samenvatting","minimumleeftijd","rating"]]}
 ```
  
-##Recognized data_def return-values
+## Recognized data_def return-values
 These are the keywords used for the [link_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#link_def) as defined in the [data_def language Link extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-link-extension).
 
-###channels, base-channels
+### channels, base-channels
 
 #### --Required--
 ########## * channelid
@@ -450,10 +450,10 @@ If a channel has this set to True, the **mark_hd** option for this channel is se
 
 Some sites, instead of removing a channel from the channel list, mark channels as inactive. You can use this keyword. If it is True the channel will be ignored. If False or absent, the channel wil be added to the channel list.
 
-###base
+### base
 The [xmltv.dtd](http://xmltv.cvs.sourceforge.net/viewvc/xmltv/xmltv/xmltv.dtd) tags: language, org-language, length and review are not implemented.
 
-####--Required--  
+#### --Required--  
 When a programme is returned without a valid value for these, the API tries to fix it, by looking at neighbouring programmes. A missing name is treated as in between a gap and a groupslot. A missing channelid is fatal unless the source uses one page per channel, than the channelid to request the page is used. ([[url-type|sourcefile#-url-type]] 1, 5, 9 and 13)
 
 ##### * channelid
@@ -513,7 +513,7 @@ The duration of the programme. If either "start-time" or "stop-time" is missing,
 
 See [[prog_ID|sourcefile#prog_ID]]
 
-####--Optional--
+#### --Optional--
 
 ##### * airdate
 * Type: date
