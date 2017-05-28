@@ -186,7 +186,7 @@ Values of (7, 10, 11, 14, 15) won't work jet.
 See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree/wiki/data_def_language#the-data_def-language-url-extension) for more about the other available keywords.
 
 ##### * url-date-range
-* data_def keyword(s): "base"/"data"  
+* data_def keyword(s): "base"  
 * type: integer or 'week'  
 * default: None  
 * As of version: 1.0.0
@@ -194,7 +194,7 @@ See [the data_def language URL extension](https://github.com/tvgrabbers/DataTree
 This is for sites returning a set number of days ([[url-type|sourcefile#-url-type]] 9, 10 and 11). You can either set the number of days starting from the requested day or use the keyword "week". In the latter case you can specify the first day of the week with: [[url-date-week-start|sourcefile#-url-date-week-start]].
 
 ##### * url-date-week-start
-* data_def keyword(s): "base"/"data"  
+* data_def keyword(s): "base"  
 * type: integer  
 * default: 1  
 * As of version: 1.0.0
@@ -202,7 +202,7 @@ This is for sites returning a set number of days ([[url-type|sourcefile#-url-typ
 This is for sites returning a set number of dayss ([[url-type|sourcefile#-url-type]] 9, 10 and 11). It specifies the integer weekday any page starts from 0 to 6 where 0 is Sunday.
 
 ##### * provides
-* data_def keyword(s): "  
+* data_def keyword(s): "detail", "detail2"  
 * type: list of keywords  
 * default: []  
 * As of version: 1.0.0
@@ -211,7 +211,7 @@ This is for detail pages. It should hold a list of the keywords it can return, s
 
 #### --Optional--  
 ##### * text_replace
-* data_def keyword(s): "base", "detail", "detail2  
+* data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
 * type: list of list  
 * default: 14  
 * As of version: 1.0.2
