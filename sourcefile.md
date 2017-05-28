@@ -157,11 +157,11 @@ In the old Dutch/Flemish grabber we also used a generic way on genre to catch so
 
 HTML pages often only supply a start-time without a date. The date for the page is found at some central place. This means some extra checking is needed on passing the midnight hour raising the date by one day.
 
-###Keywords inside data_defs
+### Keywords inside data_defs
 Inside the data_defs some keywords deviating from the [DataTreeGrab data_def language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) are recognized. **All [value_defs](https://github.com/tvgrabbers/DataTree/wiki/Glossary#value_def) described below start their search at the [start_node](https://github.com/tvgrabbers/DataTree/wiki/Glossary#start_node) defined by the ["init-path"](https://github.com/tvgrabbers/DataTree/wiki/Glossary#init_def).**
 
 #### --Required--  
-########## * url-type
+##### * url-type
 * data_def keyword(s): "base", "base-channels", "channels", "detail", "detail2"  
 * type: integer  
 * default: 0  
