@@ -405,7 +405,7 @@ These are the keywords used for the [link_defs](https://github.com/tvgrabbers/Da
 ### channels, base-channels
 
 #### --Required--
-########## * channelid
+##### * channelid
 * Type: unique string
 
 This should be the ID to identify the channel, either on a page containing multiple channels or in creating the URL to fetch this channels data.
@@ -421,7 +421,7 @@ The name of the channel used in the configuration and in the xmltv output. The n
 If this source orders the channels in group-pages, this is the string to identify the right group and used on creating the URL. Only relevant with [[url-type|sourcefile#-url-type]] 3, 7, 11 and 15
 
 #### --Optional--
-########## * group
+##### * group
 * Type: Integer or None/null
 * Default: As optionally set for this chanid through [[channel_grouping|grabber_datafile#-channel_grouping]]
 
